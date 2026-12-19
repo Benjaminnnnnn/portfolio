@@ -216,17 +216,17 @@ export const portfolioProjects = {
   },
   "ppe-motion": {
     slug: "ppe-motion",
-    title: "PPE Motion Analysis",
+    title: "MotionSense",
     category: "Motion-capture analytics",
     context: "CMU MSE practicum · sponsored by MSA Safety",
     headline: "Does the gear change how a firefighter moves?",
     summary:
-      "A local tool that turns Xsens motion capture into repeatable comparisons between protective-equipment designs: the same subject and the same task, with one piece of gear changed. A command line and a browser workspace drive the same services.",
+      "Our team built MotionSense so MSA Safety engineers could compare how the same firefighter moves in different protective equipment. The browser workspace runs locally, keeping Xsens recordings on the operator’s machine.",
     cover: "/project-media/ppe-motion.svg",
     coverAlt: "Schematic of a continuous motion trace divided into four tasks",
     coverCaption: "Schematic drawn for this case study. It contains no recorded data.",
     accent: "#157a3c",
-    stack: ["Python", "FastAPI", "NumPy", "SciPy", "OpenSim", "SQLite", "Parquet", "React", "TypeScript", "Playwright"],
+    stack: ["Python", "FastAPI", "NumPy", "SciPy", "OpenSim", "SQLite", "Parquet", "React", "Three.js", "TypeScript", "Playwright"],
     sourceUrl: "https://bitbucket.org/msasafety/kinematic-analysis",
     sourceStatus: "private",
     metrics: [
@@ -237,9 +237,9 @@ export const portfolioProjects = {
     chapters: [
       {
         "eyebrow": "01 / Context",
-        "title": "Compare gear, not people.",
+        "title": "Matching the trials",
         "body": [
-          "MSA Safety designs protective equipment. The practicum team built a tool for its engineers: capture a subject in Xsens MVN, import the recording, record what was worn, divide it into tasks, run the analysis, then compare one configuration against another on matched trials."
+          "Each MVNX recording carries a subject, equipment configuration and protocol. Matching the subject, task and protocol lets an engineer change one piece of gear and inspect the difference in each metric. Missing measurements stay missing. The tool reports differences without ranking the gear."
         ]
       },
       {
@@ -252,10 +252,9 @@ export const portfolioProjects = {
       },
       {
         "eyebrow": "03 / Notes",
-        "title": "No score, no p-value.",
+        "title": "Driving the anatomical model",
         "body": [
-          "The tool reports differences on matched trials and which direction each metric favours. It does not produce an overall gear score, a significance test, or a causal claim, and missing measurements stay missing.",
-          "The recordings and repository belong to the sponsor, so this page uses drawings instead of screens. There is no machine-learning model here; task detection is signal processing."
+          "MotionSense maps 23 Xsens segments onto a rigged anatomical model. Each bone follows its segment and the muscles blend across attachments. Engineers can hide the muscles or overlay time-aligned trials to inspect the same joint across configurations."
         ]
       }
     ],

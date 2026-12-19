@@ -52,7 +52,7 @@ node scripts/marketing/covers.mjs    # publish the reworked-UI covers
 | Poreia | Home screen | Live site at 1512×830; generating a trip needs a sign-in, so no itinerary is shown |
 | Tartan Tickets | Events page with the Scotty panel | Prebuilt frontend bundle served locally with no backend, so the event list is empty |
 | Companion | Web landing page; three object renders | Live site at 1512×830; objects are image-model renders from the repo's `apps/web/public/assets/` |
-| PPE Motion Analysis | Diagrams only | Sponsor repository and recordings are private; nothing is captured |
+| MotionSense | Simulated squat comparison | Posed the CC BY-SA 4.0 Écorché rig at 2.5° intervals. No private recordings. See public/project-media/motion-sense-credits.txt |
 
 ## UI reworks
 

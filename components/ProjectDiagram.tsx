@@ -68,15 +68,6 @@ export function ProjectDiagram({ kind, slug }: { kind: DiagramKind; slug: string
     case "model3d":
       drawing = <div><Box label="Photo of an object">From the iPhone camera or library</Box><Arrow>submit</Arrow><Box label="Image-to-3D model" tone="accent">Meshy 6 through Wavespeed · prediction ID</Box><Arrow>poll status</Arrow><div className="diagram-pair"><Box label="Processing">Keep polling</Box><Box label="Completed">Download the GLB</Box></div><div className="diagram-pair"><div /><Arrow>convert once</Arrow></div><div className="diagram-pair"><div /><Box label="USDZ, cached" tone="accent">Shown and spun on iOS</Box></div></div>;
       break;
-    case "capture-flow":
-      drawing = <div><div className="diagram-trio"><Box label="Capture">Xsens MVN</Box><Box label="Import">MVNX export</Box><Box label="Context">Subject · gear · protocol</Box></div><Arrow>divide into tasks</Arrow><div className="diagram-pair"><Box label="Kinematic analysis" tone="accent">Joint angles · gait · centre of mass</Box><Box label="OpenSim reconstruction">Kinematics only</Box></div><Arrow /><Box label="Compare PPE A with PPE B">Matched trials</Box><div className="diagram-footnote">Runs on the operator's machine · API bound to 127.0.0.1</div></div>;
-      break;
-    case "task-detect":
-      drawing = <div><div className="diagram-topline"><span>ONE CONTINUOUS CAPTURE</span><span>SCHEMATIC</span></div><div className="rule-gate"><span>walking</span><span>squat</span><span>overhead</span><span>balance</span></div><Arrow>where movement stops or changes</Arrow><Box label="Proposed boundaries" tone="muted">Drafted from joint-angle movement</Box><Arrow>operator review</Arrow><Box label="Confirmed tasks" tone="accent">Only these count as evidence</Box><div className="diagram-footnote">Task names from the tool's catalogue. No recorded data is shown.</div></div>;
-      break;
-    case "ppe-compare":
-      drawing = <div><div className="diagram-pair"><Box label="Trial A">Baseline gear</Box><Box label="Trial B" tone="accent">Gear under test</Box></div><div className="branch-line" /><div className="rule-gate"><span>Same subject?</span><span>Same task?</span><span>Same protocol?</span></div><Arrow>matched</Arrow><Box label="Difference per metric">With the direction each metric favours</Box><div className="diagram-footnote">Descriptive only: no overall score, p-value, or causal claim.</div></div>;
-      break;
     case "splat-blocks":
       drawing = <div><div className="diagram-pair splat-plans"><div className="splat-plan"><i /></div><div className="splat-plan is-split"><i /><i /><i /><i /></div></div><div className="diagram-pair"><Arrow>one run</Arrow><Arrow>four runs, then merge</Arrow></div><div className="diagram-pair"><Box label="25.14 dB">45% of memory · 32 min</Box><Box label="25.24 dB" tone="accent">37% of memory · 2 h</Box></div><div className="diagram-footnote">Neighbouring blocks overlap by 20%. Each keeps only its own core, so the overlap is trained twice and stored once.</div></div>;
       break;

@@ -40,7 +40,20 @@ for (const route of routes) {
   if (route !== "/") {
     assert.equal(await page.locator(".article-shell").count(), 1, `${route} is missing the case-study shell`);
     if (route === "/handpick") assert.equal(await page.locator(".study-handpick figure img").count(), 3);
-    else assert.equal(await page.locator(".study-chapter").count(), route === "/city-3d" ? 9 : 3, `${route} is missing case-study chapters`);
+    else if (route === "/ppe-motion") {
+      assert.equal(await page.locator("h1").innerText(), "MotionSense");
+      const slider = page.getByRole("slider", { name: "Squat playback" });
+      const readings = page.locator(".study-hero span").filter({ hasText: /°$/ });
+      assert.deepEqual(await readings.allTextContents(), ["120°", "100°", "80°"]);
+      await page.getByRole("button", { name: "Actual time" }).click();
+      assert.equal(await slider.getAttribute("aria-valuetext"), "2.30 s");
+      assert.deepEqual(await readings.allTextContents(), ["54°", "89°", "80°"]);
+      await slider.press("Home");
+      assert.deepEqual(await readings.allTextContents(), ["0°", "0°", "0°"]);
+      await page.getByRole("button", { name: "Play comparison" }).click();
+      await page.waitForFunction(() => document.querySelector('input[type="range"]').valueAsNumber > 1);
+      await page.getByRole("button", { name: "Pause comparison" }).click();
+    } else assert.equal(await page.locator(".study-chapter").count(), route === "/city-3d" ? 9 : 3, `${route} is missing case-study chapters`);
   }
   const brokenVisibleImages = await page.locator("img:visible").evaluateAll((images) => images.filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenVisibleImages, [], `${route} has broken visible images`);

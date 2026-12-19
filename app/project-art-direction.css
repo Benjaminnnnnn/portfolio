@@ -58,7 +58,7 @@
 .study-xv6 .kernel-map > div, .study-xv6 .kernel-base { background: #223027; border-color: #58794c; color: var(--study-ink); }
 .study-xv6 .syscall-boundary { color: #bbdc96; border-color: #58794c; }
 .study-xv6 .study-panel-2 .study-image-button { background: #0c120e; }
-.study-handpick .article-shell { padding-top: 36px; }
+.study-ppe-motion .article-shell, .study-handpick .article-shell { padding-top: 36px; }
 .study-handpick .handpick-intro { margin-top: 22px; font-size: clamp(19px, 1.65vw, 22px); line-height: 1.35; letter-spacing: -.02em; }
 .study-handpick .handpick-intro a, .study-handpick section a[target] { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 800px) {

@@ -7,6 +7,7 @@ import { projectMeta } from "@/data/project-meta";
 import { ProjectLink } from "./site/ProjectTransition";
 import { SiteChrome } from "./site/SiteChrome";
 import { HandpickStudy } from "./HandpickStudy";
+import { MotionSense } from "./MotionSense";
 import { LeaseReplay } from "./LeaseReplay";
 import { CityFigure } from "./CityFigure";
 import { LoopVideo } from "./LoopVideo";
@@ -35,7 +36,13 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
               <a href={project.demoUrl} target="_blank" rel="noreferrer">View on the App Store ↗</a>
             </div>}
           </header>
-          {slug === "handpick" ? <HandpickStudy /> : <>
+          {slug === "handpick" ? <HandpickStudy /> : slug === "ppe-motion" ? <>
+            <MotionSense />
+            <section className="study-intro" aria-label="About MotionSense">
+              <p>{project.summary}</p>
+              <p className="study-scope">A faster squat can finish while another is still in progress. Switch to Actual time to see the gap. Normalized playback lines up each repetition from start to finish so you can compare knee flexion at the same percentage of the movement.</p>
+            </section>
+          </> : <>
             <figure className="study-hero">
               <div className="study-hero-stage specimen-host"><ProjectArtwork slug={slug} alt={project.coverAlt} /></div>
               <figcaption><span>{meta.specimen}</span><span>Product preview</span></figcaption>

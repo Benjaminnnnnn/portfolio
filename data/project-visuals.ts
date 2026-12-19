@@ -1,6 +1,6 @@
 import type { PortfolioProjectSlug } from "./portfolio-projects";
 
-export type DiagramKind = "leases" | "throughput" | "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "capture-flow" | "task-detect" | "ppe-compare" | "splat-blocks";
+export type DiagramKind = "leases" | "throughput" | "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "splat-blocks";
 export type CityFigureKind = "pipeline" | "unseen" | "seam" | "results" | "overlap" | "failure";
 export type StudyVisual = {
   title: string;
@@ -15,14 +15,13 @@ export type StudyVisual = {
   wide?: boolean;
 };
 
-type GallerySlug = Exclude<PortfolioProjectSlug, "handpick">;
+type GallerySlug = Exclude<PortfolioProjectSlug, "handpick" | "ppe-motion">;
 
 export const projectScopeNotes: Record<GallerySlug, string> = {
   "city-3d": "Built solo on an M1 Pro with 16 GB of memory. The scenes shown are public datasets, the city is synthetic, and the demo runs locally rather than on a public site.",
   poreia: "Built solo. One model call per request, checked by code rather than by a second model. Itinerary quality has not been formally evaluated.",
   "tartan-tickets": "Team coursework on a starter codebase from the course staff; the repository is private. Refunds, session middleware, metrics, and load tests are my work. Other guardrails are teammates'.",
   companion: "A two-person hackathon MVP with a private repository. The landing page's user counts and rating are placeholder copy, and its object images are image-model renders, not app output.",
-  "ppe-motion": "A team practicum for an industry sponsor. The repository and recordings are private, so the drawings here are schematic and contain no study data. The analysis is signal processing, not machine learning.",
   relay: "An AI-assisted systems study. The results are from local tests. Delivery is at least once, so external writes still need duplicate protection.",
   splendor: "Built by a four-person team. The repository credits AI assistance for the interface, art, initial infrastructure, and documentation.",
   "algo-explorer": "The tutor connects to Gemini and OpenAI. Algorithm tests and checked examples for its explanations are still needed.",
@@ -63,11 +62,6 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "An object worth keeping", crop: { x: 2, y: 42, width: 19, height: 34 }, caption: "A collectible from the landing page. This is an image-model render made for the mock-up." },
     { title: "Small things, kept", crop: { x: 73, y: 0, width: 16, height: 34 }, caption: "A keychain from the same page, also an image-model render." },
     { title: "From photo to model", diagram: "model3d", caption: "Submit the photo, poll the prediction, then download and convert once. Later requests read the cached file." },
-  ],
-  "ppe-motion": [
-    { title: "From capture to comparison", diagram: "capture-flow", caption: "The steps an operator follows. The command line and the browser workspace call the same services." },
-    { title: "Cutting a recording into tasks", diagram: "task-detect", caption: "A schematic of one continuous capture. Boundaries are proposed from movement and confirmed by the operator." },
-    { title: "One change at a time", diagram: "ppe-compare", caption: "A comparison needs matched trials: the same subject, task, and protocol, with different gear." },
   ],
   relay: [
     { title: "A second worker takes over", replay: true, caption: "I sent SIGKILL during a two-second job. The lease expired at 0.943 s. A second worker claimed the same job 55 ms later, then finished at 3.003 s from enqueue." },
