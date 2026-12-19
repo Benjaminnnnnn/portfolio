@@ -6,6 +6,7 @@ import { projectArt } from "@/data/project-art";
 import { projectMeta } from "@/data/project-meta";
 import { SiteChrome } from "./site/SiteChrome";
 import { LeaseReplay } from "./LeaseReplay";
+import { LoopVideo } from "./LoopVideo";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { ProjectDiagram } from "./ProjectDiagram";
 import { StudyImage } from "./StudyImage";
@@ -41,13 +42,15 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
 
           <div className="study-gallery">
             {art.screen && <figure className="study-screen-spread">
-              <StudyImage src={project.cover} alt={project.coverAlt} full visual={{ title: "The interface", caption: art.screen, crop: { x: 0, y: 0, width: 100, height: 100 } }} />
-              <figcaption><span>Interface capture</span><p>{art.screen}</p></figcaption>
+              {art.screenVideo
+                ? <LoopVideo className="study-video" src={art.screenVideo} label={project.coverAlt} />
+                : <StudyImage src={project.cover} alt={project.coverAlt} full visual={{ title: "The interface", caption: art.screen, crop: { x: 0, y: 0, width: 100, height: 100 } }} />}
+              <figcaption><span>{art.screenVideo ? "Interface recording" : "Interface capture"}</span><p>{art.screen}</p></figcaption>
             </figure>}
             {visuals.map((visual, index) => {
-              return <section className={`study-chapter study-panel-${index + 1}${visual.replay ? " study-chapter-replay" : ""}${visual.crop ? " study-panel-capture" : " study-panel-diagram"}`} key={visual.title} aria-labelledby={`detail-${index}`}>
+              return <section className={`study-chapter study-panel-${index + 1}${visual.replay ? " study-chapter-replay" : ""}${visual.crop || visual.video ? " study-panel-capture" : " study-panel-diagram"}`} key={visual.title} aria-labelledby={`detail-${index}`}>
                 <figure className="study-visual">
-                  {visual.crop ? <StudyImage src={project.cover} alt={project.coverAlt} visual={visual} /> : visual.replay ? <LeaseReplay /> : <ProjectDiagram kind={visual.diagram!} slug={slug} />}
+                  {visual.video ? <LoopVideo className="study-video" src={visual.video} label={`${visual.title}. ${visual.caption}`} /> : visual.crop ? <StudyImage src={project.cover} alt={project.coverAlt} visual={visual} /> : visual.replay ? <LeaseReplay /> : <ProjectDiagram kind={visual.diagram!} slug={slug} />}
                   <figcaption><span className="study-panel-number" aria-hidden="true">0{index + 1}</span><div><h2 id={`detail-${index}`}>{visual.title}</h2><p>{visual.caption}</p></div></figcaption>
                 </figure>
               </section>;

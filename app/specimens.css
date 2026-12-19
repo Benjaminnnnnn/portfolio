@@ -1,24 +1,63 @@
-/* Project specimens: flat colour, one object, one gesture on hover. */
-.specimen { position: absolute; inset: 0; container-type: size; display: grid; place-items: center; overflow: hidden; background: var(--sp-bg); color: var(--sp-ink); font-family: "tiktok", sans-serif; }
+/* Project specimens: one object on a surface made of the project's own material,
+   one gesture on hover.
+
+   Each surface is --sp-bg (how the ground is lit) plus --sp-pattern (what it is
+   made of). The pattern is drawn twice: ::before holds it back across the card,
+   ::after shows it at full strength in a pool around the pointer (--mx, --my). */
+.specimen { position: absolute; inset: 0; isolation: isolate; container-type: size; display: grid; place-items: center; overflow: hidden; background: var(--sp-bg); color: var(--sp-ink); font-family: "tiktok", sans-serif; }
+.specimen > * { position: relative; z-index: 1; }
+.specimen::before, .specimen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--sp-pattern, none); }
+.specimen::before { opacity: var(--sp-rest, .4); }
+.specimen::after { opacity: 0; transition: opacity .5s; mask: radial-gradient(42cqw circle at var(--mx, 50%) var(--my, 40%), #000, #0000); }
+.specimen-host:hover .specimen::after, .specimen-host:focus-visible .specimen::after { opacity: 1; }
 .specimen img { display: block; max-width: none; }
 .specimen * { box-sizing: border-box; }
 /* A project's own photograph or capture behind its object. */
 .specimen .sp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.specimen-relay { --sp-bg: #121212; --sp-ink: #f3efe6; }
-.specimen-handpick { --sp-bg: #ffcdb2; --sp-ink: #1d1512; }
-.specimen-splendor { --sp-bg: #0f3d2e; --sp-ink: #f6e7b8; }
-.specimen-algo-explorer { --sp-bg: #0c0c0c; --sp-ink: #f0f0f0; }
-.specimen-simple-db { --sp-bg: #e3ecd3; --sp-ink: #1d2a1f; }
-.specimen-petclinic-devops { --sp-bg: #2f5bff; --sp-ink: #fff; }
-.specimen-333gle { --sp-bg: #ffffff; --sp-ink: #111; }
-.specimen-xv6 { --sp-bg: #0a0e0a; --sp-ink: #9dff8a; }
-.specimen-cypress { --sp-bg: #d6d0ff; --sp-ink: #17132b; }
-.specimen-leetcode-clone { --sp-bg: #ffa116; --sp-ink: #111; }
-.specimen-cliphop { --sp-bg: #ff5fa2; --sp-ink: #1b0b14; }
+.specimen-relay { --sp-ink: #f3efe6; --sp-bg: radial-gradient(90% 80% at 50% 0, #2b2825, #121212 70%);
+  /* the unlit flaps of the board */
+  --sp-pattern: linear-gradient(#0000 47%, #000 47% 53%, #0000 53%) 0 0 / 100% 7.2cqw, repeating-linear-gradient(90deg, #0000 0 .5cqw, #ffffff12 .5cqw 4.6cqw) 0 0 / 100% 100%, linear-gradient(#121212 .5cqw, #0000 .5cqw) 0 0 / 100% 7.2cqw; --sp-rest: .3; }
+.specimen-handpick { --sp-bg: #e9b596; --sp-ink: #1d1512; }
+.specimen-splendor { --sp-ink: #f6e7b8; --sp-bg: radial-gradient(75% 85% at 50% 42%, #1f6b50, #0d3628 62%, #07211a);
+  /* card-back lattice stamped into the felt */
+  --sp-pattern: radial-gradient(circle, #f6e7b870 .32cqw, #0000 .4cqw) 0 0 / 7cqw 7cqw, repeating-linear-gradient(45deg, #f6e7b82e 0 1px, #0000 1px 4.95cqw), repeating-linear-gradient(-45deg, #f6e7b82e 0 1px, #0000 1px 4.95cqw); --sp-rest: .35; }
+.specimen-algo-explorer { --sp-ink: #f0f0f0; --sp-bg: radial-gradient(80% 90% at 14% 18%, #23262b, #0c0c0c 72%);
+  /* the open cells around the searched ones */
+  --sp-pattern: conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff30 0) 50% 50% / 5.857cqw 5.857cqw; --sp-rest: .4; }
+.specimen-simple-db { --sp-ink: #1d2a1f; --sp-bg: linear-gradient(160deg, #eff4e2, #cfdcb9);
+  /* ledger paper: rows, and a ruled key column */
+  --sp-pattern: linear-gradient(90deg, #0000 6.4cqw, #c2563b88 6.4cqw calc(6.4cqw + 1px), #0000 0), repeating-linear-gradient(#0000 0 calc(3.2cqw - 1px), #1d2a1f38 calc(3.2cqw - 1px) 3.2cqw); --sp-rest: .5; }
+.specimen-petclinic-devops { --sp-ink: #fff; --sp-bg: radial-gradient(100% 100% at 20% 0, #4a74ff, #2450e6 55%, #1a3bb8);
+  /* blueprint */
+  --sp-pattern: conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff66 0) 0 0 / 12.5cqw 12.5cqw, conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff2e 0) 0 0 / 2.5cqw 2.5cqw; --sp-rest: .38; }
+.specimen-333gle { --sp-ink: #111; --sp-bg: linear-gradient(#fff, #f0f1f4);
+  /* halftone newsprint, the stuff being indexed */
+  --sp-pattern: radial-gradient(circle, #1a2f8f55 .34cqw, #0000 .42cqw) 0 0 / 2cqw 2cqw, radial-gradient(circle, #1a2f8f55 .34cqw, #0000 .42cqw) 1cqw 1cqw / 2cqw 2cqw; --sp-rest: .3; }
+.specimen-xv6 { --sp-ink: #9dff8a; --sp-bg: radial-gradient(95% 95% at 50% 45%, #16301a, #0a140b 60%, #030603);
+  /* scanlines and the phosphor mask */
+  --sp-pattern: repeating-linear-gradient(#0000 0 2px, #000000b0 2px 4px), repeating-linear-gradient(90deg, #9dff8a1c 0 1px, #0000 1px 3px); --sp-rest: .75; }
+.specimen-cypress { --sp-ink: #17132b;
+  /* folded sheets, fanned from below */
+  --sp-bg: conic-gradient(from -62deg at 50% 125%, #b3a7f4 0 17deg, #d9d3ff 17deg 38deg, #c3b9fa 38deg 62deg, #ebe7ff 62deg 84deg, #cdc5fc 84deg 106deg, #bdb2f7 106deg);
+  --sp-pattern: radial-gradient(circle, #17132b66 .2cqw, #0000 .27cqw) 0 0 / 2.6cqw 2.6cqw; --sp-rest: .3; }
+.specimen-leetcode-clone { --sp-ink: #111; --sp-bg: radial-gradient(110% 110% at 85% 0, #ffd06f, #ffa116 48%, #ec7d00);
+  /* brackets, nested around the problem */
+  --sp-pattern: repeating-radial-gradient(ellipse 62cqw 78cqh at 50% 50%, #0000 0 11.2%, #7a3d0066 11.4% 11.8%, #0000 12% 12.5%); --sp-rest: .55; }
+.specimen-cliphop { --sp-ink: #1b0b14; --sp-bg: radial-gradient(circle at 50% 118%, #ffb1a0, #ff6fae 45%, #f0408c);
+  /* a record turning under the topics */
+  --sp-pattern: repeating-radial-gradient(circle at 50% 118%, #0000 0 1.5cqw, #7a0f4655 1.5cqw calc(1.5cqw + 1px), #0000 calc(1.5cqw + 1px) 1.9cqw); --sp-rest: .5; }
 .specimen-poreia { --sp-bg: #2b2f3f; --sp-ink: #fff; }
 .specimen-tartan-tickets { --sp-bg: #2a0606; --sp-ink: #1d1010; }
-.specimen-companion { --sp-bg: #dff0e4; --sp-ink: #14241c; }
-.specimen-ppe-motion { --sp-bg: #0f8a43; --sp-ink: #fff; }
+.specimen-companion { --sp-ink: #14241c;
+  /* a display shelf: wall, edge, floor */
+  --sp-bg: radial-gradient(38% 9% at 50% 81%, #1f3d2e30, #0000), linear-gradient(#f3faf3, #d3e8da 72%, #b9d6c4 72.3%, #dcefe2);
+  --sp-pattern: radial-gradient(circle, #1e7a5577 .2cqw, #0000 .27cqw) 0 0 / 2.6cqw 2.6cqw; --sp-rest: .3; }
+.specimen-ppe-motion { --sp-ink: #fff; --sp-bg: radial-gradient(90% 90% at 50% 30%, #1aa356, #0c7839 62%, #075a2a);
+  /* chart paper */
+  --sp-pattern: conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff55 0) 50% 50% / 10.5cqw 10.5cqw, conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff22 0) 50% 50% / 2.1cqw 2.1cqw; --sp-rest: .4; }
+.specimen-city-3d { --sp-bg: #0b0c0f; --sp-ink: #fff; }
+.specimen-city-3d .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.specimen-host:hover .specimen-city-3d .sp-bg { transform: scale(1.05); }
 
 /* Relay — a departures board of one job's life */
 .sp-relay { width: 84cqw; font: 500 3.1cqw/1 "mono", monospace; letter-spacing: .02em; }
@@ -34,6 +73,7 @@
 @keyframes sp-flap { 0% { transform: rotateX(90deg); } 60% { transform: rotateX(-20deg); } 100% { transform: none; } }
 
 /* Handpick — a stack you can decide on */
+.sp-handpick::before { content: ""; position: absolute; z-index: -1; inset: -40cqh -60cqw; background: linear-gradient(#ffcdb2a6, #ffcdb240), var(--hp-photo) 50% 50% / 100cqw auto; filter: blur(5cqw) saturate(1.35); }
 .sp-handpick { display: grid; justify-items: center; gap: 4.5cqh; }
 .sp-handpick-stack { position: relative; width: 44cqh; aspect-ratio: 3 / 4; }
 .sp-handpick-stack img, .sp-hp-top { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 2.2cqh; box-shadow: 0 1.5cqh 3cqh -1.6cqh #5a2a1a88; transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .6s; }
@@ -104,7 +144,7 @@
 
 /* 333gle — its own wordmark and search box */
 .sp-333 { display: grid; justify-items: center; width: 70cqw; }
-.sp-333 img { width: 52cqw; }
+.sp-333 img { width: 52cqw; mix-blend-mode: multiply; }
 .sp-333-search { display: flex; gap: 1.2cqw; width: 100%; margin-top: 3cqw; }
 .sp-333-query { flex: 1; padding: 1.6cqw 2cqw; border: 1px solid #999; font: 2.6cqw/1 Georgia, serif; }
 .sp-333-query::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 2px; vertical-align: -.15em; background: #111; animation: sp-blink 1s steps(1) infinite; }
@@ -201,4 +241,4 @@
 }
 
 /* Dark tiles need an edge on the dark theme. */
-html.dark .specimen-relay, html.dark .specimen-xv6, html.dark .specimen-algo-explorer { box-shadow: inset 0 0 0 1px #ffffff1f; }
+html.dark .specimen-relay, html.dark .specimen-xv6, html.dark .specimen-algo-explorer { border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1f; }

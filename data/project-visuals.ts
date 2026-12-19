@@ -1,15 +1,18 @@
 import type { PortfolioProjectSlug } from "./portfolio-projects";
 
-export type DiagramKind = "leases" | "throughput" | "buffer" | "transactions" | "operators" | "environments" | "checks" | "monitoring" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "removal" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "capture-flow" | "task-detect" | "ppe-compare";
+export type DiagramKind = "leases" | "throughput" | "buffer" | "transactions" | "operators" | "environments" | "checks" | "monitoring" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "removal" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "capture-flow" | "task-detect" | "ppe-compare" | "splat-blocks";
 export type StudyVisual = {
   title: string;
   caption: string;
   crop?: { x: number; y: number; width: number; height: number };
   diagram?: DiagramKind;
   replay?: boolean;
+  // Path without extension: <video>.mp4 and its still, <video>-poster.webp.
+  video?: string;
 };
 
 export const projectScopeNotes: Record<PortfolioProjectSlug, string> = {
+  "city-3d": "Built solo on an M1 Pro with 16 GB of memory. The scenes shown are public datasets, the city is synthetic, and the demo runs locally rather than on a public site.",
   poreia: "Built solo. One model call per request, checked by code rather than by a second model. Itinerary quality has not been formally evaluated.",
   "tartan-tickets": "Team coursework on a starter codebase from the course staff; the repository is private. Refunds, session middleware, metrics, and load tests are my work. Other guardrails are teammates'.",
   companion: "A two-person hackathon MVP with a private repository. The landing page's user counts and rating are placeholder copy, and its object images are image-model renders, not app output.",
@@ -30,6 +33,11 @@ export const projectScopeNotes: Record<PortfolioProjectSlug, string> = {
 // Crops refer to the existing project images, not additional product screens.
 // Diagrams are explanatory drawings, not captures of running services.
 export const projectVisuals: Record<PortfolioProjectSlug, readonly [StudyVisual, StudyVisual, StudyVisual]> = {
+  "city-3d": [
+    { title: "A real building", video: "/project-media/city-3d/barn", caption: "Rebuilt from 410 photos, 2.5 million splats. Scene: Barn, Tanks and Temples, CC BY 4.0." },
+    { title: "A garden table", video: "/project-media/city-3d/garden", caption: "Rebuilt from 185 photos, 1.9 million splats. Scene: garden, Mip-NeRF 360." },
+    { title: "Four pieces, one city block", diagram: "splat-blocks", caption: "Held-out image quality and peak memory for the same block, 15,000 steps per training run." },
+  ],
   poreia: [
     { title: "One sentence is enough", crop: { x: 20, y: 45.5, width: 60, height: 20 }, caption: "The prompt bar from the live home screen, with its placeholder trip." },
     { title: "Somewhere to start", crop: { x: 21.5, y: 67, width: 57, height: 23 }, caption: "Four example requests: a budget, a mood, a pace, a length." },
