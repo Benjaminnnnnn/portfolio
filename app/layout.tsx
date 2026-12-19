@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withBasePath } from "../lib/base-path";
 import { ThemeModeProvider } from "../components/site/ThemeModeProvider";
+import { ProjectTransition } from "../components/site/ProjectTransition";
 import "./original.css";
 import "./globals.css";
 import "./project-studies.css";
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
-        <ThemeModeProvider>{children}</ThemeModeProvider>
+        <ThemeModeProvider><ProjectTransition>{children}</ProjectTransition></ThemeModeProvider>
       </body>
     </html>
   );

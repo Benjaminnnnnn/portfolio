@@ -38,7 +38,8 @@ for (const route of routes) {
   assert.ok((await page.title()).length > 4, `${route} is missing a document title`);
   if (route !== "/") {
     assert.equal(await page.locator(".article-shell").count(), 1, `${route} is missing the case-study shell`);
-    assert.equal(await page.locator(".study-chapter").count(), 3, `${route} is missing case-study chapters`);
+    if (route === "/handpick") assert.equal(await page.locator(".study-handpick figure img").count(), 3);
+    else assert.equal(await page.locator(".study-chapter").count(), 3, `${route} is missing case-study chapters`);
   }
   const brokenVisibleImages = await page.locator("img:visible").evaluateAll((images) => images.filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenVisibleImages, [], `${route} has broken visible images`);
@@ -84,6 +85,24 @@ assert.ok(await page.locator("#home-scroll").evaluate((node) => node.scrollTop <
 await page.getByRole("button", { name: "WORK" }).click();
 await page.waitForTimeout(500);
 assert.ok(await page.locator("#home-scroll").evaluate((node) => node.scrollTop > 0), "work navigation did not move the internal scroller");
+
+const transition = page.locator(".project-transition");
+await page.locator('.project-media[href*="/handpick"]').click();
+await transition.waitFor({ state: "visible", timeout: 3000 });
+await page.locator(".study-handpick").waitFor();
+await transition.waitFor({ state: "detached" });
+await page.getByRole("button", { name: "Delete", exact: true }).click();
+assert.equal(await page.locator(".study-handpick [role=status]").innerText(), "In Trash, still in Photos");
+await page.getByRole("button", { name: "Undo" }).click();
+await page.getByRole("button", { name: "Keep", exact: true }).click();
+assert.equal(await page.locator(".study-handpick [role=status]").innerText(), "Kept in your library");
+await page.goBack();
+await page.locator(".home-root.intro-ready").waitFor();
+await page.emulateMedia({ reducedMotion: "reduce" });
+await page.locator('.project-description a[href*="/relay"]').click();
+assert.equal(await transition.count(), 0, "reduced motion should skip the project transition");
+await page.locator(".study-relay").waitFor();
+await page.emulateMedia({ reducedMotion: "no-preference" });
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(origin, { waitUntil: "networkidle" });

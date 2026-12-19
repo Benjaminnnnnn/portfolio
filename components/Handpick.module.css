@@ -1,0 +1,32 @@
+.study { display: grid; gap: clamp(40px, 6vw, 80px); padding-bottom: 40px; }
+.phones, .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.phones figure { margin: 0; text-align: center; font-size: 14px; color: var(--label-2); }
+.phones img, .trash, .similar { display: block; width: 100%; height: auto; }
+.similar { max-width: 360px; justify-self: center; border-radius: 14px; }
+.row { grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
+.row h2 { font-size: clamp(30px, 3vw, 40px); font-weight: 620; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
+.row h2 ~ p { margin-top: 18px; font-size: 17px; line-height: 1.55; color: var(--label-2); }
+.trash { max-width: 286px; justify-self: center; }
+.demo { container-type: inline-size; padding: 18px; background: var(--background-elevated); border-radius: 14px; text-align: center; font-size: 13px; }
+.label, .actions { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.label span, .demo p { color: var(--label-2); font-weight: 400; }
+.deck { position: relative; margin: 9cqw auto 12cqw; width: 51%; aspect-ratio: 308/397; }
+.deck img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 4px solid white; border-radius: 7px; box-shadow: 0 5px 14px -4px #291b1240; }
+.deck img:first-child { transform: translateX(16%) rotate(12deg); }
+.deck img:nth-child(2) { transform: translateX(-16%) rotate(-12deg); }
+.demo[data-reviewed=true] .deck img:nth-child(2) { transform: none; }
+.demo[data-reviewed=true] .deck img:last-child { transform: translate(-89%, 62%) scale(.24); }
+.actions { justify-content: center; gap: 8px; margin-bottom: 12px; }
+.actions button { background: #24241e; color: white; border: 0; border-radius: 32px; min-height: 44px; width: 36%; font-size: 15px; }
+.actions button:not(:only-child):first-child { color: #ad301e; background: white; }
+.actions button:active { transform: scale(.96); }
+@media (prefers-reduced-motion: no-preference) {
+  .deck img { transition: transform .36s cubic-bezier(.22, 1, .36, 1); }
+}
+@media (max-width: 700px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .demo { grid-row: 2; }
+  .phones { grid-template-columns: repeat(3, 74%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }
+  .phones figure { scroll-snap-align: start; }
+  .study { grid-template-columns: minmax(0, 1fr); }
+}

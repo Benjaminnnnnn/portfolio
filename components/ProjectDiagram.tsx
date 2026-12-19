@@ -13,7 +13,18 @@ export function ProjectDiagram({ kind, slug }: { kind: DiagramKind; slug: string
   let drawing: ReactNode;
   switch (kind) {
     case "leases":
-      drawing = <div className="lease-drawing"><div className="diagram-pair"><Box label="Worker A" tone="muted">Old token · expired</Box><Box label="Worker B" tone="accent">Fresh token · current</Box></div><div className="diagram-pair"><Arrow>rejected ×</Arrow><Arrow>accepted ✓</Arrow></div><Box label="The same job row"><code>token = B · lease is valid</code></Box><div className="diagram-footnote">Only the current owner can commit the result.</div></div>;
+      drawing = (
+        <div className="lease-proof">
+          <h3>What I tested</h3>
+          <dl>
+            <dt>Worker crash</dt><dd>The first process died mid-job. Attempt two succeeded with a fresh lease.</dd>
+            <dt>Stale token</dt><dd>After completion, the queue rejected an acknowledgement using the first worker’s token.</dd>
+            <dt>Concurrent claims</dt><dd>Workers claimed distinct jobs in the PostgreSQL integration tests.</dd>
+          </dl>
+          <p>Local verification · PostgreSQL 17.10 · September 2026</p>
+          <code>go test -race -count=1 ./...</code>
+        </div>
+      );
       break;
     case "throughput":
       drawing = <div className="throughput-chart"><div className="chart-unit">Jobs per second <span>Local burst test</span></div>{[{ slots: "1 slot", processes: "1 process", rate: 62.242 }, { slots: "4 slots", processes: "1 process", rate: 255.428 }, { slots: "12 slots", processes: "3 processes", rate: 862.045 }].map(row => <div className="chart-row" key={row.slots}><div><strong>{row.slots}</strong><small>{row.processes}</small></div><div className="chart-track"><span style={{ width: `${row.rate / 9}%` }} /></div><b>{Math.round(row.rate)}</b></div>)}<div className="chart-axis"><span>0</span><span>450</span><span>900 jobs/s</span></div><p>Each job: 10 ms wait + 1,000 hash iterations</p></div>;
@@ -27,20 +38,8 @@ export function ProjectDiagram({ kind, slug }: { kind: DiagramKind; slug: string
     case "operators":
       drawing = slug === "xv6" ? <div className="kernel-resources"><Box label="Process">Execution state</Box><div className="branch-line" /><div className="diagram-trio"><Box label="Memory">Address space</Box><Box label="Files">Open descriptors</Box><Box label="CPU">Saved registers</Box></div><div className="diagram-footnote">The teaching kernel manages these resources.</div></div> : <div className="operator-tree"><Box label="Aggregate" /><Arrow /><Box label="Join" tone="accent" /><div className="branch-line" /><div className="diagram-pair"><div><Box label="Filter" /><Arrow /><Box label="Scan · table A" /></div><div><Box label="Scan · table B" /><Arrow /><Box label="Stored pages" /></div></div></div>;
       break;
-    case "environments":
-      drawing = <div className="environment-drawing"><div className="environment-boundary"><span>DEVELOPMENT CONTAINER</span><Box label="Spring PetClinic">Upstream application</Box><Arrow /><Box label="Jenkins" tone="accent">Build artifact</Box></div><Arrow>Ansible deployment</Arrow><div className="environment-boundary"><span>HOST MACHINE</span><Box label="Vagrant VM">Application runtime</Box></div></div>;
-      break;
-    case "checks":
-      drawing = <div className="check-matrix"><div className="diagram-topline"><span>CHECK</span><span>LOOKS AT</span></div>{[["Jenkins", "Build and tests", "Source + dependencies"], ["SonarQube", "Code analysis", "Source code"], ["OWASP ZAP", "Security scan", "Running application"]].map(([name, label, target], i) => <div className="check-row" key={name}><b>{String(i + 1).padStart(2, "0")}</b><div><strong>{name}</strong><small>{label}</small></div><span>{target}</span></div>)}<p>Configured tools, not a report of current test results.</p></div>;
-      break;
-    case "monitoring":
-      drawing = <div><div className="monitoring-source"><span className="server-icon" aria-hidden="true">▤</span><strong>Application on the VM</strong></div><Arrow>metrics</Arrow><div className="diagram-pair"><Box label="Prometheus" tone="accent">Collect and query</Box><Box label="Grafana">Read and display</Box></div><div className="monitoring-link">Prometheus <span aria-hidden="true">→</span> Grafana</div><div className="diagram-footnote">No live values shown</div></div>;
-      break;
     case "rules":
       drawing = <div><div className="token-row" aria-hidden="true">{["#eadfc7", "#4d78b7", "#57916e", "#be516c", "#535659"].map(c => <i key={c} style={{ background: c }} />)}</div><Box label="Player action">Take tokens · reserve · purchase</Box><Arrow /><div className="rule-gate"><span>Current turn?</span><span>Move allowed?</span><span>Enough resources?</span></div><div className="diagram-pair"><Arrow>invalid</Arrow><Arrow>valid</Arrow></div><div className="diagram-pair"><Box label="Keep current state" /><Box label="Apply and share" tone="accent">Connected players receive the update</Box></div></div>;
-      break;
-    case "removal":
-      drawing = <div><Box label="One photo at a time">Keep · Delete · sort to an album</Box><div className="diagram-pair"><Arrow>keep</Arrow><Arrow>delete</Arrow></div><div className="diagram-pair"><Box label="Kept">Stays in its collection</Box><Box label="Pending removal" tone="accent">Held in Handpick's trash</Box></div><Arrow>review and confirm the batch</Arrow><Box label="Delete through Photos">iOS asks for confirmation</Box><div className="diagram-footnote">Until then, a pending photo can still be restored.</div></div>;
       break;
     case "frames":
       drawing = <div><div className="frame-strip">{[0, 1, 2].map(i => <div className={i === 1 ? "active" : ""} key={i}><div className="mini-grid" aria-hidden="true">{Array.from({ length: 20 }, (_, n) => <i className={n < 4 + i * 3 ? "visited" : ""} key={n} />)}</div><span>Frame {i + 1}</span></div>)}</div><Arrow>active frame + question</Arrow><Box label="Tutor context" tone="accent">Algorithm · current state · learner's question</Box><Arrow /><div className="diagram-pair"><Box label="Gemini" /><Box label="OpenAI" /></div></div>;

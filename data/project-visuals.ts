@@ -1,25 +1,27 @@
 import type { PortfolioProjectSlug } from "./portfolio-projects";
 
-export type DiagramKind = "leases" | "throughput" | "buffer" | "transactions" | "operators" | "environments" | "checks" | "monitoring" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "removal" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "capture-flow" | "task-detect" | "ppe-compare";
+export type DiagramKind = "leases" | "throughput" | "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "capture-flow" | "task-detect" | "ppe-compare";
 export type StudyVisual = {
   title: string;
   caption: string;
+  capture?: string;
   crop?: { x: number; y: number; width: number; height: number };
   diagram?: DiagramKind;
   replay?: boolean;
 };
 
-export const projectScopeNotes: Record<PortfolioProjectSlug, string> = {
+type GallerySlug = Exclude<PortfolioProjectSlug, "handpick">;
+
+export const projectScopeNotes: Record<GallerySlug, string> = {
   poreia: "Built solo. One model call per request, checked by code rather than by a second model. Itinerary quality has not been formally evaluated.",
   "tartan-tickets": "Team coursework on a starter codebase from the course staff; the repository is private. Refunds, session middleware, metrics, and load tests are my work. Other guardrails are teammates'.",
   companion: "A two-person hackathon MVP with a private repository. The landing page's user counts and rating are placeholder copy, and its object images are image-model renders, not app output.",
   "ppe-motion": "A team practicum for an industry sponsor. The repository and recordings are private, so the drawings here are schematic and contain no study data. The analysis is signal processing, not machine learning.",
   relay: "An AI-assisted systems study. The results are from local tests. Delivery is at least once, so external writes still need duplicate protection.",
-  handpick: "Pre-release: there is no public build yet. Captures are App Store screenshots with a demo photo library, not a user's photos.",
   splendor: "Built by a four-person team. The repository credits AI assistance for the interface, art, initial infrastructure, and documentation.",
   "algo-explorer": "The tutor connects to Gemini and OpenAI. Algorithm tests and checked examples for its explanations are still needed.",
   "simple-db": "Coursework built on a teaching framework. The repository includes tests; they have not been rerun for this page.",
-  "petclinic-devops": "A course extension of the open-source Spring PetClinic app. The diagrams show the documented VM setup, not a live deployment.",
+  "petclinic-devops": "A course extension of the open-source Spring PetClinic app. These archived screenshots show separate runs. The VM workflow is documented in the repository.",
   "333gle": "UW CSE 333 coursework. The repository includes course-provided code and indexing libraries.",
   xv6: "Coursework on the existing xv6 teaching kernel. The upstream kernel and included networking code belong to their original authors.",
   cypress: "A workspace prototype with accounts and navigation. The reworked landing page lists only implemented features; AI features remain unfinished.",
@@ -29,7 +31,7 @@ export const projectScopeNotes: Record<PortfolioProjectSlug, string> = {
 
 // Crops refer to the existing project images, not additional product screens.
 // Diagrams are explanatory drawings, not captures of running services.
-export const projectVisuals: Record<PortfolioProjectSlug, readonly [StudyVisual, StudyVisual, StudyVisual]> = {
+export const projectVisuals: Record<GallerySlug, readonly [StudyVisual, StudyVisual, StudyVisual]> = {
   poreia: [
     { title: "One sentence is enough", crop: { x: 20, y: 45.5, width: 60, height: 20 }, caption: "The prompt bar from the live home screen, with its placeholder trip." },
     { title: "Somewhere to start", crop: { x: 21.5, y: 67, width: 57, height: 23 }, caption: "Four example requests: a budget, a mood, a pace, a length." },
@@ -51,14 +53,9 @@ export const projectVisuals: Record<PortfolioProjectSlug, readonly [StudyVisual,
     { title: "One change at a time", diagram: "ppe-compare", caption: "A comparison needs matched trials: the same subject, task, and protocol, with different gear." },
   ],
   relay: [
-    { title: "One current owner", diagram: "leases", caption: "A fresh lease token separates the current worker from a late one." },
-    { title: "A job after a crash", replay: true, caption: "Recorded local experiment · September 2026" },
-    { title: "More execution slots", diagram: "throughput", caption: "3,000 jobs per configuration. One local trial each, including submission and queue drain. These are not production capacity figures." },
-  ],
-  handpick: [
-    { title: "One photo, one choice", crop: { x: 33.6, y: 0, width: 32.4, height: 100 }, caption: "The review screen: Keep, Delete, Undo, and album sorting without leaving the photo." },
-    { title: "A manageable set", crop: { x: 0, y: 0, width: 32.4, height: 100 }, caption: "The Organize home offers small sets such as This Week instead of the whole library." },
-    { title: "Nothing leaves until you confirm", diagram: "removal", caption: "Deleted photos wait in Handpick's trash. Only a confirmed batch reaches the Photos library." },
+    { title: "A second worker takes over", replay: true, caption: "I sent SIGKILL during a two-second job. The lease expired at 0.943 s. A second worker claimed the same job 55 ms later, then finished at 3.003 s from enqueue." },
+    { title: "Can a late worker overwrite the result?", diagram: "leases", caption: "The queue checks both the token and its expiry against database time. A retry can still repeat an external write, so a payment handler needs its own idempotency key." },
+    { title: "Throughput and the cost of waiting", diagram: "throughput", caption: "I submitted 3,000 jobs per configuration on one machine, timing submission through queue drain. With one slot, p95 completion took about 44 seconds. The 12-slot run also changed process count, so one trial per setup cannot isolate the effect of either change." },
   ],
   splendor: [
     { title: "The shared board", crop: { x: 19.5, y: 22, width: 58, height: 55 }, caption: "Detail from the four-player game: card costs, bonuses, and the three decks." },
@@ -76,9 +73,9 @@ export const projectVisuals: Record<PortfolioProjectSlug, readonly [StudyVisual,
     { title: "Below a query", diagram: "operators", caption: "A conceptual operator tree showing how a query reaches stored pages." },
   ],
   "petclinic-devops": [
-    { title: "Two environments", diagram: "environments", caption: "Environment boundaries from the repository's VM setup guide." },
-    { title: "Different checks", diagram: "checks", caption: "Build, code analysis, and running-app security checks serve different purposes. No current pass result is shown." },
-    { title: "After deployment", diagram: "monitoring", caption: "The documented monitoring setup. This is an architecture drawing, not live telemetry." },
+    { title: "From a commit to the VM", capture: "/project-media/petclinic-pipeline.webp", caption: "Jenkins built the application in a development container. Ansible deployed the artifact to a Vagrant VM on the host. Blue Ocean shows two successful runs, one triggered by a source change." },
+    { title: "What did the quality gate check?", capture: "/project-media/petclinic-sonar.webp", caption: "This SonarQube analysis passed with 90.3% coverage and ten code smells. Static analysis can flag code issues before deployment. OWASP ZAP covered a different question by exercising the running application." },
+    { title: "Jenkins was up. Builds still failed.", capture: "/project-media/petclinic-grafana.webp", caption: "The Grafana snapshot shows Jenkins online with two failed builds and one aborted build in the preceding 24 hours. Monitoring only the health of the server would have missed those failures." },
   ],
   "333gle": [
     { title: "A query in the browser", crop: { x: 34, y: 0, width: 35, height: 32 }, caption: "The search form from the existing application screenshot." },

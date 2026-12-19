@@ -227,41 +227,41 @@ export const portfolioProjects = {
     slug: "handpick",
     title: "Handpick",
     category: "iOS photo app",
-    context: "Independent product · pre-release",
-    headline: "Clear a cluttered camera roll, one decision at a time.",
-    summary:
-      "An iPhone and iPad app for clearing a cluttered photo library one photo at a time. Keep it, delete it, or sort it into an album, and nothing leaves the library until you confirm the batch.",
-    cover: "/project-media/handpick.webp",
-    coverAlt: "Handpick on iPhone: the Organize home screen, a single photo under review with Keep and Delete, and a collection grid",
+    context: "Independent iOS app",
+    headline: "Sort a camera roll in fewer decisions.",
+    summary: "I built Handpick to group photos on your device. You can save a whole trip as a named album, pick a favorite from a burst, then swipe through the rest.",
+    demoUrl: "https://apps.apple.com/us/app/handpick-photo-organizer/id6807108354",
+    cover: "/project-media/handpick/review.webp",
+    coverAlt: "Handpick on iPhone, reviewing a photo of the Italian coast with Keep, Delete and album shortcuts",
     accent: "#c0573f",
     stack: ["Swift", "SwiftUI", "PhotoKit", "Vision", "WidgetKit", "StoreKit", "Tuist"],
     sourceUrl: "https://github.com/Benjaminnnnnn/handpick",
     metrics: [
       { value: "4", label: "review states per photo" },
-      { value: "0.92", label: "similarity bar before suggesting a duplicate" },
-      { value: "3 min", label: "window for comparing shots" },
+      { value: "1", label: "background scan at a time while reviewing" },
+      { value: "30 days", label: "to recover a deleted photo in Photos" },
     ],
     chapters: [
       {
         "eyebrow": "01 / Context",
-        "title": "Make cleanup feel small.",
+        "title": "Name a trip without uploading photos.",
         "body": [
-          "Libraries grow faster than anyone sorts them. Handpick offers manageable sets such as This Week, On This Day, or Large Files, then shows one photo at a time with a few direct actions and undo."
+          "Handpick groups photos by date and location on the device. To name a trip, it sends coordinates to Apple’s geocoder. I cache successful place names locally to avoid repeated requests and retry failed lookups the next time the trip appears."
         ]
       },
       {
         "eyebrow": "02 / Implementation",
-        "title": "Stage deletions before they happen.",
+        "title": "Let people correct a suggestion.",
         "body": [
-          "Every photo the app has seen is unreviewed, kept, pending removal, or deleted. Delete moves a photo to Handpick's own trash; only a confirmed batch reaches PhotoKit, where iOS asks once more.",
-          "A background scan reads each photo with Vision for similarity, quality, and faces. Duplicates are only suggested within a three-minute window at a high similarity bar, because inventing one asks someone to delete a photo they wanted."
+          "A blurry photo might be the only shot someone has of a moment. In Junk first, I show why Handpick flagged each photo and leave the decision to the person reviewing it.",
+          "Tapping Keep hides that suggestion for 30 days. Keeping it again stops Handpick from suggesting it for good."
         ]
       },
       {
         "eyebrow": "03 / Notes",
-        "title": "Still in development.",
+        "title": "Keep the next photo responsive.",
         "body": [
-          "There is no public build yet. The project is generated with Tuist, built and tested in Xcode Cloud, and covered by unit and UI tests. The captures here are App Store screenshots with a demo photo library."
+          "The scanner and the review screen share PhotoKit. On a cool phone, the scanner can read four photos at once. Opening a review deck limits it to one, leaving room for the next photo. Scanning pauses when iOS reports serious or critical thermal pressure."
         ]
       }
     ],

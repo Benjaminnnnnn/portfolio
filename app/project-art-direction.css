@@ -18,7 +18,7 @@
 .study-layout-sequence .study-panel-1 { grid-column: span 8; }
 .study-layout-sequence .study-panel-2 { grid-column: span 4; }
 .study-relay .study-chapter { grid-column: 1 / -1; }
-.study-petclinic-devops .study-panel-1, .study-petclinic-devops .study-panel-2 { grid-column: span 6; }
+.study-petclinic-devops .study-chapter { grid-column: 1 / -1; }
 .study-art-directed .study-screen-spread { margin: 0 0 8px; min-width: 0; grid-column: 1 / -1; }
 .study-screen-spread figcaption { display: flex; align-items: baseline; gap: 12px 28px; margin-top: 12px; }
 .study-screen-spread figcaption > span { flex-shrink: 0; font: 10px/1.6 "mono", monospace; }
@@ -40,7 +40,6 @@
 .study-art-directed .diagram-box.muted { background: transparent; color: inherit; opacity: .8; }
 .study-art-directed .diagram-footnote { color: inherit; opacity: .8; }
 .study-art-directed .study-panel-3 .project-diagram { padding-block: 42px; }
-.study-art-directed .environment-boundary { background: color-mix(in srgb, var(--study-paper), white 30%); border-color: var(--project-accent); }
 .study-art-directed .page-slots > div { border-color: var(--project-accent); background: var(--study-contrast); }
 .study-art-directed .page-lines { color: var(--project-accent); }
 .study-art-directed .rule-gate { border-color: var(--project-accent); }
@@ -59,13 +58,27 @@
 .study-xv6 .kernel-map > div, .study-xv6 .kernel-base { background: #223027; border-color: #58794c; color: var(--study-ink); }
 .study-xv6 .syscall-boundary { color: #bbdc96; border-color: #58794c; }
 .study-xv6 .study-panel-2 .study-image-button { background: #0c120e; }
+.study-handpick .article-shell { padding-top: 36px; }
+.study-handpick .handpick-intro { margin-top: 22px; font-size: clamp(19px, 1.65vw, 22px); line-height: 1.35; letter-spacing: -.02em; }
+.study-handpick .handpick-intro a, .study-handpick section a[target] { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 800px) {
+  .study-handpick .study-header { display: grid; grid-template-columns: 40% 60%; grid-template-rows: auto auto 1fr; }
+  .study-handpick .study-back { grid-column: 1 / -1; justify-self: start; }
+  .study-handpick .handpick-intro { grid-area: 2 / 2 / 4 / 3; margin-top: 0; }
+}
 .study-relay .diagram-leases { background: #202d35; color: #f1e9df; }
-.study-relay .diagram-leases .diagram-box { background: #2c3c46; border-color: #71818a; }
-.study-relay .diagram-leases .diagram-box.accent { background: #f4c4ab; border-color: #f4c4ab; color: #402b22; }
+.lease-proof h3 { font-size: 24px; font-weight: 550; }
+.lease-proof dl { display: grid; grid-template-columns: 1fr 2.3fr; margin-block: 20px; }
+.lease-proof dt, .lease-proof dd { padding: 16px 0; border-top: 1px solid #52616b; line-height: 1.5; font-size: 15px; }
+.lease-proof dt { font-weight: 600; color: #f4c4ab; }
+.lease-proof p, .lease-proof code { font-size: 13px; line-height: 1.6; }
+@media (max-width: 550px) {
+  .lease-proof dl { display: block; }
+  .lease-proof dt { padding-bottom: 4px; }
+  .lease-proof dd { border: 0; padding-top: 0; }
+}
 .study-relay .diagram-throughput { background: #f2dfd3; }
 .study-relay .chart-track > span { background: #a43f23; }
-.study-petclinic-devops .study-panel-1 .project-diagram,
-.study-petclinic-devops .study-panel-2 .project-diagram { min-height: 510px; }
 
 @media (max-width: 1050px) and (min-width: 761px) {
   .study-layout-sequence .study-panel-1, .study-layout-sequence .study-panel-2 { grid-column: span 6; }
@@ -87,6 +100,4 @@
   .study-screen-spread figcaption p { margin-top: 5px; }
   .study-art-directed .project-diagram { min-height: 300px; padding: 24px 16px; }
   .study-art-directed .study-panel-3 .project-diagram { padding-block: 28px; }
-  .study-petclinic-devops .study-panel-1 .project-diagram,
-  .study-petclinic-devops .study-panel-2 .project-diagram { min-height: 300px; }
 }
