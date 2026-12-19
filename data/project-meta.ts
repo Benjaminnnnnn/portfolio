@@ -10,6 +10,7 @@ export type ProjectMeta = {
 };
 
 export const projectMeta: Record<PortfolioProjectSlug, ProjectMeta> = {
+  "city-3d": { years: "2026", kind: "Computer vision", specimen: "One flight over the trained city block, as points and as splats. Scene: MatrixCity, CC BY-NC 4.0" },
   poreia: { years: "2026", kind: "AI product", specimen: "Prompt bar and example requests over the home screen's photograph (Pexels)" },
   "tartan-tickets": { years: "2026", kind: "Team project", specimen: "Refund confirmation wording from Scotty's system prompt, over the events page capture" },
   companion: { years: "2026", kind: "iOS app", specimen: "Object renders from the landing page; image-generated, not app output" },

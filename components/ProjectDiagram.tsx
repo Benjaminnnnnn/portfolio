@@ -77,6 +77,9 @@ export function ProjectDiagram({ kind, slug }: { kind: DiagramKind; slug: string
     case "ppe-compare":
       drawing = <div><div className="diagram-pair"><Box label="Trial A">Baseline gear</Box><Box label="Trial B" tone="accent">Gear under test</Box></div><div className="branch-line" /><div className="rule-gate"><span>Same subject?</span><span>Same task?</span><span>Same protocol?</span></div><Arrow>matched</Arrow><Box label="Difference per metric">With the direction each metric favours</Box><div className="diagram-footnote">Descriptive only: no overall score, p-value, or causal claim.</div></div>;
       break;
+    case "splat-blocks":
+      drawing = <div><div className="diagram-pair splat-plans"><div className="splat-plan"><i /></div><div className="splat-plan is-split"><i /><i /><i /><i /></div></div><div className="diagram-pair"><Arrow>one run</Arrow><Arrow>four runs, then merge</Arrow></div><div className="diagram-pair"><Box label="25.14 dB">45% of memory · 32 min</Box><Box label="25.24 dB" tone="accent">37% of memory · 2 h</Box></div><div className="diagram-footnote">Neighbouring blocks overlap by 20%. Each keeps only its own core, so the overlap is trained twice and stored once.</div></div>;
+      break;
     case "content": {
       drawing = slug === "cypress" ? <div className="entity-drawing"><Box label="Next.js interface">Accounts · workspaces · navigation</Box><Arrow>backend services</Arrow><Box label="Supabase" tone="accent">PostgreSQL data</Box><div className="entity-storage">Drizzle describes the database model in TypeScript.</div></div>
         : <div className="entity-drawing"><Box label="Creator" tone="accent" /><div className="branch-line" /><div className="diagram-pair"><Box label="Profile">Creator information</Box><div><Box label="Videos">Published clips</Box><Arrow /><Box label="Reactions" /></div></div><div className="diagram-footnote">Content stored through Sanity · conceptual view</div></div>;

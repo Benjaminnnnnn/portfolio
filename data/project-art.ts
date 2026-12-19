@@ -9,11 +9,14 @@ type ProjectArt = {
   contrast: string;
   layout: "spread" | "diptych" | "sequence";
   screen?: string;
+  // A recording of the interface, shown in place of the still capture.
+  screenVideo?: string;
 };
 
 // Editorial concepts are separate from project.cover, the real interface capture.
 // Prompts and provenance: docs/project-art-prompts.json.
 export const projectArt: Record<PortfolioProjectSlug, ProjectArt> = {
+  "city-3d": { alt: "Aerial view of a reconstructed city block", medium: "Gaussian splats / aerial survey", paper: "#e3e7ee", ink: "#1f2836", accent: "#4c6fae", contrast: "#d9e3b4", layout: "spread", screen: "One real upload on a MacBook Pro: the public Barn photos, played as a 41-second video. It took 10 min 41 s, sped up about 60 times here. The last part flies the finished scene. The frame rate on screen is the recorder's.", screenVideo: "/project-media/city-3d/demo" },
   poreia: { alt: "Poreia's home screen over a dusk mountain photograph", medium: "Dusk photograph / one sentence", paper: "#f1e3d9", ink: "#3a2a2a", accent: "#a8452f", contrast: "#c9d6e2", layout: "spread", screen: "The live home screen. Generating a trip requires signing in, so no itinerary is shown." },
   "tartan-tickets": { alt: "Tartan Tickets events page with the Scotty assistant panel open", medium: "Tartan red / one confirmation", paper: "#f3e4e1", ink: "#3d1a1a", accent: "#8f1d1d", contrast: "#cfe3d2", layout: "diptych", screen: "A local build of the frontend with no backend running, so the event list is empty. The Scotty panel shows its greeting and quick actions." },
   companion: { alt: "Companion landing page with floating collectible objects", medium: "Pastel plastic / small objects", paper: "#eef3ea", ink: "#1f2d27", accent: "#1e7a55", contrast: "#f6d3df", layout: "sequence", screen: "The web landing page. Its user counts and rating are placeholder copy, and the objects are image-model renders." },

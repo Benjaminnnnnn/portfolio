@@ -1,3 +1,4 @@
+import { LoopVideo } from "@/components/LoopVideo";
 import { withBasePath } from "@/lib/base-path";
 
 // One graphic object per project, built from that project's own material:
@@ -23,7 +24,7 @@ function Relay() {
 }
 
 function Handpick() {
-  return <div className="sp-handpick">
+  return <div className="sp-handpick" style={{ ["--hp-photo" as string]: `url(${img("handpick-cinque-terre")})` }}>
     <div className="sp-handpick-stack">
       <img className="sp-hp-back sp-hp-2" src={img("handpick-latte-art")} alt="" />
       <img className="sp-hp-back sp-hp-1" src={img("handpick-golden-puppy")} alt="" />
@@ -161,8 +162,13 @@ function PpeMotion() {
   </div>;
 }
 
+function City3d() {
+  // One flight rendered twice in the viewer, as points and as splats, with a line sweeping between them.
+  return <LoopVideo className="sp-bg" src="/project-media/city-3d/city" />;
+}
+
 const pieces: Record<string, () => React.JSX.Element> = {
-  relay: Relay, handpick: Handpick, splendor: Splendor, "algo-explorer": AlgoExplorer, "simple-db": SimpleDb,
+  "city-3d": City3d, relay: Relay, handpick: Handpick, splendor: Splendor, "algo-explorer": AlgoExplorer, "simple-db": SimpleDb,
   "petclinic-devops": PetClinic, "333gle": Gle333, xv6: Xv6, cypress: Cypress,
   "leetcode-clone": LeetCode, cliphop: ClipHop, poreia: Poreia, "tartan-tickets": TartanTickets,
   companion: Companion, "ppe-motion": PpeMotion,

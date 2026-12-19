@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 const origin = process.argv[2] ?? "http://127.0.0.1:3000";
 const routes = [
   "/",
+  "/city-3d",
   "/relay",
   "/handpick",
   "/simple-db",
@@ -39,7 +40,7 @@ for (const route of routes) {
   if (route !== "/") {
     assert.equal(await page.locator(".article-shell").count(), 1, `${route} is missing the case-study shell`);
     if (route === "/handpick") assert.equal(await page.locator(".study-handpick figure img").count(), 3);
-    else assert.equal(await page.locator(".study-chapter").count(), 3, `${route} is missing case-study chapters`);
+    else assert.equal(await page.locator(".study-chapter").count(), route === "/city-3d" ? 9 : 3, `${route} is missing case-study chapters`);
   }
   const brokenVisibleImages = await page.locator("img:visible").evaluateAll((images) => images.filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenVisibleImages, [], `${route} has broken visible images`);

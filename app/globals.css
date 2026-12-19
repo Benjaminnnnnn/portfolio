@@ -205,7 +205,7 @@ html[data-inverse="true"] .custom-scroll-rail {
 
 .grid-overlay {
   position: fixed;
-  z-index: 40;
+  z-index: 1;
   inset: 0 var(--grid-gutter);
   pointer-events: none;
   border-inline: 1px solid var(--grid-color);
