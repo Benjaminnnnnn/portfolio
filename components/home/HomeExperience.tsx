@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { GridOverlay } from "../site/GridOverlay";
+import { LocaleProvider } from "../site/LocaleProvider";
 import { SiteChrome } from "../site/SiteChrome";
 import { useHomeIntroAnimation } from "./animation/useHomeIntroAnimation";
 import { LoadingScreen } from "./chrome/LoadingScreen";
@@ -22,6 +23,7 @@ export function HomeExperience() {
   useHomeIntroAnimation(root, loading.introReady);
 
   return (
+    <LocaleProvider>
     <div ref={root} className={`home-root${loading.introReady ? " intro-ready" : ""}`}>
       <HomeVisualCanvas
         onProgress={loading.handleSceneProgress}
@@ -42,5 +44,6 @@ export function HomeExperience() {
         <ContactSection />
       </main>
     </div>
+    </LocaleProvider>
   );
 }

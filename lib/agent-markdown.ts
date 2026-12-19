@@ -20,7 +20,7 @@ export function homeMarkdown() {
     "",
     `> ${profile.description}`,
     "",
-    `I'm ${profile.name}, a master's student at Carnegie Mellon. My projects range from multiplayer games and learning tools to databases and background job systems. Previously at Microsoft, I worked on people identification for Teams Rooms. I'm looking for software engineering roles where I can keep building and learning with a team.`,
+    `I'm ${profile.name}, a product-minded software engineer shipping AI applications, iOS/web products, and the distributed systems that power them—from LLM-driven workflows to fault-tolerant job queues. Previously at Microsoft, I worked on production people identification for Teams Rooms. Completed my master's at Carnegie Mellon, I'm looking to join a team where I can own high-impact products end to end.`,
     "",
     `- Website: ${siteUrl}/`,
     `- Email: ${profile.email}`,
