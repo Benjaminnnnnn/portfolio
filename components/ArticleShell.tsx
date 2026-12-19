@@ -6,6 +6,7 @@ import { projectArt } from "@/data/project-art";
 import { projectMeta } from "@/data/project-meta";
 import { SiteChrome } from "./site/SiteChrome";
 import { LeaseReplay } from "./LeaseReplay";
+import { CityFigure } from "./CityFigure";
 import { LoopVideo } from "./LoopVideo";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { ProjectDiagram } from "./ProjectDiagram";
@@ -26,8 +27,8 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
         <article className="article-shell">
           <header className="study-header">
             <Link className="study-back" href="/#work">← All projects</Link>
-            <h1>{project.title}</h1>
-            <p className="study-context">{project.context} · {meta.years}</p>
+            <h1>{project.study?.title ?? project.title}</h1>
+            <p className="study-context">{project.study && `${project.title} · `}{project.context} · {meta.years}</p>
           </header>
           <figure className="study-hero">
             <div className="study-hero-stage specimen-host"><ProjectArtwork slug={slug} alt={project.coverAlt} /></div>
@@ -40,6 +41,11 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
             {project.sourceStatus ? <span className="study-source project-source-pending">{sourceNote[project.sourceStatus]}</span> : <a className="study-source" href={project.sourceUrl} target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a>}
           </section>
 
+          {project.study && <section className="study-finding" aria-label="Main result">
+            <p>{project.study.finding}</p>
+            <dl>{project.study.figures.map(figure => <div key={figure.label}><dt>{figure.label}</dt><dd>{figure.value}</dd></div>)}</dl>
+          </section>}
+
           <div className="study-gallery">
             {art.screen && <figure className="study-screen-spread">
               {art.screenVideo
@@ -48,9 +54,9 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
               <figcaption><span>{art.screenVideo ? "Interface recording" : "Interface capture"}</span><p>{art.screen}</p></figcaption>
             </figure>}
             {visuals.map((visual, index) => {
-              return <section className={`study-chapter study-panel-${index + 1}${visual.replay ? " study-chapter-replay" : ""}${visual.crop || visual.video ? " study-panel-capture" : " study-panel-diagram"}`} key={visual.title} aria-labelledby={`detail-${index}`}>
+              return <section className={`study-chapter study-panel-${index + 1}${visual.replay ? " study-chapter-replay" : ""}${visual.wide ? " study-chapter-wide" : ""}${visual.crop || visual.video || visual.figure ? " study-panel-capture" : " study-panel-diagram"}`} key={visual.title} aria-labelledby={`detail-${index}`}>
                 <figure className="study-visual">
-                  {visual.video ? <LoopVideo className="study-video" src={visual.video} label={`${visual.title}. ${visual.caption}`} /> : visual.crop ? <StudyImage src={project.cover} alt={project.coverAlt} visual={visual} /> : visual.replay ? <LeaseReplay /> : <ProjectDiagram kind={visual.diagram!} slug={slug} />}
+                  {visual.figure ? <CityFigure kind={visual.figure} /> : visual.video ? <LoopVideo className="study-video" src={visual.video} label={`${visual.title}. ${visual.caption}`} /> : visual.crop ? <StudyImage src={project.cover} alt={project.coverAlt} visual={visual} /> : visual.replay ? <LeaseReplay /> : <ProjectDiagram kind={visual.diagram!} slug={slug} />}
                   <figcaption><span className="study-panel-number" aria-hidden="true">0{index + 1}</span><div><h2 id={`detail-${index}`}>{visual.title}</h2><p>{visual.caption}</p></div></figcaption>
                 </figure>
               </section>;

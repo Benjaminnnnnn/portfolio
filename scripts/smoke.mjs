@@ -39,7 +39,7 @@ for (const route of routes) {
   assert.ok((await page.title()).length > 4, `${route} is missing a document title`);
   if (route !== "/") {
     assert.equal(await page.locator(".article-shell").count(), 1, `${route} is missing the case-study shell`);
-    assert.equal(await page.locator(".study-chapter").count(), 3, `${route} is missing case-study chapters`);
+    assert.equal(await page.locator(".study-chapter").count(), route === "/city-3d" ? 9 : 3, `${route} is missing case-study chapters`);
   }
   const brokenVisibleImages = await page.locator("img:visible").evaluateAll((images) => images.filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenVisibleImages, [], `${route} has broken visible images`);

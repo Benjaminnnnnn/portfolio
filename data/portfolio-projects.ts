@@ -26,6 +26,8 @@ export type PortfolioProject = {
   sourceUrl: string;
   // "pending": will be published. "private": course, team, or sponsor repository.
   sourceStatus?: "pending" | "private";
+  // A research-style opening for the case study: descriptive title, one finding, its numbers.
+  study?: { title: string; finding: string; figures: { value: string; label: string }[] };
   demoUrl?: string;
   metrics: readonly ProjectMetric[];
   chapters: readonly ProjectChapter[];
@@ -52,6 +54,15 @@ export const portfolioProjects = {
     cover: "/project-media/city-3d/demo-poster.webp",
     coverAlt: "The city-3d upload page: a progress list beside a 3D view of a barn",
     accent: "#4c6fae",
+    study: {
+      title: "A city block in 3D, trained on a 16 GB laptop",
+      finding: "Training the block in four pieces matched the image quality of a single run and cut peak memory by 16%, at 3.7 times the training time.",
+      figures: [
+        { value: "25.24 dB", label: "image quality in four pieces, 25.14 in one" },
+        { value: "6.4 GB", label: "peak memory in four pieces, 7.7 in one" },
+        { value: "0.38 dB", label: "extra loss where pieces join, target under 0.5" },
+      ],
+    },
     stack: ["Python", "COLMAP", "Gaussian splatting", "Brush", "PyTorch", "three.js", "Spark", "TypeScript"],
     sourceUrl: "https://github.com/Benjaminnnnnn/city-3d",
     sourceStatus: "private",
@@ -63,7 +74,7 @@ export const portfolioProjects = {
     chapters: [
       { eyebrow: "01 / Cameras", title: "Work out where every photo was taken.", body: ["Blurred and repeated frames are dropped, then COLMAP recovers the position of each remaining photo. On the public Barn scene all 410 photos landed in one model, a median 1.2 cm from the benchmark's own camera positions."] },
       { eyebrow: "02 / Blocks", title: "Cut the scene up so it fits in memory.", body: ["A large scene is split into an overlapping grid. Each block trains by itself, keeps only its own core, and is merged with its neighbours. On one MatrixCity block, four pieces matched the quality of a single run with a lower memory peak. The joins cost 0.38 dB, under the 0.5 dB target.", "More overlap helps the joins. At half the training steps, going from 10% to 30% overlap cut the seam gap from 0.90 dB to 0.42 dB."] },
-      { eyebrow: "03 / Streaming and limits", title: "Send the near parts first.", body: ["The viewer streams levels of detail as the camera moves. The city block first ran at 10 frames per second. The cause was splat size on screen, not splat count; capping the radius brought the median to 67 on an M1 Pro, though about one frame in twenty is still slow.", "Shape is the weak point. Measured against laser scans and exact city geometry, the surfaces are noisy: F1 is 0.12 at half a metre on the city block. The pictures look right from where photos were taken and fall apart further away."] },
+      { eyebrow: "03 / Streaming and limits", title: "Send the near parts first.", body: ["The viewer streams levels of detail as the camera moves. The city block first ran at 10 frames per second. The cause was splat size on screen, not splat count; capping the radius brought the median to 67 on an M1 Pro, though about one frame in twenty is still slow.", "Shape is the weak point. Measured against laser scans and exact city geometry, the surfaces are noisy: F1 is 0.12 at half a metre on the city block. The pictures look right from where photos were taken and fall apart further away.", "Coverage decides quality. Five of the six worst test views look out over the edge of the block, where a median of 15 or 16 training images see each point. Those views score 17 to 23 dB, and training the block in one piece does not fix them."] },
     ],
   },
   poreia: {

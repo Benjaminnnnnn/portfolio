@@ -43,8 +43,9 @@ try {
   for (const route of links) {
     const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
     assert.equal(response.status(), 200, route);
-    assert.equal(await page.locator(".study-chapter").count(), 3, `${route} chapters`);
-    assert.equal(await page.locator(".study-visual").count(), 3, `${route} visual details`);
+    const panels = route.includes("city-3d") ? 9 : 3;
+    assert.equal(await page.locator(".study-chapter").count(), panels, `${route} chapters`);
+    assert.equal(await page.locator(".study-visual").count(), panels, `${route} visual details`);
     assert.equal(await page.locator(".study-flow, .study-overview, .study-metrics").count(), 0, `${route} still has the old text-heavy sections`);
     assert.equal(await page.getByText("The core loop", { exact: true }).count(), 0);
     const headerHeight = await page.locator(".study-header").evaluate(node => node.getBoundingClientRect().height);
@@ -106,6 +107,11 @@ try {
     await page.locator("body").click({ position: { x: 5, y: 100 } });
     await page.screenshot({ path: `${output}/${route.replaceAll("/", "")}-detail-desktop.png` });
   }
+  await page.goto(`${origin}/city-3d`, { waitUntil: "networkidle" });
+  const divider = page.locator(".compare").first();
+  await divider.getByRole("slider").focus();
+  await page.keyboard.press("End");
+  assert.equal(await divider.evaluate(node => node.style.getPropertyValue("--at")), "100%", "comparison divider follows the keyboard");
   assert.equal(fullCaptures, 11, "eleven UI projects retain large original interface captures");
   await page.goto(`${origin}/relay`, { waitUntil: "networkidle" });
   for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Next event" }).click();

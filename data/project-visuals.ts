@@ -1,6 +1,7 @@
 import type { PortfolioProjectSlug } from "./portfolio-projects";
 
 export type DiagramKind = "leases" | "throughput" | "buffer" | "transactions" | "operators" | "environments" | "checks" | "monitoring" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "removal" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "capture-flow" | "task-detect" | "ppe-compare" | "splat-blocks";
+export type CityFigureKind = "pipeline" | "unseen" | "seam" | "results" | "overlap" | "failure";
 export type StudyVisual = {
   title: string;
   caption: string;
@@ -9,6 +10,8 @@ export type StudyVisual = {
   replay?: boolean;
   // Path without extension: <video>.mp4 and its still, <video>-poster.webp.
   video?: string;
+  figure?: CityFigureKind;
+  wide?: boolean;
 };
 
 export const projectScopeNotes: Record<PortfolioProjectSlug, string> = {
@@ -32,11 +35,17 @@ export const projectScopeNotes: Record<PortfolioProjectSlug, string> = {
 
 // Crops refer to the existing project images, not additional product screens.
 // Diagrams are explanatory drawings, not captures of running services.
-export const projectVisuals: Record<PortfolioProjectSlug, readonly [StudyVisual, StudyVisual, StudyVisual]> = {
+export const projectVisuals: Record<PortfolioProjectSlug, readonly StudyVisual[]> = {
   "city-3d": [
+    { title: "From a video to a web page", figure: "pipeline", wide: true, caption: "Frames, cameras and the viewer show Barn. Blocks and splats show the city, cut along the lines drawn here. Each lime dot is one of Barn's 410 recovered camera positions, a median 1.2 cm from the benchmark's own." },
+    { title: "A photo the model never saw", figure: "unseen", wide: true, caption: "Drag to compare. One in eight Barn photos was kept out of training for testing. This one scores 29.20 dB, close to the 29.26 dB average. Scene: Tanks and Temples, CC BY 4.0." },
+    { title: "Four pieces, one city block", diagram: "splat-blocks", caption: "The same block trained whole and in four. Each piece gets the full 15,000 steps, which is why four take longer." },
+    { title: "Where the pieces join", figure: "seam", caption: "A test view of the city. The lime outline marks everything within 20 m of a join. Pixels there lose 0.38 dB more than in the one-piece run." },
+    { title: "Results", figure: "results", wide: true, caption: "Average over test images kept out of training. Higher is better for PSNR and SSIM, lower for LPIPS. Each row is a single run, so small gaps such as 25.14 against 25.24 dB may be noise." },
+    { title: "More overlap, cleaner joins", figure: "overlap", caption: "The city block in four pieces at 7,500 steps each. Sharing 30% instead of 10% between neighbours cuts the loss by more than half." },
+    { title: "Where it breaks", figure: "failure", caption: "The worst test view, at 17.4 dB. Its scenery appears in a median of 15 training images, against 35 for the middle test view. Training in one piece did worse here, at 15.1 dB, which points to thin coverage rather than the cut." },
     { title: "A real building", video: "/project-media/city-3d/barn", caption: "Rebuilt from 410 photos, 2.5 million splats. Scene: Barn, Tanks and Temples, CC BY 4.0." },
     { title: "A garden table", video: "/project-media/city-3d/garden", caption: "Rebuilt from 185 photos, 1.9 million splats. Scene: garden, Mip-NeRF 360." },
-    { title: "Four pieces, one city block", diagram: "splat-blocks", caption: "Held-out image quality and peak memory for the same block, 15,000 steps per training run." },
   ],
   poreia: [
     { title: "One sentence is enough", crop: { x: 20, y: 45.5, width: 60, height: 20 }, caption: "The prompt bar from the live home screen, with its placeholder trip." },
