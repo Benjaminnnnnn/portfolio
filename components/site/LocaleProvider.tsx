@@ -7,8 +7,7 @@ export type Locale = "en" | "zh-TW";
 type Pair = readonly [string, string];
 
 const en = {
-  switchLabel: "中文",
-  switchLang: "zh-TW",
+  language: "Language",
   // Header and status chrome
   brandAria: "Benjamin Zhuang home",
   navAria: "Primary navigation",
@@ -50,8 +49,7 @@ const en = {
 };
 
 const zhTW: typeof en = {
-  switchLabel: "EN",
-  switchLang: "en",
+  language: "語言",
   brandAria: "Benjamin Zhuang 首頁",
   navAria: "主選單",
   work: "作品",
@@ -95,7 +93,10 @@ const zhTW: typeof en = {
 
 const copy = { en, "zh-TW": zhTW };
 
-type LocaleContextValue = { locale: Locale; t: typeof en; toggle?: () => void };
+// Each language is listed in its own script, whatever the current locale.
+export const localeNames: Record<Locale, string> = { en: "English", "zh-TW": "繁體中文" };
+
+type LocaleContextValue = { locale: Locale; t: typeof en; setLocale?: (locale: Locale) => void };
 
 // Without a provider (case-study pages) the chrome renders English and hides the switch.
 const LocaleContext = createContext<LocaleContextValue>({ locale: "en", t: en });
@@ -112,13 +113,12 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     return () => { document.documentElement.lang = "en"; };
   }, [locale]);
 
-  const toggle = () => {
-    const next = locale === "en" ? "zh-TW" : "en";
+  const choose = (next: Locale) => {
     window.localStorage.setItem("locale", next);
     setLocale(next);
   };
 
-  return <LocaleContext.Provider value={{ locale, t: copy[locale], toggle }}>{children}</LocaleContext.Provider>;
+  return <LocaleContext.Provider value={{ locale, t: copy[locale], setLocale: choose }}>{children}</LocaleContext.Provider>;
 }
 
 export const useLocale = () => useContext(LocaleContext);
