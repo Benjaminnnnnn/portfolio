@@ -717,6 +717,10 @@ html[data-inverse="true"] .hyper-section { color: #fff; }
   font-variation-settings: "wdth" 120;
 }
 
+/* CJK glyphs fill the em box, so the tight Latin display leading makes lines collide. */
+:lang(zh-TW) .hero-copy h1,
+:lang(zh-TW) .hyper-center { line-height: 1.1; letter-spacing: 0; }
+
 .stage-primary { opacity: 1; visibility: visible; }
 
 .stage-principles {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type PointerEvent } from "react";
+import { useLocale } from "../../../site/LocaleProvider";
 import { SectionFrame } from "../../shared/SectionFrame";
 import { ProjectCard } from "./ProjectCard";
 import { projects } from "./projects";
@@ -18,6 +19,7 @@ function light(event: PointerEvent) {
 export function WorkSection() {
   const section = useRef<HTMLElement>(null);
   const grid = useRef<HTMLDivElement>(null);
+  const { t } = useLocale();
   useProjectReveal(section, grid);
 
   // While cards fill the screen, the fixed header gets a backing (see work.css).
@@ -33,12 +35,12 @@ export function WorkSection() {
 
   return (
     <SectionFrame ref={section} name="work" className="work-section work-gallery-section" id="work">
-      <header className="work-gallery-heading"><h2>Selected work</h2><p>{projects.length} projects: AI products, web and iOS apps, systems, and coursework</p></header>
+      <header className="work-gallery-heading"><h2>{t.workTitle}</h2></header>
       <div ref={grid} className="projects-grid work-gallery-grid" onPointerMove={light}>
         {projects.map((project) => <ProjectCard project={project} key={project.slug} />)}
       </div>
       <div className="work-fade" aria-hidden="true" />
-      <a className="all-repositories" href="https://github.com/Benjaminnnnnn?tab=repositories" target="_blank" rel="noreferrer">All repositories on GitHub <span aria-hidden="true">↗</span></a>
+      <a className="all-repositories" href="https://github.com/Benjaminnnnnn?tab=repositories" target="_blank" rel="noreferrer">{t.allRepos} <span aria-hidden="true">↗</span></a>
     </SectionFrame>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { useLocale } from "../../../site/LocaleProvider";
 import { SectionFrame } from "../../shared/SectionFrame";
 import { CursorMorphCanvas } from "./CursorMorphCanvas";
 import { HyperspaceCanvas } from "./HyperspaceCanvas";
@@ -10,6 +11,7 @@ import { usePurposeTimeline } from "./usePurposeTimeline";
 export function PurposeSection() {
   const section = useRef<HTMLElement>(null);
   const ringProgress = usePurposeTimeline(section);
+  const { t } = useLocale();
 
   return (
     <>
@@ -18,41 +20,23 @@ export function PurposeSection() {
         <div className="hyper-sticky">
           <HyperspaceCanvas />
           <div className="hyper-stage stage-primary hyper-center">
-            <span>BUILD IT</span>
-            <span>THEN</span>
-            <span>TEST IT</span>
+            {t.purposePrimary.map((word, index) => <span key={index}>{word}</span>)}
           </div>
           <div className="hyper-stage stage-secondary hyper-center">
-            <span>FOLLOW</span>
-            <span>THE</span>
-            <span>DETAILS</span>
+            {t.purposeSecondary.map((word, index) => <span key={index}>{word}</span>)}
           </div>
           <div className="hyper-stage stage-principles">
             <SourceRings progress={ringProgress} />
-            <p className="principle p1">
-              Read the
-              <br />
-              source.
-            </p>
-            <p className="principle p2">
-              Trace the
-              <br />
-              request.
-            </p>
-            <p className="principle p3">
-              Test what
-              <br />
-              can fail.
-            </p>
-            <p className="principle p4">
-              Write down
-              <br />
-              what changed.
-            </p>
+            {t.principles.map(([first, second], index) => (
+              <p className={`principle p${index + 1}`} key={index}>
+                {first}
+                <br />
+                {second}
+              </p>
+            ))}
           </div>
           <div className="hyper-stage stage-final hyper-center">
-            <span>KEEP</span>
-            <span>LEARNING</span>
+            {t.purposeFinal.map((word, index) => <span key={index}>{word}</span>)}
           </div>
         </div>
       </SectionFrame>

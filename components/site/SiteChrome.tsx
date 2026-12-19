@@ -5,6 +5,7 @@ import { withBasePath } from "@/lib/base-path";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrambleText } from "../animation/ScrambleText";
+import { useLocale } from "./LocaleProvider";
 import { PointerCoordinates } from "./PointerCoordinates";
 import { type ThemeMode, useThemeMode } from "./ThemeModeProvider";
 
@@ -45,6 +46,7 @@ function themeKey(theme: ThemeMode) {
 export function SiteChrome({ scramble = false }: { scramble?: boolean }) {
   const pathname = usePathname();
   const { theme, setTheme, cycleTheme } = useThemeMode();
+  const { t, toggle: toggleLocale } = useLocale();
   const [time, setTime] = useState("--:--");
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [soundFrame, setSoundFrame] = useState(0);
@@ -162,20 +164,20 @@ export function SiteChrome({ scramble = false }: { scramble?: boolean }) {
     onFocus: () => setHelpVisible(true),
     onBlur: () => setHelpVisible(false),
   };
-  const themeLabel = `THEME[${themeKey(theme)}]`;
-  const soundLabel = `SOUND[${soundEnabled ? soundFrames[soundFrame] : "·"}]`;
+  const themeLabel = `${t.theme}[${themeKey(theme)}]`;
+  const soundLabel = `${t.sound}[${soundEnabled ? soundFrames[soundFrame] : "·"}]`;
 
   return (
     <>
       <header className="site-header">
-        <Link href="/" className="brand" aria-label="Benjamin Zhuang home">
+        <Link href="/" className="brand" aria-label={t.brandAria}>
           {scramble ? <ScrambleText text="BENJAMIN.ZHUANG" /> : "BENJAMIN.ZHUANG"}
         </Link>
-        <nav aria-label="Primary navigation">
+        <nav aria-label={t.navAria}>
           {pathname === "/" ? (
             <>
-              <button onClick={() => jump("work")} aria-label="Work">{scramble ? <ScrambleText text="WORK" /> : "WORK"}</button>
-              <button onClick={() => jump("contact")} aria-label="Contact">{scramble ? <ScrambleText text="CONTACT" /> : "CONTACT"}</button>
+              <button onClick={() => jump("work")} aria-label={t.work}>{scramble ? <ScrambleText text={t.work} /> : t.work}</button>
+              <button onClick={() => jump("contact")} aria-label={t.contact}>{scramble ? <ScrambleText text={t.contact} /> : t.contact}</button>
             </>
           ) : (
             <>
@@ -183,26 +185,25 @@ export function SiteChrome({ scramble = false }: { scramble?: boolean }) {
               <Link href="/#contact">CONTACT</Link>
             </>
           )}
-          <a href={withBasePath("/Zheyi%20Zhuang.pdf")} target="_blank" rel="noopener noreferrer" aria-label="Preview resume PDF (opens in a new tab)">Resume[↓]</a>
-          <button className="site-preference-control" onClick={() => { setHelpVisible(false); cycleTheme(); }} aria-label={`Theme: ${theme}`} {...preferenceEvents}>{themeLabel}</button>
+          <a href={withBasePath("/Zheyi%20Zhuang.pdf")} target="_blank" rel="noopener noreferrer" aria-label={t.resumeAria}>{t.resume}</a>
+          <button className="site-preference-control" onClick={() => { setHelpVisible(false); cycleTheme(); }} aria-label={`${t.theme}: ${t.themeNames[theme]}`} {...preferenceEvents}>{themeLabel}</button>
           <button className="site-preference-control" onClick={() => void toggleSound()} aria-pressed={soundEnabled} {...preferenceEvents}>{soundLabel}</button>
+          {toggleLocale && <button onClick={toggleLocale} lang={t.switchLang}>{t.switchLabel}</button>}
         </nav>
       </header>
       <aside className={`shortcut-help${helpVisible ? " is-visible" : ""}`} aria-hidden={!helpVisible}>
-        <p>
-          Press [L] for light mode, [D] for dark mode, [A] for auto mode, or click THEME. Press [S] to pause or resume background music, or click SOUND; your choice is saved in this browser. [T] scroll to top, [B] scroll to bottom.
-        </p>
+        <p>{t.help}</p>
         <div className="shortcut-help-meta">
           <span>{browserName}</span>
           <span>{viewport}</span>
         </div>
       </aside>
       <div className="site-status site-status-left">
-        <span hidden={nearBottom}>{scramble ? <ScrambleText text={`PITTSBURGH ${time}`} letterDelay={40} /> : `PITTSBURGH ${time}`}</span>
+        <span hidden={nearBottom}>{scramble ? <ScrambleText text={`${t.pittsburgh} ${time}`} letterDelay={40} /> : `${t.pittsburgh} ${time}`}</span>
         <span hidden={!nearBottom}>BENJAMIN ZHUANG (C) 2026</span>
       </div>
       <PointerCoordinates />
-      <button className="site-status site-status-globe" aria-label="Scroll to top" onClick={() => getScrollContainer()?.scrollTo({ top: 0, behavior: "smooth" })}>◎</button>
+      <button className="site-status site-status-globe" aria-label={t.scrollTop} onClick={() => getScrollContainer()?.scrollTo({ top: 0, behavior: "smooth" })}>◎</button>
     </>
   );
 }
