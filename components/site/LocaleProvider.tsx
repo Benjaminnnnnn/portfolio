@@ -25,7 +25,7 @@ const en = {
   loading: "Loading",
   // Hero
   discipline: "Software\nEngineering",
-  heroDescription: "I'm Benjamin Zhuang, a master's student at Carnegie Mellon. I build AI applications and study the systems that run underneath them.",
+  heroDescription: "I'm Benjamin Zhuang, a master's graduate from Carnegie Mellon. I build AI applications and study the systems that run underneath them.",
   heroLines: ["HELLO, I'M BENJAMIN.", "I BUILD THINGS", "AND FIGURE THEM OUT."] as readonly string[],
   // About
   aboutEyebrow: "ABOUT / 01",
