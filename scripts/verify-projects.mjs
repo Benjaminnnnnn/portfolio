@@ -43,6 +43,28 @@ try {
   for (const route of links) {
     const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
     assert.equal(response.status(), 200, route);
+    if (route.replace(/\/$/, "") === "/ppe-motion") {
+      assert.equal(await page.locator(".study-hero polyline").count(), 3);
+      assert.equal(await page.locator('.study-hero [style*="motion-sense.webp"]').count(), 3);
+      assert.ok(await page.evaluate(() => performance.getEntriesByType("resource").some(
+        entry => entry.name.endsWith("/motion-sense.webp") && entry.decodedBodySize > 0
+      )));
+      await page.screenshot({ path: `${output}/motion-sense-desktop.png` });
+      continue;
+    }
+    if (route.replace(/\/$/, "") === "/handpick") {
+      const captures = page.locator('.study-handpick img[src*="/project-media/handpick/"]');
+      assert.equal(await captures.count(), 5);
+      await captures.evaluateAll(nodes => Promise.all(nodes.map(node => {
+        node.loading = "eager";
+        return node.decode();
+      })));
+      assert.equal(await page.locator('.study-handpick a[href="https://handpick-dco.pages.dev/"]').count(), 1);
+      assert.equal(await page.locator('.study-handpick a[href*="id6807108354"]').count(), 2);
+      await page.screenshot({ path: `${output}/handpick-cover-desktop.png` });
+      fullCaptures++;
+      continue;
+    }
     const panels = route.includes("city-3d") ? 9 : 3;
     assert.equal(await page.locator(".study-chapter").count(), panels, `${route} chapters`);
     assert.equal(await page.locator(".study-visual").count(), panels, `${route} visual details`);
@@ -139,7 +161,7 @@ try {
           assert.ok(bounds.x >= -1 && bounds.x + bounds.width <= width + 1, `${route} visual outside screen at ${width}px`);
         }
         if (width === 390) {
-          await page.locator(".study-chapter").first().evaluate(node => node.scrollIntoView({ block: "start" }));
+          await page.locator(".study-chapter, .study-handpick section, .study-ppe-motion .study-hero").first().evaluate(node => node.scrollIntoView({ block: "start" }));
           await page.screenshot({ path: `${output}/${route.replaceAll("/", "")}-detail-mobile.png` });
         }
       }

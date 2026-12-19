@@ -5,6 +5,7 @@ import { withBasePath } from "@/lib/base-path";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrambleText } from "../animation/ScrambleText";
+import { LanguageMenu } from "./LanguageMenu";
 import { useLocale } from "./LocaleProvider";
 import { PointerCoordinates } from "./PointerCoordinates";
 import { type ThemeMode, useThemeMode } from "./ThemeModeProvider";
@@ -46,7 +47,9 @@ function themeKey(theme: ThemeMode) {
 export function SiteChrome({ scramble = false }: { scramble?: boolean }) {
   const pathname = usePathname();
   const { theme, setTheme, cycleTheme } = useThemeMode();
-  const { t, toggle: toggleLocale } = useLocale();
+  const { t } = useLocale();
+  // On the home page every nav label scrambles in with the intro.
+  const label = (text: string) => (scramble ? <ScrambleText text={text} /> : text);
   const [time, setTime] = useState("--:--");
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [soundFrame, setSoundFrame] = useState(0);
@@ -185,10 +188,10 @@ export function SiteChrome({ scramble = false }: { scramble?: boolean }) {
               <Link href="/#contact">CONTACT</Link>
             </>
           )}
-          <a href={withBasePath("/Zheyi%20Zhuang.pdf")} target="_blank" rel="noopener noreferrer" aria-label={t.resumeAria}>{t.resume}</a>
-          <button className="site-preference-control" onClick={() => { setHelpVisible(false); cycleTheme(); }} aria-label={`${t.theme}: ${t.themeNames[theme]}`} {...preferenceEvents}>{themeLabel}</button>
-          <button className="site-preference-control" onClick={() => void toggleSound()} aria-pressed={soundEnabled} {...preferenceEvents}>{soundLabel}</button>
-          {toggleLocale && <button onClick={toggleLocale} lang={t.switchLang}>{t.switchLabel}</button>}
+          <a href={withBasePath("/Zheyi%20Zhuang.pdf")} target="_blank" rel="noopener noreferrer" aria-label={t.resumeAria}>{label(t.resume)}</a>
+          <button className="site-preference-control" onClick={() => { setHelpVisible(false); cycleTheme(); }} aria-label={`${t.theme}: ${t.themeNames[theme]}`} {...preferenceEvents}>{label(themeLabel)}</button>
+          <button className="site-preference-control" onClick={() => void toggleSound()} aria-pressed={soundEnabled} {...preferenceEvents}>{label(soundLabel)}</button>
+          <LanguageMenu reveal={scramble} />
         </nav>
       </header>
       <aside className={`shortcut-help${helpVisible ? " is-visible" : ""}`} aria-hidden={!helpVisible}>

@@ -321,6 +321,46 @@ html[data-inverse="true"] .site-status {
   transition-delay: 0s;
 }
 
+.site-language { position: relative; display: flex; }
+.site-language svg { display: block; width: 1.15em; height: 1.15em; }
+.site-language > button[aria-expanded="true"]::before { border-color: currentColor; }
+
+/* Same surface and motion as .shortcut-help. */
+.site-language-menu {
+  position: absolute;
+  z-index: 75;
+  top: calc(100% + 22px);
+  right: -10px;
+  display: grid;
+  gap: 8px;
+  min-width: 190px;
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+  color: var(--label-1);
+  background: var(--background-elevated);
+  font-size: clamp(14px, 1.25vw, 20px);
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px);
+  transition:
+    opacity 400ms cubic-bezier(0.25, 1, 0.5, 1),
+    transform 400ms cubic-bezier(0.25, 1, 0.5, 1),
+    visibility 0s linear 400ms,
+    color 250ms,
+    background-color 250ms;
+}
+
+.site-language-menu.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+.site-language-menu button { white-space: nowrap; text-align: left; }
+
 .shortcut-help-meta {
   display: flex;
   justify-content: space-between;

@@ -227,7 +227,7 @@
 .specimen-host:hover .sp-co-obj-1 { transform: translate(-50%, -56%) rotate(8deg) scale(1.06); }
 .specimen-host:hover .sp-co-obj-2 { transform: translate(64%, -52%) rotate(17deg); }
 
-/* PPE Motion Analysis — one capture, cut into tasks */
+/* MotionSense — one capture, cut into tasks */
 .sp-ppe { width: 84cqw; }
 .sp-ppe svg { display: block; width: 100%; height: 34cqh; overflow: visible; }
 .sp-ppe-trace { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: .5cqw; }

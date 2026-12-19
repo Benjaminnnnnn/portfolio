@@ -216,17 +216,17 @@ export const portfolioProjects = {
   },
   "ppe-motion": {
     slug: "ppe-motion",
-    title: "PPE Motion Analysis",
+    title: "MotionSense",
     category: "Motion-capture analytics",
     context: "CMU MSE practicum · sponsored by MSA Safety",
     headline: "Does the gear change how a firefighter moves?",
     summary:
-      "A local tool that turns Xsens motion capture into repeatable comparisons between protective-equipment designs: the same subject and the same task, with one piece of gear changed. A command line and a browser workspace drive the same services.",
+      "Our team built MotionSense so MSA Safety engineers could compare how the same firefighter moves in different protective equipment. The browser workspace runs locally, keeping Xsens recordings on the operator’s machine.",
     cover: "/project-media/ppe-motion.svg",
     coverAlt: "Schematic of a continuous motion trace divided into four tasks",
     coverCaption: "Schematic drawn for this case study. It contains no recorded data.",
     accent: "#157a3c",
-    stack: ["Python", "FastAPI", "NumPy", "SciPy", "OpenSim", "SQLite", "Parquet", "React", "TypeScript", "Playwright"],
+    stack: ["Python", "FastAPI", "NumPy", "SciPy", "OpenSim", "SQLite", "Parquet", "React", "Three.js", "TypeScript", "Playwright"],
     sourceUrl: "https://bitbucket.org/msasafety/kinematic-analysis",
     sourceStatus: "private",
     metrics: [
@@ -237,9 +237,9 @@ export const portfolioProjects = {
     chapters: [
       {
         "eyebrow": "01 / Context",
-        "title": "Compare gear, not people.",
+        "title": "Matching the trials",
         "body": [
-          "MSA Safety designs protective equipment. The practicum team built a tool for its engineers: capture a subject in Xsens MVN, import the recording, record what was worn, divide it into tasks, run the analysis, then compare one configuration against another on matched trials."
+          "Each MVNX recording carries a subject, equipment configuration and protocol. Matching the subject, task and protocol lets an engineer change one piece of gear and inspect the difference in each metric. Missing measurements stay missing. The tool reports differences without ranking the gear."
         ]
       },
       {
@@ -252,10 +252,9 @@ export const portfolioProjects = {
       },
       {
         "eyebrow": "03 / Notes",
-        "title": "No score, no p-value.",
+        "title": "Driving the anatomical model",
         "body": [
-          "The tool reports differences on matched trials and which direction each metric favours. It does not produce an overall gear score, a significance test, or a causal claim, and missing measurements stay missing.",
-          "The recordings and repository belong to the sponsor, so this page uses drawings instead of screens. There is no machine-learning model here; task detection is signal processing."
+          "MotionSense maps 23 Xsens segments onto a rigged anatomical model. Each bone follows its segment and the muscles blend across attachments. Engineers can hide the muscles or overlay time-aligned trials to inspect the same joint across configurations."
         ]
       }
     ],
@@ -264,41 +263,41 @@ export const portfolioProjects = {
     slug: "handpick",
     title: "Handpick",
     category: "iOS photo app",
-    context: "Independent product · pre-release",
-    headline: "Clear a cluttered camera roll, one decision at a time.",
-    summary:
-      "An iPhone and iPad app for clearing a cluttered photo library one photo at a time. Keep it, delete it, or sort it into an album, and nothing leaves the library until you confirm the batch.",
-    cover: "/project-media/handpick.webp",
-    coverAlt: "Handpick on iPhone: the Organize home screen, a single photo under review with Keep and Delete, and a collection grid",
+    context: "Independent iOS app",
+    headline: "Sort a camera roll in fewer decisions.",
+    summary: "I built Handpick to group photos on your device. You can save a whole trip as a named album, pick a favorite from a burst, then swipe through the rest.",
+    demoUrl: "https://apps.apple.com/us/app/handpick-photo-organizer/id6807108354",
+    cover: "/project-media/handpick/review.webp",
+    coverAlt: "Handpick on iPhone, reviewing a photo of the Italian coast with Keep, Delete and album shortcuts",
     accent: "#c0573f",
     stack: ["Swift", "SwiftUI", "PhotoKit", "Vision", "WidgetKit", "StoreKit", "Tuist"],
     sourceUrl: "https://github.com/Benjaminnnnnn/handpick",
     metrics: [
       { value: "4", label: "review states per photo" },
-      { value: "0.92", label: "similarity bar before suggesting a duplicate" },
-      { value: "3 min", label: "window for comparing shots" },
+      { value: "1", label: "background scan at a time while reviewing" },
+      { value: "30 days", label: "to recover a deleted photo in Photos" },
     ],
     chapters: [
       {
         "eyebrow": "01 / Context",
-        "title": "Make cleanup feel small.",
+        "title": "Name a trip without uploading photos.",
         "body": [
-          "Libraries grow faster than anyone sorts them. Handpick offers manageable sets such as This Week, On This Day, or Large Files, then shows one photo at a time with a few direct actions and undo."
+          "Handpick groups photos by date and location on the device. To name a trip, it sends coordinates to Apple’s geocoder. I cache successful place names locally to avoid repeated requests and retry failed lookups the next time the trip appears."
         ]
       },
       {
         "eyebrow": "02 / Implementation",
-        "title": "Stage deletions before they happen.",
+        "title": "Let people correct a suggestion.",
         "body": [
-          "Every photo the app has seen is unreviewed, kept, pending removal, or deleted. Delete moves a photo to Handpick's own trash; only a confirmed batch reaches PhotoKit, where iOS asks once more.",
-          "A background scan reads each photo with Vision for similarity, quality, and faces. Duplicates are only suggested within a three-minute window at a high similarity bar, because inventing one asks someone to delete a photo they wanted."
+          "A blurry photo might be the only shot someone has of a moment. In Junk first, I show why Handpick flagged each photo and leave the decision to the person reviewing it.",
+          "Tapping Keep hides that suggestion for 30 days. Keeping it again stops Handpick from suggesting it for good."
         ]
       },
       {
         "eyebrow": "03 / Notes",
-        "title": "Still in development.",
+        "title": "Keep the next photo responsive.",
         "body": [
-          "There is no public build yet. The project is generated with Tuist, built and tested in Xcode Cloud, and covered by unit and UI tests. The captures here are App Store screenshots with a demo photo library."
+          "The scanner and the review screen share PhotoKit. On a cool phone, the scanner can read four photos at once. Opening a review deck limits it to one, leaving room for the next photo. Scanning pauses when iOS reports serious or critical thermal pressure."
         ]
       }
     ],

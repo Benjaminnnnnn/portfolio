@@ -7,7 +7,7 @@ export const systemsProjects = {
     slug: "relay", title: "Relay", category: "Distributed job processing",
     context: "Independent systems study · AI-assisted build",
     headline: "A worker can disappear. Its job shouldn't.",
-    summary: "A Go and PostgreSQL job queue with worker leases, retries, and a recorded crash-recovery experiment. Built to study what happens between accepting a job and finishing it.",
+    summary: "I built a job queue in Go and PostgreSQL, killed a worker mid-job, then tested whether its expired lease could overwrite the replacement worker’s result.",
     cover: "/project-media/relay.svg", coverAlt: "Relay architecture illustration showing a durable queue, three workers, and a reassigned lease.",
     coverCaption: "Architecture illustration. Measurements below come from the recorded local experiment.",
     accent: "#d54d2c", stack: ["Go", "PostgreSQL", "HTTP", "Docker", "GitHub Actions"], sourceUrl: `${source}/relay`, sourceStatus: "pending",

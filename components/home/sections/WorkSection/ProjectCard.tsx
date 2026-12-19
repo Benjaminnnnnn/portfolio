@@ -1,5 +1,5 @@
 import { ProjectArtwork } from "@/components/ProjectArtwork";
-import Link from "next/link";
+import { ProjectLink } from "@/components/site/ProjectTransition";
 import { useLocale } from "@/components/site/LocaleProvider";
 import type { CSSProperties } from "react";
 import type { Project } from "./projects";
@@ -18,11 +18,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const { t } = useLocale();
   return (
     <article className="project-card project-card-gallery" data-project-card style={{ "--card-accent": art.accent, "--card-paper": art.paper, "--card-ink": art.ink } as CSSProperties}>
-      <Link className="project-media specimen-host" href={project.href} aria-label={t.readCaseStudy.replace("{title}", project.title)}>
+      <ProjectLink className="project-media specimen-host" href={project.href} aria-label={t.readCaseStudy.replace("{title}", project.title)}>
         <ProjectArtwork slug={project.slug} alt={project.alt} />
-      </Link>
+      </ProjectLink>
       <div className="project-description">
-        <h3><Link href={project.href}>{project.title}</Link></h3>
+        <h3><ProjectLink href={project.href}>{project.title}</ProjectLink></h3>
         <p className="project-facts"><span>{t.kinds[meta.kind] ?? meta.kind}</span> <span className="project-year">{meta.years}</span></p>
       </div>
     </article>

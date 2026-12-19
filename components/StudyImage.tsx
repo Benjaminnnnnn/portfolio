@@ -7,10 +7,11 @@ import type { StudyVisual } from "@/data/project-visuals";
 
 export function StudyImage({ src, alt, visual, full = false }: { src: string; alt: string; visual: StudyVisual; full?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const crop = visual.crop!;
+  const crop = visual.crop ?? { x: 0, y: 0, width: 100, height: 100 };
   const imageRatios: Record<string, number> = {
     "333gle": 1800 / 988, algo: 1800 / 988, cliphop: 1800 / 948,
-    cypress: 1800 / 1038, handpick: 1800 / 1000,
+    cypress: 1800 / 1038,
+    "petclinic-pipeline": 1920 / 380, "petclinic-sonar": 2000 / 503, "petclinic-grafana": 2000 / 1093,
     "algo-v2": 1.6, "splendor-v2": 1.6, "leetcode-v2": 1.6, "cypress-v2": 1.6, "cliphop-v2": 1.6, leetcode: 1800 / 1013,
     poreia: 1800 / 989, "tartan-tickets": 1800 / 989, companion: 1800 / 989, splendor: 1800 / 981, xv6: 1800 / 993,
   };
