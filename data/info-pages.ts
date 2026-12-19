@@ -23,7 +23,7 @@ export const infoPages = {
       {
         title: "Who I am",
         body: [
-          `I'm ${profile.name} (also ${profile.alternateName}), a master's student at Carnegie Mellon University in Pittsburgh. I build web applications and study the systems that run underneath them.`,
+          `I'm ${profile.name} (also ${profile.alternateName}), a master's student at Carnegie Mellon University in Pittsburgh. I build AI applications and study the systems that run underneath them.`,
           "Previously at Microsoft, I worked on people identification for Teams Rooms. I'm looking for software engineering roles where I can keep building and learning with a team.",
         ],
       },
