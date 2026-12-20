@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { projectMeta } from "@/data/project-meta";
 import { withBasePath } from "@/lib/base-path";
 import styles from "./MotionSense.module.css";
+import { projectsZh } from "@/data/projects-zh-TW";
+import { useLocale } from "./site/LocaleProvider";
 
 // Illustrative trials only. The 7 × 7 sheet samples flexion from 0° to 120° in 2.5° steps.
 const trials = [
@@ -27,6 +29,7 @@ export function MotionSense() {
   const [normalized, setNormalized] = useState(true);
   const [progress, setProgress] = useState(50);
   const [playing, setPlaying] = useState(false);
+  const zh = useLocale().locale === "zh-TW";
   const seconds = normalized ? trials.reduce((sum, t) => sum + t.seconds, 0) / trials.length : duration;
   const position = normalized ? Math.round(progress) + "%" : (progress * seconds / 100).toFixed(2) + " s";
 
@@ -48,8 +51,8 @@ export function MotionSense() {
     <figure className="study-hero">
       <div className={styles.player}>
         <div className={styles.title}>
-          <h2>Deep squat</h2>
-          <span>Simulated trials</span>
+          <h2>{zh ? "深蹲" : "Deep squat"}</h2>
+          <span>{zh ? "模擬試驗" : "Simulated trials"}</span>
         </div>
         <div className={styles.models}>
           {trials.map(({ name, peak, color, seconds }) => {
@@ -64,7 +67,7 @@ export function MotionSense() {
             </div>;
           })}
         </div>
-        <div className={styles.metric}>Knee flexion</div>
+        <div className={styles.metric}>{zh ? "膝關節彎曲角度" : "Knee flexion"}</div>
         <div className={styles.plot}>
           <svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true">
             {trials.map(({ name, color }, index) =>
@@ -73,24 +76,24 @@ export function MotionSense() {
             )}
           </svg>
           <span style={{ left: progress + "%" }} />
-          <input type="range" aria-label="Squat playback" aria-valuetext={position} value={progress} step="0.5"
+          <input type="range" aria-label={zh ? "深蹲播放進度" : "Squat playback"} aria-valuetext={position} value={progress} step="0.5"
             onPointerDown={() => setPlaying(false)} onChange={e => { setPlaying(false); setProgress(e.target.valueAsNumber); }} />
         </div>
         <div className={styles.controls}>
-          <button type="button" aria-label={playing ? "Pause comparison" : "Play comparison"} onClick={() => setPlaying(!playing)}>
+          <button type="button" aria-label={zh ? (playing ? "暫停比較" : "播放比較") : playing ? "Pause comparison" : "Play comparison"} onClick={() => setPlaying(!playing)}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d={playing ? "M3 2h4v12H3zM9 2h4v12H9z" : "M3 1l12 7-12 7z"} />
             </svg>
           </button>
           <span>{position}</span>
-          <div role="group" aria-label="Playback timing">
-            <button type="button" aria-pressed={!normalized} onClick={() => setNormalized(false)}>Actual time</button>
-            <button type="button" aria-pressed={normalized} onClick={() => setNormalized(true)}>Normalized</button>
+          <div role="group" aria-label={zh ? "播放時間" : "Playback timing"}>
+            <button type="button" aria-pressed={!normalized} onClick={() => setNormalized(false)}>{zh ? "實際時間" : "Actual time"}</button>
+            <button type="button" aria-pressed={normalized} onClick={() => setNormalized(true)}>{zh ? "正規化" : "Normalized"}</button>
           </div>
         </div>
       </div>
       <figcaption>
-        <span>{projectMeta["ppe-motion"].specimen}</span>
+        <span>{zh ? projectsZh["ppe-motion"].specimen : projectMeta["ppe-motion"].specimen}</span>
         <a href={withBasePath("/project-media/motion-sense-credits.txt")} target="_blank" rel="noreferrer">Écorché · CC BY-SA 4.0 ↗</a>
       </figcaption>
     </figure>

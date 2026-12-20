@@ -250,7 +250,9 @@ const PALETTE = {
   light: { bg: new THREE.Color("#ffead6"), vignette: new THREE.Color("#6196ff"), output: new THREE.Color("#acffb9"), outputMix: 0.65, edgeIntensity: -0.16 },
   dark: { bg: new THREE.Color("#2c4bd5"), vignette: new THREE.Color("#00000d"), output: new THREE.Color("#00344c"), outputMix: 0.95, edgeIntensity: -0.82 },
 };
-const RESOLUTION_SCALE = 0.3;
+// 0.3 smeared the streaks once upscaled; phones keep a lighter field.
+const RESOLUTION_SCALE = 0.6;
+const MOBILE_RESOLUTION_SCALE = 0.35;
 const MOBILE_POS = new THREE.Vector2(0.5, -0.1);
 
 function whiteNoiseTexture(size = 128) {
@@ -319,8 +321,9 @@ export function createBokehBackdrop() {
   return {
     material: output,
     setSize(cssWidth: number, cssHeight: number) {
-      const w = Math.max(1, Math.floor(cssWidth * RESOLUTION_SCALE));
-      const h = Math.max(1, Math.floor(cssHeight * RESOLUTION_SCALE));
+      const scale = cssWidth <= 760 ? MOBILE_RESOLUTION_SCALE : RESOLUTION_SCALE;
+      const w = Math.max(1, Math.floor(cssWidth * scale));
+      const h = Math.max(1, Math.floor(cssHeight * scale));
       resolution.set(w, h);
       read.setSize(w, h);
       write.setSize(w, h);

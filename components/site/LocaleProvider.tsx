@@ -1,8 +1,10 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { kindsZh } from "@/data/projects-zh-TW";
 
-// Home-page copy in English and Traditional Chinese. Case-study pages stay English.
+// Site chrome and home-page copy in English and Traditional Chinese. Case-study copy
+// lives in data/projects-zh-TW.ts and is switched with <L> below.
 export type Locale = "en" | "zh-TW";
 type Pair = readonly [string, string];
 
@@ -25,7 +27,7 @@ const en = {
   // Hero
   discipline: "Software\nEngineering",
   heroDescription: "I'm Benjamin Zhuang, a master's graduate from Carnegie Mellon. I build AI applications and study the systems that run underneath them.",
-  heroLines: ["HELLO, I'M BENJAMIN.", "I BUILD THINGS", "AND FIGURE THEM OUT."] as readonly string[],
+  heroLines: ["I BUILD THINGS", "AND BRING TASTE."] as readonly string[],
   // About
   aboutEyebrow: "ABOUT / 01",
   photoAlt: "Benjamin Zhuang personal photo",
@@ -65,7 +67,7 @@ const zhTW: typeof en = {
   loading: "載入中",
   discipline: "軟體\n工程",
   heroDescription: "我是 Benjamin Zhuang，畢業於卡內基美隆大學的碩士生。專注開發 AI 應用，也深入鑽研背後的系統架構。",
-  heroLines: ["嗨，我是 BENJAMIN。", "喜歡動手實作，", "更愛追根究柢。"],
+  heroLines: ["喜歡動手打造，", "更講究品味。"],
   aboutEyebrow: "關於我 / 01",
   photoAlt: "Benjamin Zhuang 的個人照",
   about: [
@@ -75,14 +77,7 @@ const zhTW: typeof en = {
   workTitle: "精選作品",
   allRepos: "查看 GitHub 上的所有專案",
   readCaseStudy: "查看 {title} 專案介紹",
-  kinds: {
-    "AI product": "AI 產品",
-    "Team project": "團隊專案",
-    "iOS app": "iOS App",
-    Systems: "系統",
-    "Web app": "Web 應用",
-    "Computer vision": "電腦視覺",
-  },
+  kinds: kindsZh,
   purposePrimary: ["先做出來", "再", "測到穩"],
   purposeSecondary: ["魔鬼", "藏在", "細節裡"],
   principles: [["讀懂", "原始碼。"], ["追蹤", "請求流程。"], ["可能出錯的", "都先測過。"], ["改了什麼", "都寫下來。"]],
@@ -98,7 +93,7 @@ export const localeNames: Record<Locale, string> = { en: "English", "zh-TW": "�
 
 type LocaleContextValue = { locale: Locale; t: typeof en; setLocale?: (locale: Locale) => void };
 
-// Without a provider (case-study pages) the chrome renders English and hides the switch.
+// Without a provider (info pages) the chrome renders English and hides the switch.
 const LocaleContext = createContext<LocaleContextValue>({ locale: "en", t: en });
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
@@ -122,3 +117,9 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 }
 
 export const useLocale = () => useContext(LocaleContext);
+
+// Picks the copy for the current language. Server components pass both versions,
+// so the page keeps one structure and only the words change.
+export function L({ en, zh }: { en: ReactNode; zh?: ReactNode }) {
+  return <>{useLocale().locale === "zh-TW" && zh != null ? zh : en}</>;
+}

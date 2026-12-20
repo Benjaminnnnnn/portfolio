@@ -1,6 +1,7 @@
 import type { PortfolioProjectSlug } from "./portfolio-projects";
 
-export type DiagramKind = "leases" | "throughput" | "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "splat-blocks";
+export type DiagramKind = "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "splat-blocks";
+export type ArchKind = "autoscale" | "containers" | "pagerank" | "databases" | "social" | "stream" | "fares";
 export type CityFigureKind = "pipeline" | "unseen" | "seam" | "results" | "overlap" | "failure";
 export type StudyVisual = {
   title: string;
@@ -9,21 +10,21 @@ export type StudyVisual = {
   after?: string;
   crop?: { x: number; y: number; width: number; height: number };
   diagram?: DiagramKind;
-  replay?: boolean;
   // Path without extension: <video>.mp4 and its still, <video>-poster.webp.
   video?: string;
   figure?: CityFigureKind;
+  // A Google Cloud-style architecture drawing (components/CloudArchitecture).
+  arch?: ArchKind;
   wide?: boolean;
 };
 
 type GallerySlug = Exclude<PortfolioProjectSlug, "handpick" | "ppe-motion">;
 
-export const projectScopeNotes: Record<GallerySlug, string> = {
+export const projectScopeNotes: Partial<Record<GallerySlug, string>> = {
   "city-3d": "Built solo on an M1 Pro with 16 GB of memory. The scenes shown are public datasets, the city is synthetic, and the demo runs locally rather than on a public site.",
   poreia: "I recorded this walkthrough in a local build using a sample trip. You can explore and edit it without an account. Generating and saving your own trip requires sign-in.",
   "tartan-tickets": "Team coursework on a starter codebase from the course staff; the repository is private. Refunds, session middleware, metrics, and load tests are my work. Other guardrails are teammates'.",
   companion: "A two-person hackathon MVP with a private repository. The landing page's user counts and rating are placeholder copy, and its object images are image-model renders, not app output.",
-  relay: "An AI-assisted systems study. The results are from local tests. Delivery is at least once, so external writes still need duplicate protection.",
   splendor: "Built by a four-person team. The repository credits AI assistance for the interface, art, initial infrastructure, and documentation.",
   "algo-explorer": "The tutor connects to Gemini and OpenAI. Algorithm tests and checked examples for its explanations are still needed.",
   "simple-db": "Coursework built on a teaching framework. The repository includes tests; they have not been rerun for this page.",
@@ -64,11 +65,6 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "Small things, kept", crop: { x: 73, y: 0, width: 16, height: 34 }, caption: "A keychain from the same page, also an image-model render." },
     { title: "From photo to model", diagram: "model3d", caption: "Submit the photo, poll the prediction, then download and convert once. Later requests read the cached file." },
   ],
-  relay: [
-    { title: "A second worker takes over", replay: true, caption: "I sent SIGKILL during a two-second job. The lease expired at 0.943 s. A second worker claimed the same job 55 ms later, then finished at 3.003 s from enqueue." },
-    { title: "Can a late worker overwrite the result?", diagram: "leases", caption: "The queue checks both the token and its expiry against database time. A retry can still repeat an external write, so a payment handler needs its own idempotency key." },
-    { title: "Throughput and the cost of waiting", diagram: "throughput", caption: "I submitted 3,000 jobs per configuration on one machine, timing submission through queue drain. With one slot, p95 completion took about 44 seconds. The 12-slot run also changed process count, so one trial per setup cannot isolate the effect of either change." },
-  ],
   splendor: [
     { title: "The shared board", crop: { x: 19.5, y: 22, width: 58, height: 55 }, caption: "Detail from the four-player game: card costs, bonuses, and the three decks." },
     { title: "Whose turn is it?", crop: { x: 79, y: 7, width: 20, height: 60 }, caption: "The player panel keeps the current turn and every player's tokens beside the board." },
@@ -78,6 +74,15 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "Pause on a frame", crop: { x: 12, y: 35, width: 48, height: 54 }, caption: "The finished A* path. Start, goal, walls and the rebuilt path have different marks." },
     { title: "Ask beside the grid", crop: { x: 73, y: 7, width: 27, height: 93 }, caption: "The tutor panel stays beside the active visualization. This is a crop of the same screen." },
     { title: "What the tutor receives", diagram: "frames", caption: "The active frame gives the question a specific algorithm state to refer to." },
+  ],
+  cloud: [
+    { title: "Autoscaling on AWS", arch: "autoscale", caption: "The web service adds an EC2 server when traffic increases. It removes the server when traffic decreases." },
+    { title: "Containers on Google Cloud and Azure", arch: "containers", caption: "Three Java services run in containers on two Kubernetes clusters: GKE on Google Cloud and AKS on Azure." },
+    { title: "PageRank with Spark", arch: "pagerank", caption: "Spark calculates a rank for each of 1 million users from 565 million follow links." },
+    { title: "Databases and a Redis lock", arch: "databases", caption: "One Java program uses three managed databases on Azure. A Redis lock stops two clients from changing the same record at the same time." },
+    { title: "A social network on three databases", arch: "social", caption: "Each timeline page needs data from three databases. The backend reads all three and puts the results together." },
+    { title: "Ride matching with Kafka and Flink", arch: "stream", caption: "A Flink job reads a stream of driver and rider events. It matches each ride request to a driver." },
+    { title: "Taxi fares with machine learning", arch: "fares", caption: "A model predicts New York taxi fares. A voice app and a chat agent use the model." },
   ],
   "simple-db": [
     { title: "Inside the buffer pool", diagram: "buffer", caption: "Conceptual cache example. The default page size in BufferPool is 4 KiB." },

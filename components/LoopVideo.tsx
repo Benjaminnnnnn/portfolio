@@ -2,10 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { withBasePath } from "@/lib/base-path";
+import { useLocale } from "./site/LocaleProvider";
 
 // A silent loop that loads and plays only while on screen. `src` is the path without
 // its extension. With a label it is content and gets controls; without, it is decoration.
-export function LoopVideo({ src, label, className }: { src: string; label?: string; className?: string }) {
+export function LoopVideo({ src, label: labelEn, labelZh, className }: { src: string; label?: string; labelZh?: string; className?: string }) {
+  const label = useLocale().locale === "zh-TW" && labelZh ? labelZh : labelEn;
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const video = ref.current;

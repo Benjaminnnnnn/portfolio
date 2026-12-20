@@ -38,7 +38,7 @@ try {
   await page.locator("#work").evaluate((node) => node.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: `${output}/projects-desktop.png` });
   await page.locator(".project-card-gallery").first().evaluate((node) => node.scrollIntoView({ block: "start" }));
-  await page.screenshot({ path: `${output}/relay-feature-desktop.png` });
+  await page.screenshot({ path: `${output}/featured-desktop.png` });
 
   for (const route of links) {
     const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
@@ -65,7 +65,7 @@ try {
       fullCaptures++;
       continue;
     }
-    const panels = route.includes("city-3d") ? 9 : 3;
+    const panels = route.includes("city-3d") ? 9 : route.includes("cloud") ? 7 : 3;
     assert.equal(await page.locator(".study-chapter").count(), panels, `${route} chapters`);
     assert.equal(await page.locator(".study-visual").count(), panels, `${route} visual details`);
     assert.equal(await page.locator(".study-flow, .study-overview, .study-metrics").count(), 0, `${route} still has the old text-heavy sections`);
@@ -73,7 +73,7 @@ try {
     const headerHeight = await page.locator(".study-header").evaluate(node => node.getBoundingClientRect().height);
     assert.ok(headerHeight < 420, `${route} pushes the cover below a full-screen header`);
     const headingSize = await page.locator(".study-visual figcaption h2").evaluateAll(nodes => Math.max(...nodes.map(node => parseFloat(getComputedStyle(node).fontSize))));
-    assert.ok(headingSize <= 16, `${route} oversized detail headings`);
+    assert.ok(headingSize <= (route.includes("cloud") ? 22 : 16), `${route} oversized detail headings`);
     const gallery = await page.locator(".study-gallery").boundingBox();
     assert.ok(gallery.width <= 860, `${route} should have a narrow gallery`);
     const cover = await page.locator(".study-hero").boundingBox();
@@ -99,10 +99,17 @@ try {
       const media = fullCapture.locator("img, video").first();
       assert.ok(!(await media.getAttribute("src")).includes("art-direction"), `${route} artwork must not replace actual interface evidence`);
     }
-    assert.equal(await page.locator(".study-notes[open]").count(), 0, `${route} technical notes start collapsed`);
-    await page.locator(".study-notes summary").click();
-    assert.equal(await page.locator(".study-notes[open] section").count(), 3, `${route} implementation notes are accessible`);
-    await page.locator(".study-notes summary").click();
+    if (route.includes("cloud")) {
+      // Cloud shows its notes beside each architecture drawing instead of in a collapsed section.
+      assert.equal(await page.locator(".study-notes").count(), 0, `${route} has no collapsed notes`);
+      assert.equal(await page.locator(".study-chapter-text").count(), 7, `${route} notes sit under each drawing`);
+      assert.equal(await page.locator(".cloud-arch svg[role=img][aria-label]").count(), 7, `${route} drawings are labelled`);
+    } else {
+      assert.equal(await page.locator(".study-notes[open]").count(), 0, `${route} technical notes start collapsed`);
+      await page.locator(".study-notes summary").click();
+      assert.equal(await page.locator(".study-notes[open] section").count(), 3, `${route} implementation notes are accessible`);
+      await page.locator(".study-notes summary").click();
+    }
     assert.ok((await page.title()).includes("Benjamin Zhuang"), route);
     assert.equal(await page.locator(".study-hero .project-artwork").count(), 1, `${route} cover`);
     for (const visual of await page.locator(".study-visual, .study-screen-spread").all()) {
@@ -135,16 +142,6 @@ try {
   await page.keyboard.press("End");
   assert.equal(await divider.evaluate(node => node.style.getPropertyValue("--at")), "100%", "comparison divider follows the keyboard");
   assert.equal(fullCaptures, 11, "eleven UI projects retain large original interface captures");
-  await page.goto(`${origin}/relay`, { waitUntil: "networkidle" });
-  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Next event" }).click();
-  assert.equal(await page.locator(".lease-job strong").innerText(), "Succeeded");
-  assert.match(await page.locator(".lease-frame").innerText(), /old token is rejected/);
-  assert.equal(await page.getByRole("button", { name: "Next event" }).isDisabled(), true);
-  await page.getByRole("button", { name: "01 Accepted" }).focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await page.locator(".lease-job strong").innerText(), "Pending");
-  await page.locator(".lease-replay").evaluate((node) => node.scrollIntoView({ block: "center" }));
-  await page.locator(".lease-replay").screenshot({ path: `${output}/relay-experiment.png` });
 
   for (const width of [320, 390, 768, 1440, 2048]) {
     await page.setViewportSize({ width, height: 900 });
@@ -177,7 +174,7 @@ try {
   await page.locator("#work").evaluate((node) => node.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: `${output}/projects-mobile.png` });
   await page.locator(".project-card-gallery").first().evaluate((node) => node.scrollIntoView({ block: "start" }));
-  await page.screenshot({ path: `${output}/relay-feature-mobile.png` });
+  await page.screenshot({ path: `${output}/featured-mobile.png` });
   await page.keyboard.press("d");
   assert.equal(await page.locator("html.dark").count(), 1);
   await page.screenshot({ path: `${output}/projects-dark-mobile.png` });

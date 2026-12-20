@@ -3,9 +3,10 @@
 The Work index and case-study heroes use **specimens**, not posters: one
 surface per project holding a single object made from that project's own
 material (`components/specimens/Specimen.tsx`, `app/specimens.css`). Each has
-one hover gesture — the job log flips like a departures board, the photo is
+one hover gesture — the photo is
 swiped away with a DELETE stamp, the card hand fans, the A* path draws itself,
-a buffer page gets evicted, pipeline stages pop, the Two Sum cases pass.
+a buffer page gets evicted, pipeline stages pop, the Two Sum cases pass. Cloud has no gesture: its
+hero is a plain title over the providers' own service icons.
 
 Sources are listed in `data/project-meta.ts` and shown under each case-study
 hero. Real imagery comes from Handpick's CC0 demo library, Splendor's card art,
@@ -38,7 +39,6 @@ node scripts/marketing/covers.mjs    # publish the reworked-UI covers
 | Project | Inside the frame | How it was captured |
 | --- | --- | --- |
 | city-3d | Flights over the city block, Barn and garden; a sped-up upload | Rendered from the project's own viewer, stepped frame by frame on a virtual clock. The points half of the cover is the same model with splats capped at 2 px. Scenes: MatrixCity (CC BY-NC 4.0), Tanks and Temples Barn (CC BY 4.0), Mip-NeRF 360 garden |
-| Relay | Recorded job events and the local throughput runs | Text from the recorded experiment already on the case study |
 | Handpick | App Store screenshots | `Marketing/AppStore/final/01–03` in the handpick repo, phone crops |
 | Splendor | Reworked home page; real four-player game | Local build of the repo; four browser sessions joined one lobby, board state set through the repo's test-state endpoint |
 | AlgoExplorer | Reworked explore page; A* run with the tutor panel | Local build, A* played to completion |

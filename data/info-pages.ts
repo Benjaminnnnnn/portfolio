@@ -30,7 +30,7 @@ export const infoPages = {
       {
         title: "What I work on",
         body: [
-          "My projects range from AI products and iOS apps to multiplayer games, learning tools, databases, and background job systems. Recent work includes Poreia, an AI travel planner that validates every model reply against a schema; the refund tool and its guards for Tartan Tickets, an LLM assistant that can move money; and Relay, a Go and PostgreSQL job queue with a recorded worker-crash experiment.",
+          "My projects range from AI products and iOS apps to multiplayer games, learning tools, databases, and cloud systems. Recent work includes Poreia, an AI travel planner that validates every model reply against a schema; the refund tool and its guards for Tartan Tickets, an LLM assistant that can move money; and Cloud Computing, seven systems built on AWS, Google Cloud and Azure.",
           "I write in Go, Python, TypeScript, Java, C, C++, and Swift, and I'm most at home on backend services, distributed systems, and the full-stack web.",
         ],
       },

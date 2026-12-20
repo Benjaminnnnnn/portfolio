@@ -55,8 +55,6 @@
 .lightbox-image { position: relative; height: min(70dvh, 800px); }
 .lightbox-image img { object-fit: contain; }
 .study-lightbox p { font-size: 13px; line-height: 1.6; margin-top: 12px; }
-.study-chapter-replay { grid-column: 1 / -1; }
-.study-chapter-replay + .study-chapter { grid-column: 1 / -1; }
 .study-notes { margin-top: 38px; padding-block: 20px; border-block: 1px solid var(--line); }
 .study-notes > summary { cursor: pointer; font-size: 15px; }
 .study-notes > div { padding-top: 25px; }
@@ -151,24 +149,6 @@
 .kernel-base { margin-top: 24px; background: #414d3d; padding: 14px; color: #e6edda; text-align: center; font: 12px "mono", monospace; }
 .entity-connectors { display: flex; justify-content: space-around; height: 60px; align-items: center; font: 44px "mono", monospace; color: #97a085; }
 .entity-storage { text-align: center; margin-top: 30px; padding: 18px 10px; border-top: 1px solid #aeb59f; font: 12px/1.6 "mono", monospace; }
-.chart-unit { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 36px; font: 11px "mono", monospace; }
-.chart-row { display: grid; grid-template-columns: 80px 1fr 34px; gap: 16px; align-items: center; margin-block: 28px; }
-.chart-row strong { display: block; font-size: 16px; font-weight: 550; }
-.chart-row small { display: block; font-size: 11px; margin-top: 4px; }
-.chart-track { height: 37px; background: #dfd7c9; }
-.chart-track > span { display: block; height: 100%; background: #bb5036; }
-.chart-row > b { font: 14px "mono", monospace; }
-.chart-axis { display: flex; justify-content: space-between; margin-left: 96px; margin-right: 50px; padding-top: 12px; border-top: 1px solid #b3a68d; font: 9px "mono", monospace; }
-.throughput-chart > p { margin-top: 28px; font: 11px/1.6 "mono", monospace; }
-.study-chapter .lease-replay { margin: 0; padding: 24px; }
-.study-chapter .lease-replay h2 { font-size: 27px; }
-.study-chapter .lease-replay-heading > span { display: none; }
-.study-chapter .lease-replay .study-section-label { font: 9px/1.5 "mono", monospace; margin-bottom: 8px; }
-.study-chapter .lease-steps button { padding: 12px 5px; font-size: 11px; gap: 9px; }
-.study-chapter .lease-steps small { font-size: 9px; }
-.study-chapter .lease-frame { grid-template-columns: 1fr; gap: 20px; }
-.study-chapter .lease-frame > p { font-size: 15px; min-height: 70px; }
-.study-chapter .lease-job strong { font-size: 30px; }
 
 /* The gallery tiles keep diagrams readable without large section headings. */
 .study-gallery .project-diagram { padding: 24px 20px; min-height: 330px; }
@@ -187,10 +167,6 @@
 .study-gallery .workspace-map aside { padding-inline: 10px; font-size: 11px; }
 .study-gallery .workspace-map > div { padding: 18px 12px; }
 .study-gallery .practice-map > div { padding: 20px 12px; }
-.study-gallery .lease-frame { grid-template-columns: 1fr 1.3fr; }
-.study-gallery .lease-steps button { font-size: 13px; }
-.study-gallery .lease-replay h2 { font-size: 24px; }
-.study-gallery .lease-frame > p { min-height: auto; }
 @media (max-width: 1050px) {
   .work-gallery-grid { column-gap: 24px; row-gap: 65px; }
   .project-type-tag { font-size: 9px; }
@@ -221,11 +197,6 @@
   .study-image-button { height: 300px; padding: 22px; }
   .study-crop { width: min(100%, calc(254px * var(--crop-ratio))); }
   .study-gallery .project-diagram { min-height: 300px; padding: 22px 16px; }
-  .study-gallery .lease-frame { grid-template-columns: 1fr; gap: 20px; min-height: 240px; }
-  .study-gallery .lease-steps button { font-size: 9px; padding: 12px 2px; }
-  .study-gallery .lease-steps small { font-size: 8px; }
-  .study-gallery .lease-replay { padding: 20px 14px; }
-  .study-gallery .lease-controls { font-size: 9px; gap: 6px; }
   .study-notes { margin-top: 30px; }
   .study-notes h2, .info-body h2 { font-size: 17px; }
   .study-notes p, .info-body p { font-size: 14px; }

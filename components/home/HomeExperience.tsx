@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { GridOverlay } from "../site/GridOverlay";
 import { LocaleProvider } from "../site/LocaleProvider";
 import { SiteChrome } from "../site/SiteChrome";
@@ -21,6 +21,33 @@ export function HomeExperience() {
   const root = useRef<HTMLDivElement>(null);
   const loading = useHomeLoadingSequence();
   useHomeIntroAnimation(root, loading.introReady);
+  const veil = useRef<HTMLDivElement>(null);
+
+  // As the hero scrolls away its canvas washes into the page through a halftone
+  // of growing paper dots, and washes back in as the contact section arrives.
+  useEffect(() => {
+    const scroller = document.getElementById("home-scroll");
+    const hero = document.getElementById("top");
+    if (!scroller || !hero || !veil.current) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const height = Math.max(1, scroller.clientHeight);
+      const out = Math.min(1, Math.max(0, scroller.scrollTop / (hero.offsetHeight * 0.85)));
+      const contactTop = document.getElementById("contact")?.getBoundingClientRect().top ?? height;
+      const back = Math.min(1, Math.max(0, 1 - contactTop / height));
+      veil.current?.style.setProperty("--wash", (out * (1 - back)).toFixed(3));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    scroller.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      scroller.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
 
   return (
     <LocaleProvider>
@@ -29,6 +56,7 @@ export function HomeExperience() {
         onProgress={loading.handleSceneProgress}
         onReady={loading.handleSceneReady}
       />
+      <div ref={veil} className="hero-dissolve" aria-hidden="true" />
       <GridOverlay />
       <SiteChrome scramble />
       {!loading.introReady && (

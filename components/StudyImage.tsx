@@ -4,8 +4,11 @@ import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 import { withBasePath } from "@/lib/base-path";
 import type { StudyVisual } from "@/data/project-visuals";
+import { useLocale } from "./site/LocaleProvider";
 
-export function StudyImage({ src, alt, visual, full = false }: { src: string; alt: string; visual: StudyVisual; full?: boolean }) {
+export function StudyImage({ src, alt: altEn, visual, full = false, zh }: { src: string; alt: string; visual: StudyVisual; full?: boolean; zh?: { title: string; caption: string; alt: string } }) {
+  const isZh = useLocale().locale === "zh-TW";
+  const { title, caption, alt } = isZh && zh ? zh : { title: visual.title, caption: visual.caption, alt: altEn };
   const dialog = useRef<HTMLDialogElement>(null);
   const crop = visual.crop ?? { x: 0, y: 0, width: 100, height: 100 };
   const imageRatios: Record<string, number> = {
@@ -24,14 +27,14 @@ export function StudyImage({ src, alt, visual, full = false }: { src: string; al
     "--crop-ratio": (imageRatios[imageName] ?? 1.8) * crop.width / crop.height,
   } as CSSProperties;
   return <>
-    <button className={`study-image-button${full ? " study-image-full" : ""}`} onClick={() => dialog.current?.showModal()} aria-label={`Open full screenshot: ${visual.title}`} style={style}>
-      <span className="study-crop"><Image src={withBasePath(src)} alt={full ? alt : `${visual.title}. Detail of: ${alt}`} fill sizes="(max-width: 760px) 150vw, 100vw" /></span>
-      <span className="study-image-expand" aria-hidden="true">View full image ↗</span>
+    <button className={`study-image-button${full ? " study-image-full" : ""}`} onClick={() => dialog.current?.showModal()} aria-label={isZh ? `開啟完整截圖：${title}` : `Open full screenshot: ${title}`} style={style}>
+      <span className="study-crop"><Image src={withBasePath(src)} alt={full ? alt : isZh ? `${title}。局部，取自：${alt}` : `${title}. Detail of: ${alt}`} fill sizes="(max-width: 760px) 150vw, 100vw" /></span>
+      <span className="study-image-expand" aria-hidden="true">{isZh ? "查看完整圖片 ↗" : "View full image ↗"}</span>
     </button>
-    <dialog ref={dialog} className="study-lightbox" aria-label={`${visual.title}: full project screenshot`} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-      <form method="dialog"><button autoFocus aria-label="Close full screenshot">Close ×</button></form>
+    <dialog ref={dialog} className="study-lightbox" aria-label={isZh ? `${title}：完整截圖` : `${title}: full project screenshot`} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+      <form method="dialog"><button autoFocus aria-label={isZh ? "關閉完整截圖" : "Close full screenshot"}>{isZh ? "關閉 ×" : "Close ×"}</button></form>
       <div className="lightbox-image"><Image src={withBasePath(src)} alt={alt} fill sizes="95vw" /></div>
-      <p>{visual.caption}</p>
+      <p>{caption}</p>
     </dialog>
   </>;
 }
