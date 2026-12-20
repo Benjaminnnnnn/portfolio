@@ -123,3 +123,5 @@ html[data-cards] .work-fade { opacity: 1; }
   .city-steps img { grid-row: span 2; margin: 0; }
   .city-steps strong { align-self: end; }
 }
+
+.study-poreia .study-image-full .study-crop { max-width: 255px; border-radius: 12px; }

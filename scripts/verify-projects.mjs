@@ -193,10 +193,16 @@ try {
   await page.screenshot({ path: `${output}/splendor-gallery-dark-mobile.png` });
   assert.deepEqual(errors, [], "browser errors after dark-mode routes");
   const motion = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-  await motion.goto(`${origin}/city-3d`, { waitUntil: "networkidle" });
-  for (const video of await motion.locator("video").all()) {
-    await video.evaluate(node => node.scrollIntoView({ block: "center" }));
-    await motion.waitForFunction(node => !node.paused && node.currentTime > 0, await video.elementHandle(), { timeout: 15000 });
+  for (const slug of ["city-3d", "poreia"]) {
+    await motion.goto(`${origin}/${slug}`, { waitUntil: "networkidle" });
+    if (slug === "poreia") {
+      assert.equal(await motion.locator(".study-hero video, .study-screen-spread video[controls]").count(), 2);
+      assert.equal(await motion.getByRole("slider", { name: "Divider between Before and After" }).count(), 1);
+    }
+    for (const video of await motion.locator("video").all()) {
+      await video.evaluate(node => node.scrollIntoView({ block: "center" }));
+      await motion.waitForFunction(node => !node.paused && node.currentTime > 0, await video.elementHandle(), { timeout: 15000 });
+    }
   }
   await motion.close();
   const result = { caseStudies: links.length, productCovers: coverKinds.length, specimenCovers: 16, distinctPalettes: new Set(palettes).size, fullCaptures, visualPanels: links.length * 4 + fullCaptures, widths: [320, 390, 768, 1440, 2048], imageDialogs: "passed", compactHeaders: "passed", productFirst: "passed", expandableNotes: "passed", keyboardReplay: "passed", reducedMotion: "passed", darkMode: "passed", errors };

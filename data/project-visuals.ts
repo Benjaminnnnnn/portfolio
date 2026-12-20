@@ -6,6 +6,7 @@ export type StudyVisual = {
   title: string;
   caption: string;
   capture?: string;
+  after?: string;
   crop?: { x: number; y: number; width: number; height: number };
   diagram?: DiagramKind;
   replay?: boolean;
@@ -19,7 +20,7 @@ type GallerySlug = Exclude<PortfolioProjectSlug, "handpick" | "ppe-motion">;
 
 export const projectScopeNotes: Record<GallerySlug, string> = {
   "city-3d": "Built solo on an M1 Pro with 16 GB of memory. The scenes shown are public datasets, the city is synthetic, and the demo runs locally rather than on a public site.",
-  poreia: "Built solo. One model call per request, checked by code rather than by a second model. Itinerary quality has not been formally evaluated.",
+  poreia: "I recorded this walkthrough in a local build using a sample trip. You can explore and edit it without an account. Generating and saving your own trip requires sign-in.",
   "tartan-tickets": "Team coursework on a starter codebase from the course staff; the repository is private. Refunds, session middleware, metrics, and load tests are my work. Other guardrails are teammates'.",
   companion: "A two-person hackathon MVP with a private repository. The landing page's user counts and rating are placeholder copy, and its object images are image-model renders, not app output.",
   relay: "An AI-assisted systems study. The results are from local tests. Delivery is at least once, so external writes still need duplicate protection.",
@@ -49,9 +50,9 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "A garden table", video: "/project-media/city-3d/garden", caption: "Rebuilt from 185 photos, 1.9 million splats. Scene: garden, Mip-NeRF 360." },
   ],
   poreia: [
-    { title: "One sentence is enough", crop: { x: 20, y: 45.5, width: 60, height: 20 }, caption: "The prompt bar from the live home screen, with its placeholder trip." },
-    { title: "Somewhere to start", crop: { x: 21.5, y: 67, width: 57, height: 23 }, caption: "Four example requests: a budget, a mood, a pace, a length." },
-    { title: "Before a plan reaches the screen", diagram: "itinerary-check", caption: "Each reply is parsed, validated against the schema, and compared with the requested destination. A mismatch triggers one correction request." },
+    { title: "Day 1 with and without the Nishiki Market detour", wide: true, capture: "/project-media/poreia/before.webp", after: "/project-media/poreia/after.webp", caption: "Drag across Day 1 to compare the two plans. The map zooms to fit the remaining stops. The lines show visit order, not walking directions." },
+    { title: "Find the next stop on foot", capture: "/project-media/poreia/day.webp", caption: "On a phone, the place stays in view while the schedule scrolls. Tap a stop to see the photo and a short note, or switch to the map." },
+    { title: "Keep the cost with the plan", capture: "/project-media/poreia/budget.webp", caption: "Day 3 now includes lunch between the shrine and tea. The budget shows what changed for each day and what the whole trip still costs in activities." },
   ],
   "tartan-tickets": [
     { title: "Ask Scotty", crop: { x: 72.5, y: 30, width: 27, height: 60 }, caption: "The assistant panel on the events page. Signed-out visitors can chat but cannot refund." },
