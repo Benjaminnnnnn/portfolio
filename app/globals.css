@@ -106,6 +106,19 @@ html[data-theme="dark"] .home-root {
   background: transparent;
 }
 
+/* Paper dots grow over the hero canvas with scroll (--wash 0 → 1), so the hero
+   dissolves into the page instead of ending at a hard edge. 4.7px covers a 6px cell. */
+.hero-dissolve {
+  --dot: calc(var(--wash, 0) * 4.7px);
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: var(--background-1);
+  -webkit-mask: radial-gradient(circle, #000 calc(var(--dot) - 0.45px), #0000 var(--dot)) 0 0 / 6px 6px;
+  mask: radial-gradient(circle, #000 calc(var(--dot) - 0.45px), #0000 var(--dot)) 0 0 / 6px 6px;
+}
+
 .home-scene canvas,
 .hyper-canvas canvas {
   display: block;
@@ -476,6 +489,9 @@ html[data-inverse="true"] .site-status {
   background: var(--background-1);
   color: var(--label-1);
 }
+
+/* About sits over the dissolving hero rather than cutting it off. */
+.about-section { background: none; }
 
 .about-section {
   min-height: 100svh;

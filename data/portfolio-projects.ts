@@ -35,9 +35,10 @@ export type PortfolioProject = {
 };
 
 export const projectOrder = [
-  "city-3d",
-  "poreia", "tartan-tickets", "cloud", "handpick", "companion", "ppe-motion",
-  "splendor", "algo-explorer", "simple-db", "petclinic-devops",
+  "city-3d", "handpick",
+  "poreia", "ppe-motion", "cloud",
+  "tartan-tickets", "companion", "splendor",
+  "algo-explorer", "simple-db", "petclinic-devops",
   "333gle", "xv6", "cypress", "leetcode-clone", "cliphop",
 ] as const;
 

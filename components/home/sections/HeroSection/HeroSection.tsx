@@ -18,11 +18,7 @@ export function HeroSection() {
       </div>
       <div className="hero-copy">
         <h1>
-          <ScrambleText text={t.heroLines[0]} delay={300} letterDelay={35} />
-          <br />
-          <ScrambleText text={t.heroLines[1]} delay={500} letterDelay={35} />
-          <br />
-          <ScrambleText text={t.heroLines[2]} delay={700} letterDelay={35} />
+          {t.heroLines.map((line, i) => <span key={line}>{i > 0 && <br />}<ScrambleText text={line} delay={300 + i * 200} letterDelay={35} /></span>)}
         </h1>
       </div>
     </SectionFrame>

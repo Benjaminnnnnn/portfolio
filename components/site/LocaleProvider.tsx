@@ -27,7 +27,7 @@ const en = {
   // Hero
   discipline: "Software\nEngineering",
   heroDescription: "I'm Benjamin Zhuang, a master's graduate from Carnegie Mellon. I build AI applications and study the systems that run underneath them.",
-  heroLines: ["HELLO, I'M BENJAMIN.", "I BUILD THINGS", "AND BRING TASTE."] as readonly string[],
+  heroLines: ["I BUILD THINGS", "AND BRING TASTE."] as readonly string[],
   // About
   aboutEyebrow: "ABOUT / 01",
   photoAlt: "Benjamin Zhuang personal photo",
@@ -67,7 +67,7 @@ const zhTW: typeof en = {
   loading: "載入中",
   discipline: "軟體\n工程",
   heroDescription: "我是 Benjamin Zhuang，畢業於卡內基美隆大學的碩士生。專注開發 AI 應用，也深入鑽研背後的系統架構。",
-  heroLines: ["嗨，我是 BENJAMIN。", "喜歡動手打造，", "更講究品味。"],
+  heroLines: ["喜歡動手打造，", "更講究品味。"],
   aboutEyebrow: "關於我 / 01",
   photoAlt: "Benjamin Zhuang 的個人照",
   about: [

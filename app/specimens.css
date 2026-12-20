@@ -43,7 +43,9 @@
 .specimen-cliphop { --sp-ink: #1b0b14; --sp-bg: radial-gradient(circle at 50% 118%, #ffb1a0, #ff6fae 45%, #f0408c);
   /* a record turning under the topics */
   --sp-pattern: repeating-radial-gradient(circle at 50% 118%, #0000 0 1.5cqw, #7a0f4655 1.5cqw calc(1.5cqw + 1px), #0000 calc(1.5cqw + 1px) 1.9cqw); --sp-rest: .5; }
-.specimen-poreia { --sp-bg: #2b2f3f; --sp-ink: #fff; }
+.specimen-poreia { --sp-bg: #fff; --sp-ink: #1d1d1f; }
+/* The tour video has white edges; bleed it 1px so no backing colour shows at the rounded corners. */
+.specimen-poreia .sp-bg { inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); }
 .specimen-tartan-tickets { --sp-bg: #2a0606; --sp-ink: #1d1010; }
 .specimen-companion { --sp-ink: #14241c;
   /* a display shelf: wall, edge, floor */

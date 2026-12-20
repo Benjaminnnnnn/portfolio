@@ -13,8 +13,10 @@ const glassVertex = /* glsl */ `
   varying vec3 worldNormal;
   varying vec3 eyeVector;
   varying float modelLocalY;
+  varying vec3 vWorldPos;
   void main() {
     vec4 worldPos = modelMatrix * vec4(position, 1.0);
+    vWorldPos = worldPos.xyz;
     vec4 mvPosition = viewMatrix * worldPos;
     gl_Position = projectionMatrix * mvPosition;
     worldNormal = normalize(modelMatrix * vec4(normal, 0.0)).xyz;
@@ -58,9 +60,12 @@ const glassFragment = /* glsl */ `
   uniform float uSceneRefractionEnabled;
   uniform float uRgbRefraction;
   uniform int uLoop;
+  uniform vec3 uPointerLight;
+  uniform float uPointerGlow;
   varying vec3 worldNormal;
   varying vec3 eyeVector;
   varying float modelLocalY;
+  varying vec3 vWorldPos;
 
   float random(vec2 p) {
     return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -148,6 +153,13 @@ const glassFragment = /* glsl */ `
     vec3 hard = mix(2.0 * baseClamped * blendClamped, 1.0 - 2.0 * (1.0 - blendClamped) * (1.0 - baseClamped), step(vec3(0.5), blendClamped));
     color = mix(beerColor, mix(color, hard, tintKHard), clamp(uDark, 0.0, 1.0));
     color += specular(uLight, normal, eyeDir, uShininess, uDiffuseness) * uSpecularStrength;
+    // Pointer light just in front of the lettering: a tight glint that saturates into
+    // the flare pass's star streaks, over a soft sheen, fading with distance.
+    vec3 toPointer = uPointerLight - vWorldPos;
+    vec3 halfPointer = normalize(normalize(toPointer) - eyeDir);
+    float facing = max(dot(normal, halfPointer), 0.0);
+    float reach = exp(-dot(toPointer.xy, toPointer.xy) * 0.045) * uPointerGlow;
+    color += (pow(facing, 260.0) * 3.2 + pow(facing, 28.0) * 0.11) * reach;
     float sideMask = smoothstep(-0.5, 0.5, dot(normal, normalize(uFresnelSideDir)));
     color += fresnel(eyeDir, normal, uFresnelPower) * sideMask * uFresnelStrength;
     gl_FragColor = vec4(color, 1.0);
@@ -271,7 +283,7 @@ function makeGlassMaterial(texture: THREE.Texture, screenSize: THREE.Vector2, yR
       uRefractPower: { value: 0.72 }, uChromaticAberration: { value: 0.14 },
       uSaturation: { value: 1.2 }, uShininess: { value: 120 }, uDiffuseness: { value: 0.1 },
       uFresnelPower: { value: 1 }, uBrightness: { value: 0.78 }, uContrast: { value: 0.9 },
-      uGamma: { value: 1 }, uSpecularStrength: { value: 1.2 }, uFresnelStrength: { value: 0.24 },
+      uGamma: { value: 1 }, uSpecularStrength: { value: 1.7 }, uFresnelStrength: { value: 0.24 },
       uFresnelSideDir: { value: new THREE.Vector3(-1, 1, -1) },
       uTintColorA: { value: new THREE.Vector4(tintA.r, tintA.g, tintA.b, 1) },
       uTintColorB: { value: new THREE.Vector4(1, 1, 1, 1) },
@@ -279,6 +291,7 @@ function makeGlassMaterial(texture: THREE.Texture, screenSize: THREE.Vector2, yR
       uTintThicknessMinAlpha: { value: 1 }, uTintThicknessMaxAlpha: { value: 0.92 }, uDark: { value: 0 },
       uScreenResolutionPx: { value: screenSize }, uSceneRefractionEnabled: { value: 1 },
       uRgbRefraction: { value: 1 }, uLoop: { value: 3 }, uLight: { value: new THREE.Vector3(4, 9, 0.5) },
+      uPointerLight: { value: new THREE.Vector3(0, 0, 6) }, uPointerGlow: { value: 0 },
     },
   });
 }
@@ -313,6 +326,9 @@ export default function HomeVisualCanvas({ onProgress, onReady }: HomeVisualCanv
     const lightRestAngle = Math.atan2(9, 4);
     let lightAngle = lightRestAngle;
     let lightTargetAngle = lightRestAngle;
+    const pointerLight = new THREE.Vector3(0, 0, 6);
+    let pointerGlow = 0;
+    let cursorLift = 0;
     const lightRay = new THREE.Raycaster();
     const lightPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
     const lightHit = new THREE.Vector3();
@@ -559,14 +575,13 @@ export default function HomeVisualCanvas({ onProgress, onReady }: HomeVisualCanv
         uniforms.uFresnelPower.value = THREE.MathUtils.lerp(1, 3, themeMix);
         uniforms.uFresnelStrength.value = THREE.MathUtils.lerp(0.24, 0.72, themeMix);
         uniforms.uTintThicknessMaxAlpha.value = THREE.MathUtils.lerp(0.92, 0.4, themeMix);
-        uniforms.uBrightness.value = THREE.MathUtils.lerp(0.78, 0.6, themeMix);
+        uniforms.uBrightness.value = THREE.MathUtils.lerp(0.84, 0.62, themeMix);
         uniforms.uContrast.value = THREE.MathUtils.lerp(0.9, 0.98, themeMix);
         uniforms.uDark.value = themeMix;
         uniforms.uTintColorA.value.set(tintA.r, tintA.g, tintA.b, 1);
         uniforms.uTintColorB.value.set(tintB.r, tintB.g, tintB.b, 1);
       });
       const root = document.getElementById("home-scroll");
-      const progress = root ? root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight) : 0;
       const contactTop = document.getElementById("contact")?.getBoundingClientRect().top ?? window.innerHeight;
       const contactReveal = 1 - THREE.MathUtils.smoothstep(contactTop, 0, window.innerHeight * 0.75);
       const mobile = window.innerWidth <= 760;
@@ -589,6 +604,10 @@ export default function HomeVisualCanvas({ onProgress, onReady }: HomeVisualCanv
       const goalAngle = pointerPresent && hit ? lightTargetAngle : lightRestAngle;
       lightAngle += Math.atan2(Math.sin(goalAngle - lightAngle), Math.cos(goalAngle - lightAngle)) * (1 - Math.exp(-6 * delta));
       glassMaterials.forEach(({ uniforms }) => uniforms.uLight.value.set(lightRadius * Math.cos(lightAngle), lightRadius * Math.sin(lightAngle), 0.5));
+      const glowGoal = pointerPresent && hit && !mobile ? 1 : 0;
+      pointerGlow = THREE.MathUtils.damp(pointerGlow, glowGoal, 6, delta);
+      if (hit) pointerLight.set(lightHit.x, lightHit.y, 6);
+      glassMaterials.forEach(({ uniforms }) => { uniforms.uPointerLight.value.copy(pointerLight); uniforms.uPointerGlow.value = pointerGlow; });
       // Stickers ride with their section (scroll-synced world Y, reference formula).
       if (root) {
         const viewportHeight = Math.max(1, root.clientHeight);
@@ -620,24 +639,33 @@ export default function HomeVisualCanvas({ onProgress, onReady }: HomeVisualCanv
       const entrance = readyAt ? Math.min(1, (elapsed - readyAt) / 1.2) : 0;
       const entranceEase = 1 - Math.pow(1 - entrance, 3);
 
+      // How far the hero has scrolled away (0 → 1). The opening models rise with it at a
+      // slight parallax and turn as they go, while the page washes over them.
+      const heroRect = sectionElements().hero?.getBoundingClientRect();
+      const heroProgress = heroRect ? THREE.MathUtils.clamp(-heroRect.top / Math.max(1, heroRect.height), 0, 1) : 0;
+      const heroLift = heroProgress * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.position.z * 0.85;
+
       models.forEach(({ group, kind }) => {
         if (kind === "hello" || kind === "cnt") {
-          const baseY = kind === "hello" ? (progress < 0.12 ? 0 : 24) : THREE.MathUtils.lerp(-28, 0, contactReveal);
+          const baseY = kind === "hello" ? heroLift : THREE.MathUtils.lerp(-28, 0, contactReveal);
           const floatY = 0.18 * Math.sin(1.2 * elapsed) + 0.06 * Math.sin(0.6 * elapsed);
           group.position.y = THREE.MathUtils.damp(group.position.y, baseY + floatY, 5, delta);
           const baseRotation = kind === "hello" ? THREE.MathUtils.lerp(THREE.MathUtils.degToRad(240), THREE.MathUtils.degToRad(4), entranceEase) : 0;
           // Keep the closing lettering upright in its authored orientation;
           // the opening model's scroll spin must not turn this one sideways.
-          const scrollRotation = kind === "hello" ? progress * Math.PI * 0.3 : 0;
+          const scrollRotation = kind === "hello" ? heroProgress * 0.55 : 0;
+          const scrollTilt = kind === "hello" ? heroProgress * 0.18 : 0;
           group.rotation.y = THREE.MathUtils.damp(group.rotation.y, baseRotation + pointer.x * 0.1 + scrollRotation, 4, delta);
-          group.rotation.x = THREE.MathUtils.damp(group.rotation.x, pointer.y * -0.06, 4, delta);
+          group.rotation.x = THREE.MathUtils.damp(group.rotation.x, pointer.y * -0.06 + scrollTilt, 4, delta);
           group.position.x = (kind === "hello" ? -0.1 : 0) + pointer.x * 0.2;
         } else {
           const cursorX = window.innerWidth <= 760 ? 6.6 : 11.6;
           const cursorY = window.innerWidth <= 760 ? -5.6 : -4.2;
           group.position.x = cursorX + pointer.x * 0.35;
-          group.position.y = (progress < 0.12 ? cursorY : -24) + pointer.y * 0.25 + Math.sin(elapsed * 1.2) * 0.06;
-          group.rotation.y = pointer.x * 0.2;
+          cursorLift = THREE.MathUtils.damp(cursorLift, heroLift, 5, delta);
+          group.position.y = cursorY + cursorLift + pointer.y * 0.25 + Math.sin(elapsed * 1.2) * 0.06;
+          group.rotation.y = THREE.MathUtils.damp(group.rotation.y, pointer.x * 0.2 + heroProgress * 0.6, 4, delta);
+          group.rotation.x = THREE.MathUtils.damp(group.rotation.x, heroProgress * 0.35, 4, delta);
         }
       });
 
