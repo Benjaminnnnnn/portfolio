@@ -130,7 +130,20 @@ function Companion() {
 }
 
 function PpeMotion() {
-  return <LoopVideo className="sp-bg" src="/project-media/specimens/motion-sense" />;
+  // MSA's own G1 product shot beside one change MotionSense measured: subject S4's hip
+  // range in the deep squat, in pants and boots, then with the G1 added.
+  return <div className="sp-msa">
+    <img className="sp-msa-product" src={withBasePath("/project-media/specimens/msa-g1-scba.webp")} alt="" />
+    <div className="sp-msa-data">
+      <span className="sp-msa-label"><L en="Subject S4 · deep squat · hip" zh="受試者 S4 · 深蹲 · 髖關節" /></span>
+      <strong className="sp-msa-delta">−25.1°</strong>
+      <span className="sp-msa-note"><L en="of hip movement with the G1 on" zh="背上 G1 後少掉的髖關節活動" /></span>
+      <div className="sp-msa-bars">
+        <div style={{ "--v": "90.6%" } as React.CSSProperties}><span><L en="Pants and boots" zh="防火褲和靴子" /></span><b>126.9°</b><i /></div>
+        <div className="is-g1" style={{ "--v": "72.7%", "--was": "90.6%" } as React.CSSProperties}><span>+ MSA G1 SCBA</span><b>101.8°</b><i /></div>
+      </div>
+    </div>
+  </div>;
 }
 
 function Cloud() {

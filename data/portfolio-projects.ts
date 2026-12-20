@@ -236,9 +236,9 @@ export const portfolioProjects = {
     headline: "Does the gear change how a firefighter moves?",
     summary:
       "Our team built MotionSense so MSA Safety engineers can see how the same person moves in different protective gear. It runs on the operator’s own computer, so recordings of people’s bodies never leave it.",
-    cover: "/project-media/specimens/motion-sense-poster.webp",
-    coverAlt: "A firefighter wearing an MSA G1 breathing apparatus beside a simulated squat with knee flexion tracking",
-    coverCaption: "Photo © MSA Safety, LLC. The simulated angles do not measure G1 performance.",
+    cover: "/project-media/specimens/motion-sense-card.webp",
+    coverAlt: "MSA’s G1 SCBA beside subject S4’s hip range in the deep squat: 126.9° in pants and boots, 101.8° with the G1",
+    coverCaption: "Product photo © MSA Safety, LLC. MotionSense measured the angles on one of the project’s test trials.",
     accent: "#157a3c",
     stack: ["Python", "FastAPI", "NumPy", "SciPy", "SQLite", "Parquet", "React", "Three.js", "TypeScript", "Playwright"],
     sourceUrl: "https://bitbucket.org/msasafety/kinematic-analysis",

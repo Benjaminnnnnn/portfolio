@@ -270,9 +270,9 @@ export const projectsZh: Record<PortfolioProjectSlug, ProjectZh> = {
   "ppe-motion": {
     context: "CMU 軟體工程碩士實務專案 · MSA Safety 贊助",
     summary: "我們團隊打造了 MotionSense，讓 MSA Safety 的工程師看出同一個人穿上不同防護裝備時，動作有什麼不同。它在操作人員自己的電腦上執行，錄下的身體動作資料不會離開那台電腦。",
-    coverAlt: "穿著 MSA G1 呼吸器的消防員，旁邊是追蹤膝關節彎曲角度的模擬深蹲",
+    coverAlt: "MSA 的 G1 呼吸器，旁邊是受試者 S4 深蹲時的髖關節活動範圍：只穿防火褲和靴子 126.9°，加上 G1 後 101.8°",
     scope: "由 CMU 團隊為 MSA Safety 打造。畫面是專案測試錄製中的真實試驗，受試者只以代號標示。原始碼不公開。",
-    specimen: "模擬動作 · 不含受試者資料",
+    specimen: "真實試驗量測 · 受試者 S4",
     screen: "受試者 S4 做深蹲：左邊背著呼吸器，右邊只穿防火褲和靴子，每一下都從頭到尾對齊。",
     visuals: [
       ["一段錄製，十個動作", "受試者 S4 的錄製被切成十個動作。下方的熱圖顯示每個動作裡，身體哪些部位在動。"],

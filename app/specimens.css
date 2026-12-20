@@ -51,12 +51,28 @@
   /* a display shelf: wall, edge, floor */
   --sp-bg: radial-gradient(38% 9% at 50% 81%, #1f3d2e30, #0000), linear-gradient(#f3faf3, #d3e8da 72%, #b9d6c4 72.3%, #dcefe2);
   --sp-pattern: radial-gradient(circle, #1e7a5577 .2cqw, #0000 .27cqw) 0 0 / 2.6cqw 2.6cqw; --sp-rest: .3; }
-.specimen-ppe-motion { --sp-bg: #e4f1e8; }
 .specimen-cloud { --sp-ink: #202124; --sp-bg: #e6edf8; }
 .specimen-city-3d { --sp-bg: #0b0c0f; --sp-ink: #fff; }
-:is(.specimen-city-3d, .specimen-ppe-motion) .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
-.specimen-host:hover :is(.specimen-city-3d, .specimen-ppe-motion) .sp-bg { transform: scale(1.05); }
+.specimen-city-3d .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.specimen-host:hover .specimen-city-3d .sp-bg { transform: scale(1.05); }
 
+
+/* MotionSense — MSA's G1 beside one change the tool measured. The product shot's white
+   backdrop multiplies into the card, so the group must not be its own stacking context. */
+.specimen-ppe-motion { --sp-ink: #0b3d1c; --sp-bg: linear-gradient(160deg, #f2f8f4, #dbece1); }
+.specimen-ppe-motion > .sp-msa { z-index: auto; }
+.sp-msa { display: grid; grid-template-columns: 36cqw 1fr; align-items: center; gap: 5cqw; width: 84cqw; }
+.sp-msa-product { width: 100%; height: auto; mix-blend-mode: multiply; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.specimen-host:hover .sp-msa-product { transform: translateY(-1.2cqw) rotate(-1.5deg); }
+.sp-msa-label { display: block; font: 500 1.7cqw/1.3 "mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: #4a6b55; }
+.sp-msa-delta { display: block; margin-top: 1.4cqw; font: 600 10cqw/1 "mono", monospace; letter-spacing: -.07em; color: #0b3d1c; }
+.sp-msa-note { display: block; margin-top: 1cqw; font-size: 2.3cqw; font-weight: 600; letter-spacing: -.02em; color: #2f5b40; }
+.sp-msa-bars { display: grid; gap: 2.2cqw; margin-top: 4.4cqw; }
+.sp-msa-bars > div { display: grid; grid-template-columns: 1fr auto; row-gap: .9cqw; font-size: 1.85cqw; color: #2f5b40; }
+.sp-msa-bars b { font: 600 1.85cqw "mono", monospace; color: #0b3d1c; }
+.sp-msa-bars i { grid-column: 1 / -1; height: 1.5cqw; border-radius: 1cqw; background: linear-gradient(90deg, #0b3d1c40 var(--v), #0b3d1c12 0); }
+/* The G1 bar keeps the lost range as hatching, so the gap reads at a glance. */
+.sp-msa-bars .is-g1 i { background: linear-gradient(90deg, #009534 var(--v), #0000 0), repeating-linear-gradient(-45deg, #0095346b 0 .45cqw, #0000 .45cqw .9cqw) 0 0 / var(--was) 100% no-repeat, #0b3d1c12; }
 
 /* Cloud — the real service icons on one canvas, a cloud selected as in a design tool */
 .sp-cloud { --row: 8.6cqw; --gap: 4.8cqw; --pad: 3.2cqw; position: relative; display: grid; gap: var(--gap); width: 76cqw; padding: var(--pad) 3.6cqw; border-radius: 2.4cqw; background: #fff; box-shadow: 0 2.4cqw 5cqw -2.6cqw #1b3b7a47, 0 0 0 1px #1b3b7a14; }
