@@ -47,6 +47,10 @@ for (const route of routes) {
       assert.equal(await page.locator(".study-post-section").count(), 5, "MotionSense reads as a post");
       assert.equal(await page.locator(".study-hero video").count(), 1, "MotionSense leads with the recorded playback");
       assert.equal(await page.locator(".study-notes").count(), 0, "the post replaces the collapsed notes");
+    } else if (route === "/companion") {
+      assert.equal(await page.locator(".study-post-section").count(), 5, "Companion reads as a post");
+      assert.equal(await page.locator(".study-hero video").count(), 1, "Companion leads with the landing page tour");
+      assert.equal(await page.locator(".study-post video").count(), 1, "the room plays through the seasons");
     } else assert.equal(await page.locator(".study-chapter").count(), route === "/city-3d" ? 9 : route === "/cloud" ? 7 : 3, `${route} is missing case-study chapters`);
   }
   const brokenVisibleImages = await page.locator("img:visible").evaluateAll((images) => images.filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));

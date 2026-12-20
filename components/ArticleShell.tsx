@@ -38,12 +38,12 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
   // Long case studies get a side list of their sections.
   const visuals = slug === "handpick" ? [] : projectVisuals[slug];
   // A post reads top to bottom: each section's heading and story, then its figure.
-  const post = slug === "ppe-motion";
+  const post = slug === "ppe-motion" || slug === "companion";
   const drawVisual = (visual: (typeof visuals)[number], titleZh?: string, captionZh?: string) =>
     visual.arch ? <CloudArchitecture kind={visual.arch} /> : visual.after && visual.capture ? <Compare before={visual.capture} after={visual.after} labels={["Before", "After"]} labelsZh={["之前", "之後"]} alt={visual.title} altZh={titleZh} width={1440} height={900} /> : visual.figure ? <CityFigure kind={visual.figure} /> : visual.video ? <LoopVideo className="study-video" src={visual.video} label={`${visual.title}. ${visual.caption}`} labelZh={titleZh && `${titleZh}。${captionZh}`} /> : visual.crop || visual.capture ? <StudyImage src={visual.capture ?? project.cover} alt={visual.capture ? visual.title : project.coverAlt} visual={visual} full={!!visual.capture} zh={titleZh ? { title: titleZh, caption: captionZh!, alt: visual.capture ? titleZh : zh.coverAlt } : undefined} /> : <ProjectDiagram kind={visual.diagram!} slug={slug} />;
   const toc = visuals.length >= 5 ? visuals.map((visual, index) => ({ id: `section-${index + 1}`, en: visual.title, zh: zh.visuals?.[index]?.[0] })) : null;
   return (
-    <LocaleProvider><div className={`article-root study-art-directed study-${slug} study-layout-${art.layout}`} style={{ "--project-accent": art.accent, "--study-paper": art.paper, "--study-ink": art.ink, "--study-contrast": art.contrast } as CSSProperties}>
+    <LocaleProvider><div className={`article-root study-art-directed study-${slug} study-layout-${art.layout}${post ? " study-post-page" : ""}`} style={{ "--project-accent": art.accent, "--study-paper": art.paper, "--study-ink": art.ink, "--study-contrast": art.contrast } as CSSProperties}>
       <SiteChrome />
       {toc && <StudyToc items={toc} />}
       <main className="article-scroll no-scrollbar">
