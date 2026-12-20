@@ -47,14 +47,11 @@
 /* The tour video has white edges; bleed it 1px so no backing colour shows at the rounded corners. */
 .specimen-poreia .sp-bg { inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); }
 .specimen-tartan-tickets { --sp-bg: #2a0606; --sp-ink: #1d1010; }
-.specimen-companion { --sp-ink: #14241c;
-  /* a display shelf: wall, edge, floor */
-  --sp-bg: radial-gradient(38% 9% at 50% 81%, #1f3d2e30, #0000), linear-gradient(#f3faf3, #d3e8da 72%, #b9d6c4 72.3%, #dcefe2);
-  --sp-pattern: radial-gradient(circle, #1e7a5577 .2cqw, #0000 .27cqw) 0 0 / 2.6cqw 2.6cqw; --sp-rest: .3; }
+.specimen-companion { --sp-bg: #6e4a30; }
 .specimen-cloud { --sp-ink: #202124; --sp-bg: #e6edf8; }
 .specimen-city-3d { --sp-bg: #0b0c0f; --sp-ink: #fff; }
-.specimen-city-3d .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
-.specimen-host:hover .specimen-city-3d .sp-bg { transform: scale(1.05); }
+:is(.specimen-city-3d, .specimen-companion) .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.specimen-host:hover :is(.specimen-city-3d, .specimen-companion) .sp-bg { transform: scale(1.05); }
 
 
 /* MotionSense — MSA's G1 beside one change the tool measured. The product shot's white
@@ -222,15 +219,6 @@
 .specimen-host:hover .sp-tt-reply span { transform: none; opacity: 1; }
 .specimen-host:hover .sp-tt-reply code { opacity: 1; transform: none; }
 
-/* Companion — three objects from the shelf */
-.sp-co { position: relative; width: 84cqw; height: 70cqh; }
-.sp-co-obj { position: absolute; top: 50%; left: 50%; height: 46cqh; width: auto; filter: drop-shadow(0 2.4cqh 2.4cqh #1f3d2e44); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-.sp-co-obj-0 { transform: translate(-150%, -52%) rotate(-10deg); }
-.sp-co-obj-1 { height: 56cqh; transform: translate(-50%, -50%); z-index: 1; }
-.sp-co-obj-2 { transform: translate(50%, -46%) rotate(9deg); }
-.specimen-host:hover .sp-co-obj-0 { transform: translate(-165%, -58%) rotate(-18deg); }
-.specimen-host:hover .sp-co-obj-1 { transform: translate(-50%, -56%) rotate(8deg) scale(1.06); }
-.specimen-host:hover .sp-co-obj-2 { transform: translate(64%, -52%) rotate(17deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .specimen *, .specimen *::before, .specimen *::after { animation: none !important; transition: none !important; }

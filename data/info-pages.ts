@@ -17,27 +17,27 @@ export const infoPages = {
     slug: "about",
     title: "About Benjamin Zhuang",
     description:
-      "Benjamin Zhuang is a software engineer and master's student at Carnegie Mellon University who builds web applications, AI products, and backend systems.",
+      "Benjamin Zhuang is a software engineer and Carnegie Mellon Master of Software Engineering graduate who builds AI products, iOS/web apps, and backend systems.",
     schemaType: "AboutPage",
     sections: [
       {
         title: "Who I am",
         body: [
-          `I'm ${profile.name} (also ${profile.alternateName}), a master's student at Carnegie Mellon University in Pittsburgh. I build AI applications and study the systems that run underneath them.`,
-          "Previously at Microsoft, I worked on people identification for Teams Rooms. I'm looking for software engineering roles where I can keep building and learning with a team.",
+          `I'm ${profile.name} (${profile.alternateName}), a software engineer based in Pittsburgh with a Master of Software Engineering from Carnegie Mellon University and a B.S. in Computer Science from the University of Washington.`,
+          "At Microsoft, I built people-identification and IntelliFrame components for Teams Rooms, cutting inference latency and lifting automated ML pipeline test coverage from 70% to 99%. At PicCollage, I built shared web editor SDK features used across five products (100K monthly active users) and placed Top 3 of 31 at Innofest 2026 with Companion. At CMU, I also served as a Quality Assurance TA.",
         ],
       },
       {
-        title: "What I work on",
+        title: "What I build",
         body: [
-          "My projects range from AI products and iOS apps to multiplayer games, learning tools, databases, and cloud systems. Recent work includes Poreia, an AI travel planner that validates every model reply against a schema; the refund tool and its guards for Tartan Tickets, an LLM assistant that can move money; and Cloud Computing, seven systems built on AWS, Google Cloud and Azure.",
-          "I write in Go, Python, TypeScript, Java, C, C++, and Swift, and I'm most at home on backend services, distributed systems, and the full-stack web.",
+          "I gravitate toward problems where messy real-world inputs meet strict reliability or privacy constraints: training a 3D Gaussian Splatting city block inside a 16 GB laptop (city-3d), shipping an on-device iOS photo organizer on the App Store (Handpick), building an on-premise enterprise biomechanics app for MSA Safety (MotionSense), locking down an LLM refund tool behind deterministic server checks (Tartan Tickets), and running seven distributed systems across AWS, Google Cloud, and Azure.",
+          "I work primarily in TypeScript, Python, Swift, Go, Java, C++, and C, across backend services, distributed systems, full-stack web, and native iOS.",
         ],
       },
       {
-        title: "How this site is written",
+        title: "How these case studies are written",
         body: [
-          "Each case study says what I built, what I didn't, and where the evidence is: source code, recorded experiments, and test files. When a repository is private or still unpublished, the page says so. Numbers come from the linked runs, not estimates.",
+          "Every case study separates my own work from team and course scaffolding, names the trade-offs and failure modes I actually ran into, and links directly to source code or recorded measurements where public. When a repository is private, the page says so plainly.",
         ],
       },
     ],

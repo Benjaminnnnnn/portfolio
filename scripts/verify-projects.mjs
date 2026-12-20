@@ -49,6 +49,13 @@ try {
       await page.screenshot({ path: `${output}/motion-sense-desktop.png` });
       continue;
     }
+    if (route.replace(/\/$/, "") === "/companion") {
+      assert.equal(await page.locator(".study-hero video").count(), 1);
+      assert.equal(await page.locator('.study-post img[src*="/project-media/companion/"]').count() > 0, true);
+      await page.screenshot({ path: `${output}/companion-desktop.png` });
+      fullCaptures++;
+      continue;
+    }
     if (route.replace(/\/$/, "") === "/handpick") {
       const captures = page.locator('.study-handpick img[src*="/project-media/handpick/"]');
       assert.equal(await captures.count(), 5);
@@ -62,7 +69,32 @@ try {
       fullCaptures++;
       continue;
     }
-    const panels = route.includes("city-3d") ? 9 : route.includes("cloud") ? 7 : 3;
+    if (["/city-3d", "/poreia", "/tartan-tickets", "/splendor"].includes(route.replace(/\/$/, ""))) {
+      const slug = route.replaceAll("/", "");
+      assert.equal(await page.locator(".study-notes").count(), 0, `${route} inline essay has no collapsed notes`);
+      assert.equal(await page.locator(".study-post-section").count(), 3, `${route} inline essay sections`);
+      assert.equal(await page.locator(".study-hero .specimen").count(), 1, `${route} hero specimen`);
+      assert.equal(await page.locator(".study-meta dt").count(), 5, `${route} metadata sheet`);
+      const fullCapture = page.locator(".study-screen-spread");
+      fullCaptures += await fullCapture.count();
+      assert.equal(await fullCapture.count(), 1, `${route} retains full-width interface spread`);
+      const broken = await page.locator(".study-visual img, .study-hero img, .study-screen-spread img").evaluateAll((nodes) => nodes.filter((node) => node.complete && node.naturalWidth === 0).map((node) => node.src));
+      assert.deepEqual(broken, [], `${route} images`);
+      const imageButton = page.locator(".study-image-button").first();
+      if (await imageButton.count()) {
+        await imageButton.click();
+        assert.equal(await page.locator("dialog[open]").count(), 1, `${route} image opens`);
+        await page.keyboard.press("Escape");
+        assert.equal(await page.locator("dialog[open]").count(), 0, `${route} Escape closes image`);
+        assert.equal(await imageButton.evaluate(node => node === document.activeElement), true, `${route} restores keyboard focus`);
+      }
+      await page.locator(".article-scroll").evaluate(node => { node.scrollTop = 0; });
+      await page.screenshot({ path: `${output}/${slug}-cover-desktop.png` });
+      await page.locator(".study-post").evaluate(node => node.scrollIntoView({ block: "start" }));
+      await page.screenshot({ path: `${output}/${slug}-detail-desktop.png` });
+      continue;
+    }
+    const panels = route.includes("cloud") ? 7 : 3;
     assert.equal(await page.locator(".study-chapter").count(), panels, `${route} chapters`);
     assert.equal(await page.locator(".study-visual").count(), panels, `${route} visual details`);
     assert.equal(await page.locator(".study-flow, .study-overview, .study-metrics").count(), 0, `${route} still has the old text-heavy sections`);
@@ -155,7 +187,7 @@ try {
           assert.ok(bounds.x >= -1 && bounds.x + bounds.width <= width + 1, `${route} visual outside screen at ${width}px`);
         }
         if (width === 390) {
-          await page.locator(".study-chapter, .study-handpick section, .study-ppe-motion .study-hero").first().evaluate(node => node.scrollIntoView({ block: "start" }));
+          await page.locator(".study-chapter, .study-post-section, .study-handpick section, .study-ppe-motion .study-hero").first().evaluate(node => node.scrollIntoView({ block: "start" }));
           await page.screenshot({ path: `${output}/${route.replaceAll("/", "")}-detail-mobile.png` });
         }
       }
@@ -183,7 +215,7 @@ try {
     assert.equal(await page.locator('img[src*="-system.webp"]').count(), 0, `${route} old generated editorial image`);
   }
   await page.goto(`${origin}/splendor`, { waitUntil: "networkidle" });
-  await page.locator(".study-gallery").evaluate(node => node.scrollIntoView({ block: "start" }));
+  await page.locator(".study-essay, .study-gallery").first().evaluate(node => node.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: `${output}/splendor-gallery-dark-mobile.png` });
   assert.deepEqual(errors, [], "browser errors after dark-mode routes");
   const motion = await browser.newPage({ viewport: { width: 1440, height: 1000 } });

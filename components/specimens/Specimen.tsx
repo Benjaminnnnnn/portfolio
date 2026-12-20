@@ -124,9 +124,8 @@ function TartanTickets() {
 }
 
 function Companion() {
-  return <div className="sp-co">
-    {["companion-headphones", "companion-star", "companion-player"].map((name, i) => <img key={name} className={`sp-co-obj sp-co-obj-${i}`} src={img(name)} alt="" />)}
-  </div>;
+  // The web demo's reading nook turning through the seasons.
+  return <LoopVideo className="sp-bg" src="/project-media/specimens/companion-room" />;
 }
 
 function PpeMotion() {
