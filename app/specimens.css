@@ -51,30 +51,28 @@
   /* a display shelf: wall, edge, floor */
   --sp-bg: radial-gradient(38% 9% at 50% 81%, #1f3d2e30, #0000), linear-gradient(#f3faf3, #d3e8da 72%, #b9d6c4 72.3%, #dcefe2);
   --sp-pattern: radial-gradient(circle, #1e7a5577 .2cqw, #0000 .27cqw) 0 0 / 2.6cqw 2.6cqw; --sp-rest: .3; }
-.specimen-ppe-motion { --sp-bg: #dedad3; }
-.specimen-cloud { --sp-ink: #202124; --sp-bg: linear-gradient(160deg, #e8f0fe, #d2e3fc); }
+.specimen-ppe-motion { --sp-bg: #e4f1e8; }
+.specimen-cloud { --sp-ink: #202124; --sp-bg: #e6edf8; }
 .specimen-city-3d { --sp-bg: #0b0c0f; --sp-ink: #fff; }
 :is(.specimen-city-3d, .specimen-ppe-motion) .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
 .specimen-host:hover :is(.specimen-city-3d, .specimen-ppe-motion) .sp-bg { transform: scale(1.05); }
 
 
-/* Cloud — a plain title over the real service icons, grouped by provider */
-.sp-cloud { width: 86cqw; }
-.sp-cloud-title { display: block; margin: 0 0 1.4cqw; font-size: 4.6cqw; font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
-.sp-cloud-topics { margin: 0 0 3cqw; font-size: 1.9cqw; color: #3c4043; }
-.sp-cloud-row { display: grid; grid-template-columns: 19cqw repeat(5, 1fr); align-items: center; padding: 1.7cqw 0; border-top: 1px solid #b6cbee; }
-.sp-cloud-provider { display: flex; align-items: center; gap: 1.2cqw; font-size: 2cqw; font-weight: 600; }
-.sp-cloud-provider img { width: 3.6cqw; height: 3.6cqw; object-fit: contain; }
-.sp-cloud-svc { display: grid; justify-items: center; gap: .9cqw; }
-.sp-cloud-svc img { width: 5.4cqw; height: 5.4cqw; }
-.sp-cloud-svc small { font-size: 1.45cqw; color: #5f6368; white-space: nowrap; }
-@container (max-width: 560px) {
-  .sp-cloud-topics, .sp-cloud-svc small { display: none; }
-  .sp-cloud-title { margin-bottom: 4cqw; font-size: 5.4cqw; }
-  .sp-cloud-svc img { width: 7cqw; height: 7cqw; }
-  .sp-cloud-row { grid-template-columns: 23cqw repeat(5, 1fr); }
-  .sp-cloud-provider { font-size: 2.4cqw; }
-}
+/* Cloud — the real service icons on one canvas, a cloud selected as in a design tool */
+.sp-cloud { --row: 8.6cqw; --gap: 4.8cqw; --pad: 3.2cqw; position: relative; display: grid; gap: var(--gap); width: 76cqw; padding: var(--pad) 3.6cqw; border-radius: 2.4cqw; background: #fff; box-shadow: 0 2.4cqw 5cqw -2.6cqw #1b3b7a47, 0 0 0 1px #1b3b7a14; }
+.sp-cloud-row { display: grid; grid-template-columns: 10cqw repeat(5, 1fr); align-items: center; justify-items: center; height: var(--row); }
+.sp-cloud-row img { width: 6cqw; height: 6cqw; object-fit: contain; }
+.sp-cloud-row .sp-cloud-logo { justify-self: start; width: 7.4cqw; height: 4.6cqw; }
+.sp-cloud-select { position: absolute; left: 2cqw; right: 2cqw; top: calc(var(--pad) + var(--row) + var(--gap) - 1cqw); height: calc(var(--row) + 2cqw); border: .22cqw solid #1a73e8; transition: top .55s cubic-bezier(.22, 1, .36, 1), height .55s cubic-bezier(.22, 1, .36, 1); }
+.sp-cloud-select i { position: absolute; width: 1.1cqw; height: 1.1cqw; background: #fff; border: .22cqw solid #1a73e8; }
+.sp-cloud-select i:nth-child(1) { left: -.7cqw; top: -.7cqw; }
+.sp-cloud-select i:nth-child(2) { right: -.7cqw; top: -.7cqw; }
+.sp-cloud-select i:nth-child(3) { left: -.7cqw; bottom: -.7cqw; }
+.sp-cloud-select i:nth-child(4) { right: -.7cqw; bottom: -.7cqw; }
+.sp-cloud-select b { position: absolute; left: 50%; top: calc(100% + 1.4cqw); transform: translateX(-50%); padding: .45cqw 1.2cqw; border-radius: .7cqw; background: #1a73e8; color: #fff; font-size: 1.8cqw; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.sp-cloud-select b span + span, .specimen-host:hover .sp-cloud-select b span:first-child { display: none; }
+.specimen-host:hover .sp-cloud-select b span + span { display: inline; }
+.specimen-host:hover .sp-cloud-select { top: 1.4cqw; height: calc(100% - 2.8cqw); }
 
 /* Handpick — a stack you can decide on */
 .sp-handpick::before { content: ""; position: absolute; z-index: -1; inset: -40cqh -60cqw; background: linear-gradient(#ffcdb2a6, #ffcdb240), var(--hp-photo) 50% 50% / 100cqw auto; filter: blur(5cqw) saturate(1.35); }

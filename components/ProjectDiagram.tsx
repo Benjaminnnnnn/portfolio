@@ -7,8 +7,8 @@ function Box({ label, children, tone = "" }: { label: string; children?: ReactNo
   return <div className={`diagram-box ${tone}`}><strong>{label}</strong>{children ? <span>{children}</span> : null}</div>;
 }
 
-function Arrow({ children }: { children?: ReactNode }) {
-  return <div className="diagram-arrow"><span>{children}</span><b aria-hidden="true">↓</b></div>;
+function Arrow({ children, up }: { children?: ReactNode; up?: boolean }) {
+  return <div className="diagram-arrow"><span>{children}</span><b aria-hidden="true">{up ? "↑" : "↓"}</b></div>;
 }
 
 function draw(kind: DiagramKind, slug: string, t: (text: string) => string) {
@@ -55,6 +55,12 @@ function draw(kind: DiagramKind, slug: string, t: (text: string) => string) {
       break;
     case "splat-blocks":
       drawing = <div><div className="diagram-pair splat-plans"><div className="splat-plan"><i /></div><div className="splat-plan is-split"><i /><i /><i /><i /></div></div><div className="diagram-pair"><Arrow>{t("one run")}</Arrow><Arrow>{t("four runs, then merge")}</Arrow></div><div className="diagram-pair"><Box label={t("25.14 dB")}>{t("45% of memory · 32 min")}</Box><Box label={t("25.24 dB")} tone="accent">{t("37% of memory · 2 h")}</Box></div><div className="diagram-footnote">{t("Neighbouring blocks overlap by 20%. Each keeps only its own core, so the overlap is trained twice and stored once.")}</div></div>;
+      break;
+    case "pair-checks":
+      drawing = <div className="check-matrix"><div className="diagram-topline"><span>{t("CHECK")}</span><span>{t("STOPS")}</span></div>{[["Not the same file twice", "Two different recordings", "A copy with a new label"], ["Same person", "Each person against themselves", "Differences between bodies"], ["Same routine", "Both followed one protocol", "Different exercises"], ["Clean data", "No gaps or timing errors", "Broken recordings"], ["Different gear", "The one thing that changed", "Gear compared with itself"], ["Cuts confirmed", "A person checked every exercise", "Unchecked or outdated cuts"], ["Matching exercises", "A squat against a squat", "A squat against a lunge"]].map(([name, label, target], i) => <div className="check-row" key={name}><b>{String(i + 1).padStart(2, "0")}</b><div><strong>{t(name)}</strong><small>{t(label)}</small></div><span>{t(target)}</span></div>)}<p>{t("One pair describes. It gives no overall score and makes no claim about cause.")}</p></div>;
+      break;
+    case "motion-architecture":
+      drawing = <div><div className="diagram-pair"><Box label={t("Browser app")}>{t("What the operator sees, with the 3D body")}</Box><Box label={t("Command line")}>{t("Exports from the Xsens software")}</Box></div><Arrow>{t("talks only to this computer, 127.0.0.1")}</Arrow><Box label={t("App services")}>{t("Import, cut, measure, compare, report")}</Box><Arrow /><Box label={t("The rules")} tone="accent">{t("What a trial, an exercise and a fair comparison are")}</Box><Arrow up>{t("plug in")}</Arrow><div className="diagram-trio"><Box label={t("Xsens reader")}>{t("The only code that reads the suit’s files")}</Box><Box label={t("Local storage")}>{t("SQLite for results, Parquet for motion")}</Box><Box label={t("Reports")}>{t("HTML, CSV, JSON and ZIP")}</Box></div><div className="diagram-footnote">{t("Dependencies point inward. A test fails if one points the wrong way.")}</div></div>;
       break;
     case "content": {
       drawing = slug === "cypress" ? <div className="entity-drawing"><Box label={t("Next.js interface")}>{t("Accounts · workspaces · navigation")}</Box><Arrow>{t("backend services")}</Arrow><Box label={t("Supabase")} tone="accent">{t("PostgreSQL data")}</Box><div className="entity-storage">{t("Drizzle describes the database model in TypeScript.")}</div></div>

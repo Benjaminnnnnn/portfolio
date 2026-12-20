@@ -45,6 +45,7 @@ html[data-cards] .work-fade { opacity: 1; }
 .study-art-directed .study-context { margin-top: 10px; font: 11px/1.5 "mono", monospace; color: var(--label-2); }
 .study-art-directed .study-hero { margin: 0 0 36px; }
 .study-hero-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 24px; }
+.study-ppe-motion .study-hero-stage { aspect-ratio: 1600 / 964; }
 .study-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; background: #0b0c0f; }
 .splat-plans { width: min(340px, 100%); margin: 0 auto; gap: 40px; }
 .splat-plan { position: relative; aspect-ratio: 1; }
@@ -79,13 +80,28 @@ html[data-cards] .work-fade { opacity: 1; }
 /* city-3d case study: finding, pipeline, comparison slider, results. */
 .study-art-directed .study-header h1 { text-wrap: balance; }
 .study-art-directed .study-chapter-wide { grid-column: 1 / -1; }
-@media (min-width: 761px) { .study-city-3d .study-panel-3 { grid-column: span 6; } }
+@media (min-width: 761px) { :is(.study-city-3d, .study-ppe-motion) .study-panel-3 { grid-column: span 6; } }
 .study-finding { margin: 0 0 44px; padding-block: 28px; border-block: 1px solid var(--line); }
 .study-finding > p { max-width: 34em; font-size: 22px; line-height: 1.4; letter-spacing: -.015em; text-wrap: pretty; }
 .study-finding dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; margin: 26px 0 0; }
 .study-finding dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
 .study-finding dt { font-size: 12px; line-height: 1.5; color: var(--label-2); }
 .study-finding dd { margin: 0; font-size: 20px; font-weight: 550; letter-spacing: -.02em; }
+.study-problem > p { max-width: 640px; }
+.study-problem h2, .study-value > h2, .study-post-section > h2 { max-width: 640px; margin: 0 0 16px; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.2; font-weight: 550; letter-spacing: -.03em; text-wrap: balance; }
+/* A post: heading and story at reading width, then the figure at full width. */
+.study-post { display: grid; gap: 80px; margin-top: 64px; }
+.study-post-section { scroll-margin-top: 24px; }
+.study-post-section .study-chapter-text { max-width: 640px; margin: 0; }
+.study-post-section .study-chapter-text p:last-child { margin-bottom: 0; }
+.study-post-section .study-visual { margin-top: 28px; }
+.study-art-directed .study-post-section .study-visual > figcaption { display: block; max-width: 640px; margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--label-2); }
+.study-art-directed .study-post .project-diagram { min-height: 0; padding-block: 44px; }
+.study-value { margin: 88px 0 44px; }
+.study-value ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px; margin: 0; padding: 0; list-style: none; }
+.study-value li { padding-top: 18px; border-top: 1px solid var(--line); }
+.study-value h3 { margin: 0 0 8px; font-size: 18px; font-weight: 550; letter-spacing: -.02em; }
+.study-value p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--label-2); text-wrap: pretty; }
 .city-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 10px; margin: 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.5; }
 .city-steps img { display: block; width: 100%; height: auto; border-radius: 10px; margin-bottom: 10px; }
 .city-steps strong { display: block; font-size: 13px; font-weight: 550; }
@@ -121,6 +137,10 @@ html[data-cards] .work-fade { opacity: 1; }
   .study-finding { padding-block: 22px; margin-bottom: 30px; }
   .study-finding > p { font-size: 18px; }
   .study-finding dl { grid-template-columns: 1fr; }
+  .study-value { margin-bottom: 30px; }
+  .study-post { gap: 56px; margin-top: 40px; }
+  .study-post-section .study-visual { margin-top: 20px; }
+  .study-value ol { grid-template-columns: 1fr; gap: 22px; }
   .city-steps { grid-template-columns: 1fr; gap: 12px; }
   .city-steps li { display: grid; grid-template-columns: 112px 1fr; column-gap: 14px; align-content: center; }
   .city-steps img { grid-row: span 2; margin: 0; }

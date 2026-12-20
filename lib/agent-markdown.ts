@@ -60,6 +60,11 @@ export function projectMarkdown(slug: PortfolioProjectSlug) {
     "",
     `**${project.headline}**`,
     "",
+    ...(project.problem ? [
+      "## The problem", "", project.problem.statement, "",
+      ...project.problem.figures.map((figure) => `- ${figure.value}: ${figure.label}`), "",
+    ] : []),
+    ...(project.value ? [`## The case for ${project.title}`, "", ...project.value.flatMap((point) => [`### ${point.title}`, "", point.body, ""])] : []),
     "## Key figures",
     "",
     ...project.metrics.map((metric) => `- ${metric.value}: ${metric.label}`),

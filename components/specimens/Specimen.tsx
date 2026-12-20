@@ -134,23 +134,23 @@ function PpeMotion() {
 }
 
 function Cloud() {
-  // The services the seven projects ran on, as the providers' own architecture icons.
+  // The services the seven projects ran on, as the providers' own architecture icons,
+  // laid out on a canvas with one cloud selected the way a design tool shows it.
   const clouds = [
-    ["aws", "AWS", ["ec2:EC2", "elb:Load Balancing", "cloudwatch:CloudWatch", "emr:EMR", "s3:S3"]],
-    ["google-cloud", "Google Cloud", ["gke:GKE", "cloud-run:Cloud Run", "vertex-ai:Vertex AI", "app-engine:App Engine", "speech-to-text:Speech-to-Text"]],
-    ["azure", "Azure", ["aks:AKS", "front-door:Front Door", "azure-mysql:MySQL", "cosmos-db:Cosmos DB", "azure-redis:Redis"]],
+    ["aws", "AWS", ["ec2", "elb", "cloudwatch", "emr", "s3"]],
+    ["google-cloud", "Google Cloud", ["gke", "cloud-run", "vertex-ai", "app-engine", "speech-to-text"]],
+    ["azure", "Azure", ["aks", "front-door", "azure-mysql", "cosmos-db", "azure-redis"]],
   ] as const;
   const icon = (name: string) => withBasePath(`/cloud-icons/${name}.svg`);
   return <div className="sp-cloud">
-    <strong className="sp-cloud-title"><L en="Seven systems on AWS, Google Cloud and Azure" zh="在 AWS、Google Cloud 與 Azure 上打造的七個系統" /></strong>
-    <p className="sp-cloud-topics"><L en="Autoscaling · Kubernetes · Spark · Databases · Streaming · Machine learning" zh="自動擴展 · Kubernetes · Spark · 資料庫 · 串流處理 · 機器學習" /></p>
     {clouds.map(([logo, name, services]) => <div className="sp-cloud-row" key={name}>
-      <span className="sp-cloud-provider"><img src={icon(logo)} alt="" />{name}</span>
-      {services.map(service => {
-        const [file, label] = service.split(":");
-        return <span className="sp-cloud-svc" key={file}><img src={icon(file)} alt="" /><small>{label}</small></span>;
-      })}
+      <img className="sp-cloud-logo" src={icon(logo)} alt="" />
+      {services.map(file => <img key={file} src={icon(file)} alt="" />)}
     </div>)}
+    <div className="sp-cloud-select" aria-hidden="true">
+      <i /><i /><i /><i />
+      <b><span><L en="Google Cloud · 5 services" zh="Google Cloud · 5 項服務" /></span><span><L en="3 clouds · 7 systems" zh="3 個雲端 · 7 個系統" /></span></b>
+    </div>
   </div>;
 }
 

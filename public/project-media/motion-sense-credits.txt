@@ -11,7 +11,7 @@ The license below covers the anatomical illustration only.
 MotionSense portfolio illustration · CC BY-SA 4.0
 https://creativecommons.org/licenses/by-sa/4.0/
 
-Benjamin Zhuang rendered 49 simulated squat poses of the rigged Écorché model for this portfolio. The poses and times are illustrative. No participant recordings were used. The card shows the first simulated trial in grayscale with illustrative joint markers. Original model attribution follows.
+Benjamin Zhuang rendered 49 simulated squat poses of the rigged Écorché model for this portfolio. The poses and times are illustrative. No participant recordings were used. The card shows the first simulated trial on pale MSA mint. Original model attribution follows.
 
 # Attribution
 
