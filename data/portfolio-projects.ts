@@ -81,45 +81,55 @@ export const portfolioProjects = {
     slug: "poreia",
     title: "Poreia",
     category: "AI travel planner",
-    context: "Independent product",
-    headline: "One sentence in. A trip you can edit out.",
+    context: "Solo product design and engineering",
+    headline: "A trip plan you can change one stop at a time.",
     summary:
-      "A travel planner that turns one sentence into a multi-day itinerary with costs, a map, and an editable day-by-day plan. The model's answer has to pass a schema and a destination check before anyone sees it.",
-    cover: "/project-media/poreia.webp",
-    coverAlt: "Poreia home screen: a prompt bar with a placeholder Lisbon trip above four example requests, over a dusk mountain photograph",
-    accent: "#e2674a",
+      "Poreia turns a sentence into a day-by-day itinerary. I built it for the moment you open the map and realize lunch is on the wrong side of town. Move one stop and the schedule, map and daily estimates change together.",
+    cover: "/project-media/poreia/tour-poster.webp",
+    coverAlt: "Poreia’s Kyoto itinerary. A traveler spots a detour on the map, moves Nishiki Market to Day 3 and checks the new daily costs.",
+    accent: "#bc4323",
     stack: ["Next.js", "React", "TypeScript", "Hono", "Cloudflare Workers", "Supabase", "PostgreSQL", "Drizzle", "Zod", "Leaflet"],
     sourceUrl: "https://github.com/Benjaminnnnnn/poreia",
-    demoUrl: "https://poreia-five.vercel.app",
+    demoUrl: process.env.NEXT_PUBLIC_POREIA_URL || "https://poreia-five.vercel.app/demo",
+    study: {
+      title: "Three days in Kyoto, one lunch out of place",
+      finding: "On Day 1, lunch at Nishiki Market takes you across the river and straight back. Day 3 already takes you into the city. I moved lunch there and kept every stop.",
+      figures: [
+        { value: "3.65 → 0.68 km", label: "Day 1, straight lines between stops" },
+        { value: "4.34 → 5.53 km", label: "Day 3, measured the same way" },
+        { value: "¥10,800", label: "Estimated activity costs across all three days, unchanged" },
+      ],
+    },
     metrics: [
-      { value: "1 sentence", label: "is enough to start a trip" },
-      { value: "Zod", label: "schema every model reply must pass" },
-      { value: "1 retry", label: "correction pass when the destination drifts" },
+      { value: "10 stops", label: "in the three-day Kyoto example, before and after the edit" },
+      { value: "¥2,500", label: "estimated lunch cost moved from Day 1 to Day 3" },
+      { value: "¥10,800", label: "estimated activity total in both versions" },
     ],
     chapters: [
       {
-        "eyebrow": "01 / Context",
-        "title": "Start from a sentence.",
-        "body": [
-          "The home screen asks for one sentence: a place, a mood, a length, or a budget. The result is a day-by-day plan with times, places, cost estimates, and a budget breakdown, drawn on a map and open to drag-and-drop reordering.",
-          "Trips are saved to an account, can be refined with follow-up requests, and can be shared."
-        ]
+        eyebrow: "01 / Product",
+        title: "Let people keep the parts they like.",
+        body: [
+          "A traveler can ask for a slower trip in plain language. When they already know exactly what needs to change, asking for a whole new itinerary risks losing a good morning or a carefully chosen dinner.",
+          "I gave those decisions separate controls. A follow-up prompt revises the trip. Moving a stop edits the itinerary directly, keeping the stop’s time, cost and coordinates together. The full editor also supports drag and drop, notes and sharing.",
+        ],
       },
       {
-        "eyebrow": "02 / Implementation",
-        "title": "Treat the model's answer as untrusted input.",
-        "body": [
-          "A Hono service on Cloudflare Workers sends the request to an OpenAI model through Pollinations, with a fixed JSON shape and a low temperature. The reply is parsed and validated with Zod. Anything that fails becomes an error instead of a half-built trip.",
-          "The service then compares the itinerary's destination with the place the user named. If the model wandered elsewhere, it asks once more with an explicit correction. A refinement has to stay in the current trip's destination, and the notes a traveller wrote for each day survive regeneration."
-        ]
+        eyebrow: "02 / Data",
+        title: "One itinerary drives every view.",
+        body: [
+          "The schedule reads the ordered activities for a day. Leaflet draws the stops with coordinates, and the budget adds the estimates attached to those same activities. A move needs no new model call.",
+          "The Kyoto distances sum the great-circle distance between consecutive coordinates. They illustrate the detour in this sample. Streets, transit, opening hours and travel time still need a traveler’s judgment.",
+        ],
       },
       {
-        "eyebrow": "03 / Notes",
-        "title": "One model, checked by code.",
-        "body": [
-          "The checks are ordinary code, not a second model. The repository includes integration tests for the trips API and a rate limit on trip requests. The quality of the itineraries themselves has not been evaluated."
-        ]
-      }
+        eyebrow: "03 / Reliability",
+        title: "Where the checks stop.",
+        body: [
+          "A Cloudflare Worker parses the model response with Zod and compares the destination with the request. If the destinations disagree, it can request one correction. Refinements must stay in the original destination, and the service carries day notes forward.",
+          "Those checks establish the shape of a trip. They cannot confirm a price or a reservation. The next test I’d run is whether travelers can fix a detour, explain the budget change and share the revised plan without starting over.",
+        ],
+      },
     ],
   },
   "tartan-tickets": {

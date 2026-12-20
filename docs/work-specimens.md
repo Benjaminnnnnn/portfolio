@@ -49,10 +49,12 @@ node scripts/marketing/covers.mjs    # publish the reworked-UI covers
 | Cypress | Reworked landing page | Local build with placeholder Supabase settings |
 | Coding Practice | Reworked problem list; Two Sum workspace | Local build, bundled problem data |
 | ClipHop | Reworked feed | Local build reading the project's public Sanity dataset |
-| Poreia | Home screen | Live site at 1512×830; generating a trip needs a sign-in, so no itinerary is shown |
+| Poreia | Three days in Kyoto | Local production build recorded in Chrome at 1440×900 with map loading pauses trimmed. The sample is hand-authored. The itinerary, map, move and budget controls run in the app. Stills at 390×844 show mobile layouts. Map © OpenStreetMap contributors. Unsplash photo sources in `public/project-media/poreia/credits.txt`. |
 | Tartan Tickets | Events page with the Scotty panel | Prebuilt frontend bundle served locally with no backend, so the event list is empty |
 | Companion | Web landing page; three object renders | Live site at 1512×830; objects are image-model renders from the repo's `apps/web/public/assets/` |
 | MotionSense | Simulated squat comparison | Posed the CC BY-SA 4.0 Écorché rig at 2.5° intervals. No private recordings. See public/project-media/motion-sense-credits.txt |
+
+For a local Poreia preview, set `NEXT_PUBLIC_POREIA_URL` to the app’s full `/demo` URL when building the portfolio. Without it, the live link opens the hosted Kyoto sample at `/demo`. Deploy the Poreia app update before publishing the case study.
 
 ## UI reworks
 

@@ -9,6 +9,7 @@ import { SiteChrome } from "./site/SiteChrome";
 import { HandpickStudy } from "./HandpickStudy";
 import { MotionSense } from "./MotionSense";
 import { LeaseReplay } from "./LeaseReplay";
+import { Compare } from "./Compare";
 import { CityFigure } from "./CityFigure";
 import { LoopVideo } from "./LoopVideo";
 import { ProjectArtwork } from "./ProjectArtwork";
@@ -69,7 +70,7 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
               {projectVisuals[slug].map((visual, index) => {
                 return <section className={`study-chapter study-panel-${index + 1}${visual.replay ? " study-chapter-replay" : ""}${visual.wide ? " study-chapter-wide" : ""}${visual.crop || visual.capture || visual.video || visual.figure ? " study-panel-capture" : " study-panel-diagram"}`} key={visual.title} aria-labelledby={`detail-${index}`}>
                   <figure className="study-visual">
-                    {visual.figure ? <CityFigure kind={visual.figure} /> : visual.video ? <LoopVideo className="study-video" src={visual.video} label={`${visual.title}. ${visual.caption}`} /> : visual.crop || visual.capture ? <StudyImage src={visual.capture ?? project.cover} alt={visual.capture ? visual.title : project.coverAlt} visual={visual} full={!!visual.capture} /> : visual.replay ? <LeaseReplay /> : <ProjectDiagram kind={visual.diagram!} slug={slug} />}
+                    {visual.after && visual.capture ? <Compare before={visual.capture} after={visual.after} labels={["Before", "After"]} alt={visual.title} width={1440} height={900} /> : visual.figure ? <CityFigure kind={visual.figure} /> : visual.video ? <LoopVideo className="study-video" src={visual.video} label={`${visual.title}. ${visual.caption}`} /> : visual.crop || visual.capture ? <StudyImage src={visual.capture ?? project.cover} alt={visual.capture ? visual.title : project.coverAlt} visual={visual} full={!!visual.capture} /> : visual.replay ? <LeaseReplay /> : <ProjectDiagram kind={visual.diagram!} slug={slug} />}
                     <figcaption><span className="study-panel-number" aria-hidden="true">0{index + 1}</span><div><h2 id={`detail-${index}`}>{visual.title}</h2><p>{visual.caption}</p></div></figcaption>
                   </figure>
                 </section>;

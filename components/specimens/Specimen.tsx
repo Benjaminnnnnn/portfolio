@@ -123,13 +123,7 @@ function ClipHop() {
 }
 
 function Poreia() {
-  // Placeholder and example requests from the planner's home screen.
-  const ideas = ["5-day foodie trip to Tokyo on $2,000", "A romantic weekend in Paris", "7 days of hiking in Patagonia", "Luxury shopping in Milan"];
-  return <div className="sp-po">
-    <img className="sp-bg" src={img("poreia-dusk")} alt="" />
-    <div className="sp-po-bar"><span className="sp-po-typed">3 relaxed days in Lisbon</span><b>Start planning</b></div>
-    <div className="sp-po-ideas">{ideas.map((t, i) => <span key={t} style={{ ["--i" as string]: i }}>↗ {t}</span>)}</div>
-  </div>;
+  return <LoopVideo className="sp-bg" src="/project-media/poreia/tour" />;
 }
 
 function TartanTickets() {
