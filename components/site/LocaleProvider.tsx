@@ -32,8 +32,8 @@ const en = {
   aboutEyebrow: "ABOUT / 01",
   photoAlt: "Benjamin Zhuang personal photo",
   about: [
-    "I’m a product-minded software engineer shipping AI applications, iOS/web products, and the distributed systems that power them—from LLM-driven workflows to fault-tolerant job queues.",
-    "Previously at Microsoft, I worked on production people identification for Teams Rooms. Completed my master’s at Carnegie Mellon, I’m looking to join a team where I can own high-impact products end to end.",
+    "I’m Benjamin Zhuang, a Carnegie Mellon Master of Software Engineering graduate who builds across the stack: on-device iOS apps, 3D vision tools, AI workflows with hard server-side guardrails, and cloud backend systems.",
+    "Previously, I shipped people identification for Teams Rooms at Microsoft and built shared editor SDK features for 100K+ monthly users at PicCollage. I’m looking for a software engineering team where I can own hard problems end to end.",
   ] as readonly string[],
   // Work
   workTitle: "Selected work",
@@ -71,8 +71,8 @@ const zhTW: typeof en = {
   aboutEyebrow: "關於我 / 01",
   photoAlt: "Benjamin Zhuang 的個人照",
   about: [
-    "我是重視產品思維的軟體工程師，擅長打造並上線 AI 應用、iOS 與 Web 產品，以及背後支撐的分散式系統；從 LLM 驅動的工作流程到具備容錯機制的任務佇列，都有實際開發經驗。",
-    "曾任職於 Microsoft，開發 Teams Rooms 已正式上線的人員辨識功能。目前已取得卡內基美隆大學碩士學位，希望加入能讓我端到端主導高影響力產品的團隊。",
+    "我是 Benjamin Zhuang，卡內基美隆大學（CMU）軟體工程碩士畢業。我的作品橫跨端到端開發：本機運算的 iOS App、3D 電腦視覺管線、帶嚴格後端防護的 AI 應用，以及雲端分散式系統。",
+    "之前在 Microsoft 開發 Teams Rooms 已正式上線的人員辨識功能，也在 PicCollage 實習，替月活十萬以上的網頁產品做共用編輯器 SDK。現在在找能一起攻克棘手問題、端到端打造產品的工程團隊。",
   ],
   workTitle: "精選作品",
   allRepos: "查看 GitHub 上的所有專案",

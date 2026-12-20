@@ -9,41 +9,55 @@ import { useLocale } from "./site/LocaleProvider";
 
 const screens = {
   en: [
-    ["organize", "Start with a trip", "Handpick groups photos from Vernazza and Kyoto by trip"],
-    ["review", "Review one photo", "A coastal photo with Undo, Keep, Delete and album shortcuts"],
-    ["albums", "File it in an album", "Personal photo albums with custom cover photos"],
+    ["organize", "Start with a trip, not 10,000 photos", "Handpick groups photos from Vernazza and Kyoto by trip"],
+    ["review", "File into albums without leaving the swipe", "A coastal photo with Undo, Keep, Delete and album shortcuts"],
+    ["albums", "Turn a messy roll into finished albums", "Personal photo albums with custom cover photos"],
   ],
   zh: [
-    ["organize", "從一趟旅行開始", "Handpick 依旅行把韋爾納扎和京都的照片分好組"],
-    ["review", "一次看一張", "一張海岸照片，下方有 Undo、Keep、Delete 和相簿捷徑"],
-    ["albums", "收進相簿", "設了自訂封面的個人相簿"],
+    ["organize", "從一趟旅行開始，不用面對上萬張照片", "Handpick 依旅行把韋爾納扎和京都的照片分好組"],
+    ["review", "邊滑就能收進相簿，不用跳出畫面", "一張海岸照片，下方有 Undo、Keep、Delete 和相簿捷徑"],
+    ["albums", "把雜亂的相簿整理成挑好的回憶", "設了自訂封面的個人相簿"],
   ],
 };
 
 const copy = {
   en: {
     region: "Handpick screenshots",
-    keepTitle: "Which of these three would you keep?",
-    keep: ["Swiping through nearly identical shots meant remembering the last one. I put the takes side by side so you can compare them directly.", "Handpick Plus suggests a favorite. Tap Keep First to save that shot and move the other two to Handpick’s Trash. All three stay in your photo library."],
+    keepTitle: "Stop holding the previous photo in your head.",
+    keep: [
+      "Swiping one by one through six nearly identical shots forces you to remember whether the last take was sharper. I grouped bursts and near-duplicates side by side so you can compare them directly, bounded to 180 seconds from the first shot so two hours of sightseeing never chain into one false group.",
+      "Handpick Plus surfaces a suggested pick. One tap on Keep First saves that shot and moves the rest into Handpick's Trash while leaving everything untouched in your iOS library.",
+    ],
     explore: "Explore Handpick ↗",
     similarAlt: "Handpick groups three portraits of a puppy and suggests the first one to keep.",
-    undoTitle: "What if you swipe by mistake?",
-    undo: ["I wanted people to move quickly through a trip without a confirmation after every swipe. Undo brings the last photo straight back.", "Try Delete, then Undo with the sample photo."],
-    trashTitle: "Emptying Trash is a separate decision.",
-    trash: "Handpick shows the whole batch and how much space it takes up. You can recover everything or confirm the deletion through PhotoKit. Photos then keeps the originals in Recently Deleted for 30 days.",
+    undoTitle: "Fast swipes only feel safe when Undo is instant.",
+    undo: [
+      "A confirmation popup after every swipe kills momentum; no safety net makes people afraid to delete anything. I kept swiping single-step and wired Undo to reverse deletions, album filings, and Keep First actions in the exact order you took them.",
+      "Try Delete, then Undo on the sample card.",
+    ],
+    trashTitle: "Make actual deletion a separate, calm moment.",
+    trash:
+      "Handpick's Trash shows the whole batch and how much storage you are about to reclaim. You can rescue individual shots, recover everything, or confirm once through PhotoKit. Even after that, iOS Photos keeps the originals in Recently Deleted for 30 days.",
     github: "View on GitHub ↗",
     trashAlt: "Handpick Trash with 12 photos and options to delete or recover all",
   },
   zh: {
     region: "Handpick 截圖",
-    keepTitle: "這三張，你會留哪一張？",
-    keep: ["在幾乎一模一樣的照片之間滑來滑去，得一直記住上一張長什麼樣子。所以我把它們並排擺在一起，讓你直接比較。", "Handpick Plus 會推薦一張最好的。點「Keep First」就會留下那一張，另外兩張移到 Handpick 的垃圾桶，三張都還留在你的照片圖庫裡。"],
+    keepTitle: "不用靠腦袋記上一張拍得好不好。",
+    keep: [
+      "面對六張幾乎長一樣的連拍，一張一張滑得一直回想剛才那張有沒有比較清楚。所以我把連拍和相似照並排攤開讓你直接比，同時把分組範圍卡在第一張起算 180 秒內，避免整趟行程不同時段的照片被硬湊成同一組。",
+      "Handpick Plus 會先幫你挑一張推薦的；點一下 Keep First 就留下它，其他先進 Handpick 的垃圾桶，原本的 iOS 相簿這時候都還不會動到。",
+    ],
     explore: "認識 Handpick ↗",
     similarAlt: "Handpick 把三張小狗的照片分成一組，並建議保留第一張。",
-    undoTitle: "不小心滑錯怎麼辦？",
-    undo: ["我希望大家能快速滑完一整趟旅行，不必每滑一次就跳出確認視窗。按下 Undo，上一張照片馬上回來。", "用範例照片試試看：先按 Delete，再按 Undo。"],
-    trashTitle: "清空垃圾桶是另一個決定。",
-    trash: "Handpick 會列出整批照片和它們佔用的空間。你可以全部復原，或透過 PhotoKit 確認刪除；之後「照片」App 會把原檔留在「最近刪除」裡 30 天。",
+    undoTitle: "滑得快的前提，是滑錯能馬上救回來。",
+    undo: [
+      "每刪一張就跳確認視窗會讓人很煩，但沒有退路又會不敢動手。所以我讓整理維持單步操作，並把 Undo 做成能照原本順序還原刪除、歸類相簿和 Keep First。",
+      "用左邊的範例試試看：先點 Delete，再點 Undo。",
+    ],
+    trashTitle: "真正刪除，留到最後一次確認。",
+    trash:
+      "Handpick 的垃圾桶會把這批照片和能清出的空間一次列給你看。你可以隨時救回幾張、全部復原，或透過 PhotoKit 一次確認刪除；刪完之後，iOS 內建的「照片」還是會在「最近刪除」幫你多留 30 天。",
     github: "在 GitHub 查看 ↗",
     trashAlt: "Handpick 垃圾桶裡有 12 張照片，可以全部刪除或全部復原",
   },
