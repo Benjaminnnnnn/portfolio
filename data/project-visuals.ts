@@ -25,7 +25,7 @@ export const projectScopeNotes: Partial<Record<GallerySlug, string>> = {
   poreia: "I recorded this walkthrough in a local build using a sample trip. You can explore and edit it without an account. Generating and saving your own trip requires sign-in.",
   "ppe-motion": "Built by a CMU team for MSA Safety. The screens show real trials from the project’s test recordings, with subjects identified only by code. The source is private.",
   "tartan-tickets": "Team coursework on a starter codebase from the course staff; the repository is private. Refunds, session middleware, metrics, and load tests are my work. Other guardrails are teammates'.",
-  companion: "Built by a two-person team in a hackathon week. The redesign shown here is a local build that is not deployed yet, so the live demo still shows the earlier page. The keepsake images are image-model renders. The repository is private.",
+  companion: "Built by a two-person team in a hackathon week. The keepsake images are image-model renders. The repository is private.",
   splendor: "Built by a four-person team. The repository credits AI assistance for the interface, art, initial infrastructure, and documentation.",
   "algo-explorer": "The tutor connects to Gemini and OpenAI. Algorithm tests and checked examples for its explanations are still needed.",
   "simple-db": "Coursework built on a teaching framework. The repository includes tests; they have not been rerun for this page.",
@@ -71,7 +71,7 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "If the payment call fails", diagram: "refund-recovery", caption: "The order waits in refund-pending. A sweep asks the payment provider what happened, then finishes or undoes the refund." },
   ],
   companion: [
-    { title: "One thing, front and centre", capture: "/project-media/companion/companion-hero.webp", caption: "The landing page’s first screen, from a local build." },
+    { title: "One thing, front and centre", capture: "/project-media/companion/companion-hero.webp", caption: "The landing page’s first screen." },
     { title: "A room that keeps changing", video: "/project-media/specimens/companion-room", caption: "The same desk through the year, at sunset." },
     { title: "Scan it in the browser", capture: "/project-media/companion/companion-scan.webp", caption: "A sample scan, ready to name and place." },
     { title: "From photo to keepsake", capture: "/project-media/companion/companion-stages.webp", caption: "Snap, shape, keep." },
