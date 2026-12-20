@@ -90,7 +90,7 @@ export const portfolioProjects = {
     accent: "#bc4323",
     stack: ["Next.js", "React", "TypeScript", "Hono", "Cloudflare Workers", "Supabase", "PostgreSQL", "Drizzle", "Zod", "Leaflet"],
     sourceUrl: "https://github.com/Benjaminnnnnn/poreia",
-    demoUrl: process.env.NEXT_PUBLIC_POREIA_URL || "https://poreia-five.vercel.app",
+    demoUrl: process.env.NEXT_PUBLIC_POREIA_URL || "https://poreia-five.vercel.app/demo",
     study: {
       title: "Three days in Kyoto, one lunch out of place",
       finding: "On Day 1, lunch at Nishiki Market takes you across the river and straight back. Day 3 already takes you into the city. I moved lunch there and kept every stop.",

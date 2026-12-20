@@ -51,7 +51,7 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
   ],
   poreia: [
     { title: "Day 1 with and without the Nishiki Market detour", wide: true, capture: "/project-media/poreia/before.webp", after: "/project-media/poreia/after.webp", caption: "Drag across Day 1 to compare the two plans. The map zooms to fit the remaining stops. The lines show visit order, not walking directions." },
-    { title: "Find the next stop on foot", capture: "/project-media/poreia/day.webp", caption: "On a phone, the place stays in view while the schedule scrolls. Tap a stop to see the photo and a short note, or switch to the map." },
+    { title: "Find the next stop on foot", capture: "/project-media/poreia/day.webp", caption: "Swipe through photos to follow the day in order. Tap a stop in the schedule to jump ahead, or switch to the map to see where it is." },
     { title: "Keep the cost with the plan", capture: "/project-media/poreia/budget.webp", caption: "Day 3 now includes lunch between the shrine and tea. The budget shows what changed for each day and what the whole trip still costs in activities." },
   ],
   "tartan-tickets": [
