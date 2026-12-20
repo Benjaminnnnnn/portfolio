@@ -124,7 +124,7 @@ function TartanTickets() {
 }
 
 function Companion() {
-  // The web demo's reading nook turning through the seasons, recorded in a local build.
+  // The web demo's reading nook turning through the seasons.
   return <LoopVideo className="sp-bg" src="/project-media/specimens/companion-room" />;
 }
 

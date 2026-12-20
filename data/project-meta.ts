@@ -13,7 +13,7 @@ export const projectMeta: Record<PortfolioProjectSlug, ProjectMeta> = {
   "city-3d": { years: "2026", kind: "Computer vision", specimen: "One flight over the trained city block, as points and as splats. Scene: MatrixCity, CC BY-NC 4.0" },
   poreia: { years: "2026", kind: "AI product", specimen: "Kyoto, stop by stop. A tour of the editable sample itinerary." },
   "tartan-tickets": { years: "2026", kind: "Team project", specimen: "Refund confirmation wording from Scotty's system prompt, over the events page capture" },
-  companion: { years: "2026", kind: "iOS app", specimen: "The web demo’s reading nook, from a local build" },
+  companion: { years: "2026", kind: "iOS app", specimen: "The web demo’s reading nook" },
   "ppe-motion": { years: "2026", kind: "Systems", specimen: "Measured on a real trial · subject S4" },
   cloud: { years: "2026", kind: "Systems", specimen: "" },
   handpick: { years: "2026", kind: "iOS app", specimen: "Photos from Handpick's CC0 demo library" },
