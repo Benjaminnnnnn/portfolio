@@ -130,15 +130,7 @@ function Companion() {
 }
 
 function PpeMotion() {
-  // Schematic trace, not recorded data. Task names from the tool's catalogue.
-  const trace = "M0,30 C6,10 10,50 16,30 S26,10 32,30 S42,50 48,30 L52,30 C58,52 66,52 72,30 S86,52 92,30 L98,30 C104,4 110,4 116,30 S128,4 134,30 L140,30 C150,26 160,34 170,30 S186,28 196,30";
-  return <div className="sp-ppe">
-    <svg viewBox="0 0 196 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d={trace} className="sp-ppe-trace" />
-      {[50, 96, 138].map((x, i) => <line key={x} x1={x} x2={x} y1="2" y2="58" className="sp-ppe-cut" style={{ ["--i" as string]: i }} />)}
-    </svg>
-    <div className="sp-ppe-tasks"><span>walking</span><span>squat</span><span>overhead</span><span>balance</span></div>
-  </div>;
+  return <LoopVideo className="sp-bg" src="/project-media/specimens/motion-sense" />;
 }
 
 function Cloud() {

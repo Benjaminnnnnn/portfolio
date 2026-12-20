@@ -51,13 +51,11 @@
   /* a display shelf: wall, edge, floor */
   --sp-bg: radial-gradient(38% 9% at 50% 81%, #1f3d2e30, #0000), linear-gradient(#f3faf3, #d3e8da 72%, #b9d6c4 72.3%, #dcefe2);
   --sp-pattern: radial-gradient(circle, #1e7a5577 .2cqw, #0000 .27cqw) 0 0 / 2.6cqw 2.6cqw; --sp-rest: .3; }
-.specimen-ppe-motion { --sp-ink: #fff; --sp-bg: radial-gradient(90% 90% at 50% 30%, #1aa356, #0c7839 62%, #075a2a);
-  /* chart paper */
-  --sp-pattern: conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff55 0) 50% 50% / 10.5cqw 10.5cqw, conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff22 0) 50% 50% / 2.1cqw 2.1cqw; --sp-rest: .4; }
+.specimen-ppe-motion { --sp-bg: #dedad3; }
 .specimen-cloud { --sp-ink: #202124; --sp-bg: linear-gradient(160deg, #e8f0fe, #d2e3fc); }
 .specimen-city-3d { --sp-bg: #0b0c0f; --sp-ink: #fff; }
-.specimen-city-3d .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
-.specimen-host:hover .specimen-city-3d .sp-bg { transform: scale(1.05); }
+:is(.specimen-city-3d, .specimen-ppe-motion) .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.specimen-host:hover :is(.specimen-city-3d, .specimen-ppe-motion) .sp-bg { transform: scale(1.05); }
 
 
 /* Cloud — a plain title over the real service icons, grouped by provider */
@@ -219,15 +217,6 @@
 .specimen-host:hover .sp-co-obj-0 { transform: translate(-165%, -58%) rotate(-18deg); }
 .specimen-host:hover .sp-co-obj-1 { transform: translate(-50%, -56%) rotate(8deg) scale(1.06); }
 .specimen-host:hover .sp-co-obj-2 { transform: translate(64%, -52%) rotate(17deg); }
-
-/* MotionSense — one capture, cut into tasks */
-.sp-ppe { width: 84cqw; }
-.sp-ppe svg { display: block; width: 100%; height: 34cqh; overflow: visible; }
-.sp-ppe-trace { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: .5cqw; }
-.sp-ppe-cut { stroke: #ffe14a; stroke-width: .35cqw; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; transform: scaleY(.25); opacity: .5; transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .45s; transition-delay: calc(var(--i) * 90ms); }
-.sp-ppe-tasks { display: grid; grid-template-columns: 50fr 46fr 42fr 58fr; margin-top: 3cqh; font: 500 2.4cqw/1 "mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
-.sp-ppe-tasks span { padding-top: 1.6cqh; border-top: .4cqw solid #ffffff66; text-align: center; }
-.specimen-host:hover .sp-ppe-cut { transform: none; opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .specimen *, .specimen *::before, .specimen *::after { animation: none !important; transition: none !important; }

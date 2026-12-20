@@ -94,7 +94,7 @@ export function MotionSense() {
       </div>
       <figcaption>
         <span>{zh ? projectsZh["ppe-motion"].specimen : projectMeta["ppe-motion"].specimen}</span>
-        <a href={withBasePath("/project-media/motion-sense-credits.txt")} target="_blank" rel="noreferrer">Écorché · CC BY-SA 4.0 ↗</a>
+        <a href={withBasePath("/project-media/motion-sense-credits.txt")} target="_blank" rel="noreferrer">Photo credits · Écorché CC BY-SA 4.0 ↗</a>
       </figcaption>
     </figure>
   );
