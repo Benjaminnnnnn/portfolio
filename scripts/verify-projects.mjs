@@ -44,11 +44,8 @@ try {
     const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
     assert.equal(response.status(), 200, route);
     if (route.replace(/\/$/, "") === "/ppe-motion") {
-      assert.equal(await page.locator(".study-hero polyline").count(), 3);
-      assert.equal(await page.locator('.study-hero [style*="motion-sense.webp"]').count(), 3);
-      assert.ok(await page.evaluate(() => performance.getEntriesByType("resource").some(
-        entry => entry.name.endsWith("/motion-sense.webp") && entry.decodedBodySize > 0
-      )));
+      assert.equal(await page.locator(".study-hero video").count(), 1);
+      assert.equal(await page.locator('.study-post .study-image-button img[src*="motionsense-"]').count(), 3);
       await page.screenshot({ path: `${output}/motion-sense-desktop.png` });
       continue;
     }
@@ -190,7 +187,7 @@ try {
   await page.screenshot({ path: `${output}/splendor-gallery-dark-mobile.png` });
   assert.deepEqual(errors, [], "browser errors after dark-mode routes");
   const motion = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-  for (const slug of ["city-3d", "poreia"]) {
+  for (const slug of ["city-3d", "poreia", "ppe-motion"]) {
     await motion.goto(`${origin}/${slug}`, { waitUntil: "networkidle" });
     if (slug === "poreia") {
       assert.equal(await motion.locator(".study-hero video, .study-screen-spread video[controls]").count(), 2);

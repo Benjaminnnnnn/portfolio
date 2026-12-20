@@ -51,32 +51,44 @@
   /* a display shelf: wall, edge, floor */
   --sp-bg: radial-gradient(38% 9% at 50% 81%, #1f3d2e30, #0000), linear-gradient(#f3faf3, #d3e8da 72%, #b9d6c4 72.3%, #dcefe2);
   --sp-pattern: radial-gradient(circle, #1e7a5577 .2cqw, #0000 .27cqw) 0 0 / 2.6cqw 2.6cqw; --sp-rest: .3; }
-.specimen-ppe-motion { --sp-ink: #fff; --sp-bg: radial-gradient(90% 90% at 50% 30%, #1aa356, #0c7839 62%, #075a2a);
-  /* chart paper */
-  --sp-pattern: conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff55 0) 50% 50% / 10.5cqw 10.5cqw, conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff22 0) 50% 50% / 2.1cqw 2.1cqw; --sp-rest: .4; }
-.specimen-cloud { --sp-ink: #202124; --sp-bg: linear-gradient(160deg, #e8f0fe, #d2e3fc); }
+.specimen-cloud { --sp-ink: #202124; --sp-bg: #e6edf8; }
 .specimen-city-3d { --sp-bg: #0b0c0f; --sp-ink: #fff; }
 .specimen-city-3d .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
 .specimen-host:hover .specimen-city-3d .sp-bg { transform: scale(1.05); }
 
 
-/* Cloud — a plain title over the real service icons, grouped by provider */
-.sp-cloud { width: 86cqw; }
-.sp-cloud-title { display: block; margin: 0 0 1.4cqw; font-size: 4.6cqw; font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
-.sp-cloud-topics { margin: 0 0 3cqw; font-size: 1.9cqw; color: #3c4043; }
-.sp-cloud-row { display: grid; grid-template-columns: 19cqw repeat(5, 1fr); align-items: center; padding: 1.7cqw 0; border-top: 1px solid #b6cbee; }
-.sp-cloud-provider { display: flex; align-items: center; gap: 1.2cqw; font-size: 2cqw; font-weight: 600; }
-.sp-cloud-provider img { width: 3.6cqw; height: 3.6cqw; object-fit: contain; }
-.sp-cloud-svc { display: grid; justify-items: center; gap: .9cqw; }
-.sp-cloud-svc img { width: 5.4cqw; height: 5.4cqw; }
-.sp-cloud-svc small { font-size: 1.45cqw; color: #5f6368; white-space: nowrap; }
-@container (max-width: 560px) {
-  .sp-cloud-topics, .sp-cloud-svc small { display: none; }
-  .sp-cloud-title { margin-bottom: 4cqw; font-size: 5.4cqw; }
-  .sp-cloud-svc img { width: 7cqw; height: 7cqw; }
-  .sp-cloud-row { grid-template-columns: 23cqw repeat(5, 1fr); }
-  .sp-cloud-provider { font-size: 2.4cqw; }
-}
+/* MotionSense — MSA's G1 beside one change the tool measured. The product shot's white
+   backdrop multiplies into the card, so the group must not be its own stacking context. */
+.specimen-ppe-motion { --sp-ink: #0b3d1c; --sp-bg: linear-gradient(160deg, #f2f8f4, #dbece1); }
+.specimen-ppe-motion > .sp-msa { z-index: auto; }
+.sp-msa { display: grid; grid-template-columns: 36cqw 1fr; align-items: center; gap: 5cqw; width: 84cqw; }
+.sp-msa-product { width: 100%; height: auto; mix-blend-mode: multiply; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.specimen-host:hover .sp-msa-product { transform: translateY(-1.2cqw) rotate(-1.5deg); }
+.sp-msa-label { display: block; font: 500 1.7cqw/1.3 "mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: #4a6b55; }
+.sp-msa-delta { display: block; margin-top: 1.4cqw; font: 600 10cqw/1 "mono", monospace; letter-spacing: -.07em; color: #0b3d1c; }
+.sp-msa-note { display: block; margin-top: 1cqw; font-size: 2.3cqw; font-weight: 600; letter-spacing: -.02em; color: #2f5b40; }
+.sp-msa-bars { display: grid; gap: 2.2cqw; margin-top: 4.4cqw; }
+.sp-msa-bars > div { display: grid; grid-template-columns: 1fr auto; row-gap: .9cqw; font-size: 1.85cqw; color: #2f5b40; }
+.sp-msa-bars b { font: 600 1.85cqw "mono", monospace; color: #0b3d1c; }
+.sp-msa-bars i { grid-column: 1 / -1; height: 1.5cqw; border-radius: 1cqw; background: linear-gradient(90deg, #0b3d1c40 var(--v), #0b3d1c12 0); }
+/* The G1 bar keeps the lost range as hatching, so the gap reads at a glance. */
+.sp-msa-bars .is-g1 i { background: linear-gradient(90deg, #009534 var(--v), #0000 0), repeating-linear-gradient(-45deg, #0095346b 0 .45cqw, #0000 .45cqw .9cqw) 0 0 / var(--was) 100% no-repeat, #0b3d1c12; }
+
+/* Cloud — the real service icons on one canvas, a cloud selected as in a design tool */
+.sp-cloud { --row: 8.6cqw; --gap: 4.8cqw; --pad: 3.2cqw; position: relative; display: grid; gap: var(--gap); width: 76cqw; padding: var(--pad) 3.6cqw; border-radius: 2.4cqw; background: #fff; box-shadow: 0 2.4cqw 5cqw -2.6cqw #1b3b7a47, 0 0 0 1px #1b3b7a14; }
+.sp-cloud-row { display: grid; grid-template-columns: 10cqw repeat(5, 1fr); align-items: center; justify-items: center; height: var(--row); }
+.sp-cloud-row img { width: 6cqw; height: 6cqw; object-fit: contain; }
+.sp-cloud-row .sp-cloud-logo { justify-self: start; width: 7.4cqw; height: 4.6cqw; }
+.sp-cloud-select { position: absolute; left: 2cqw; right: 2cqw; top: calc(var(--pad) + var(--row) + var(--gap) - 1cqw); height: calc(var(--row) + 2cqw); border: .22cqw solid #1a73e8; transition: top .55s cubic-bezier(.22, 1, .36, 1), height .55s cubic-bezier(.22, 1, .36, 1); }
+.sp-cloud-select i { position: absolute; width: 1.1cqw; height: 1.1cqw; background: #fff; border: .22cqw solid #1a73e8; }
+.sp-cloud-select i:nth-child(1) { left: -.7cqw; top: -.7cqw; }
+.sp-cloud-select i:nth-child(2) { right: -.7cqw; top: -.7cqw; }
+.sp-cloud-select i:nth-child(3) { left: -.7cqw; bottom: -.7cqw; }
+.sp-cloud-select i:nth-child(4) { right: -.7cqw; bottom: -.7cqw; }
+.sp-cloud-select b { position: absolute; left: 50%; top: calc(100% + 1.4cqw); transform: translateX(-50%); padding: .45cqw 1.2cqw; border-radius: .7cqw; background: #1a73e8; color: #fff; font-size: 1.8cqw; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.sp-cloud-select b span + span, .specimen-host:hover .sp-cloud-select b span:first-child { display: none; }
+.specimen-host:hover .sp-cloud-select b span + span { display: inline; }
+.specimen-host:hover .sp-cloud-select { top: 1.4cqw; height: calc(100% - 2.8cqw); }
 
 /* Handpick — a stack you can decide on */
 .sp-handpick::before { content: ""; position: absolute; z-index: -1; inset: -40cqh -60cqw; background: linear-gradient(#ffcdb2a6, #ffcdb240), var(--hp-photo) 50% 50% / 100cqw auto; filter: blur(5cqw) saturate(1.35); }
@@ -219,15 +231,6 @@
 .specimen-host:hover .sp-co-obj-0 { transform: translate(-165%, -58%) rotate(-18deg); }
 .specimen-host:hover .sp-co-obj-1 { transform: translate(-50%, -56%) rotate(8deg) scale(1.06); }
 .specimen-host:hover .sp-co-obj-2 { transform: translate(64%, -52%) rotate(17deg); }
-
-/* MotionSense — one capture, cut into tasks */
-.sp-ppe { width: 84cqw; }
-.sp-ppe svg { display: block; width: 100%; height: 34cqh; overflow: visible; }
-.sp-ppe-trace { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: .5cqw; }
-.sp-ppe-cut { stroke: #ffe14a; stroke-width: .35cqw; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; transform: scaleY(.25); opacity: .5; transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .45s; transition-delay: calc(var(--i) * 90ms); }
-.sp-ppe-tasks { display: grid; grid-template-columns: 50fr 46fr 42fr 58fr; margin-top: 3cqh; font: 500 2.4cqw/1 "mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
-.sp-ppe-tasks span { padding-top: 1.6cqh; border-top: .4cqw solid #ffffff66; text-align: center; }
-.specimen-host:hover .sp-ppe-cut { transform: none; opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .specimen *, .specimen *::before, .specimen *::after { animation: none !important; transition: none !important; }

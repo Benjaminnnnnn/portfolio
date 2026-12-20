@@ -9,7 +9,6 @@ import { L, LocaleProvider } from "./site/LocaleProvider";
 import { ProjectLink } from "./site/ProjectTransition";
 import { SiteChrome } from "./site/SiteChrome";
 import { HandpickStudy } from "./HandpickStudy";
-import { MotionSense } from "./MotionSense";
 import { Compare } from "./Compare";
 import { CityFigure } from "./CityFigure";
 import { CloudArchitecture } from "./CloudArchitecture";
@@ -37,7 +36,11 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
   const zh = projectsZh[slug];
   const nextZh = projectsZh[nextProject.slug as PortfolioProjectSlug];
   // Long case studies get a side list of their sections.
-  const visuals = slug === "handpick" || slug === "ppe-motion" ? [] : projectVisuals[slug];
+  const visuals = slug === "handpick" ? [] : projectVisuals[slug];
+  // A post reads top to bottom: each section's heading and story, then its figure.
+  const post = slug === "ppe-motion";
+  const drawVisual = (visual: (typeof visuals)[number], titleZh?: string, captionZh?: string) =>
+    visual.arch ? <CloudArchitecture kind={visual.arch} /> : visual.after && visual.capture ? <Compare before={visual.capture} after={visual.after} labels={["Before", "After"]} labelsZh={["之前", "之後"]} alt={visual.title} altZh={titleZh} width={1440} height={900} /> : visual.figure ? <CityFigure kind={visual.figure} /> : visual.video ? <LoopVideo className="study-video" src={visual.video} label={`${visual.title}. ${visual.caption}`} labelZh={titleZh && `${titleZh}。${captionZh}`} /> : visual.crop || visual.capture ? <StudyImage src={visual.capture ?? project.cover} alt={visual.capture ? visual.title : project.coverAlt} visual={visual} full={!!visual.capture} zh={titleZh ? { title: titleZh, caption: captionZh!, alt: visual.capture ? titleZh : zh.coverAlt } : undefined} /> : <ProjectDiagram kind={visual.diagram!} slug={slug} />;
   const toc = visuals.length >= 5 ? visuals.map((visual, index) => ({ id: `section-${index + 1}`, en: visual.title, zh: zh.visuals?.[index]?.[0] })) : null;
   return (
     <LocaleProvider><div className={`article-root study-art-directed study-${slug} study-layout-${art.layout}`} style={{ "--project-accent": art.accent, "--study-paper": art.paper, "--study-ink": art.ink, "--study-contrast": art.contrast } as CSSProperties}>
@@ -54,17 +57,19 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
               <a href={project.demoUrl} target="_blank" rel="noreferrer"><L en="View on the App Store ↗" zh={ui.appStore} /></a>
             </div>}
           </header>
-          {slug === "handpick" ? <HandpickStudy /> : slug === "ppe-motion" ? <>
-            <MotionSense />
-            <section className="study-intro" aria-label="About MotionSense">
-              <p><L en={project.summary} zh={zh.summary} /></p>
-              <p className="study-scope"><L en="A faster squat can finish while another is still in progress. Switch to Actual time to see the gap. Normalized playback lines up each repetition from start to finish so you can compare knee flexion at the same percentage of the movement." zh={ui.motionScope} /></p>
-            </section>
-          </> : <>
-            <figure className="study-hero">
+          {project.problem && <section className="study-finding study-problem" aria-labelledby="study-problem">
+            <h2 id="study-problem"><L en="The problem" zh={ui.problem} /></h2>
+            <p><L en={project.problem.statement} zh={zh.problem?.statement} /></p>
+            <dl>{project.problem.figures.map((figure, i) => <div key={figure.label}><dt><L en={figure.label} zh={zh.problem?.figures[i]} /></dt><dd>{figure.value}</dd></div>)}</dl>
+          </section>}
+          {slug === "handpick" ? <HandpickStudy /> : <>
+            {post && art.screenVideo ? <figure className="study-hero">
+              <div className="study-hero-stage"><LoopVideo className="study-video" src={art.screenVideo} label={art.screen} labelZh={zh.screen} /></div>
+              <figcaption><span><L en={art.screen} zh={zh.screen} /></span></figcaption>
+            </figure> : <figure className="study-hero">
               <div className="study-hero-stage specimen-host"><ProjectArtwork slug={slug} alt={project.coverAlt} altZh={zh.coverAlt} /></div>
               <figcaption><span><L en={meta.specimen} zh={zh.specimen} /></span><span><L en="Product preview" zh={ui.preview} /></span></figcaption>
-            </figure>
+            </figure>}
             <section className="study-intro" aria-label="About this project">
               <p><L en={project.summary} zh={zh.summary} /></p>
               {projectScopeNotes[slug] && <p className="study-scope"><L en={projectScopeNotes[slug]} zh={zh.scope} /></p>}
@@ -77,7 +82,16 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
               <dl>{project.study.figures.map((figure, i) => <div key={figure.label}><dt><L en={figure.label} zh={zh.study?.figures[i]} /></dt><dd>{figure.value}</dd></div>)}</dl>
             </section>}
 
-            <div className="study-gallery">
+            {post ? <div className="study-post">
+              {visuals.map((visual, index) => {
+                const [titleZh, captionZh] = zh.visuals?.[index] ?? [];
+                return <section className="study-post-section" key={visual.title} id={`section-${index + 1}`} aria-labelledby={`detail-${index}`}>
+                  <h2 id={`detail-${index}`}><L en={visual.title} zh={titleZh} /></h2>
+                  <div className="study-chapter-text"><L en={markdown(project.chapters[index].body)} zh={zh.chapters[index] && markdown(zh.chapters[index][1])} /></div>
+                  <figure className="study-visual">{drawVisual(visual, titleZh, captionZh)}<figcaption><L en={visual.caption} zh={captionZh} /></figcaption></figure>
+                </section>;
+              })}
+            </div> : <div className="study-gallery">
               {art.screen && <figure className="study-screen-spread">
                 {art.screenVideo
                   ? <LoopVideo className="study-video" src={art.screenVideo} label={project.coverAlt} labelZh={zh.coverAlt} />
@@ -88,16 +102,21 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
                 const [titleZh, captionZh] = zh.visuals?.[index] ?? [];
                 return <section className={`study-chapter study-panel-${index + 1}${visual.wide ? " study-chapter-wide" : ""}${visual.crop || visual.capture || visual.video || visual.figure ? " study-panel-capture" : " study-panel-diagram"}`} key={visual.title} id={`section-${index + 1}`} aria-labelledby={`detail-${index}`}>
                   <figure className="study-visual">
-                    {visual.arch ? <CloudArchitecture kind={visual.arch} /> : visual.after && visual.capture ? <Compare before={visual.capture} after={visual.after} labels={["Before", "After"]} labelsZh={["之前", "之後"]} alt={visual.title} altZh={titleZh} width={1440} height={900} /> : visual.figure ? <CityFigure kind={visual.figure} /> : visual.video ? <LoopVideo className="study-video" src={visual.video} label={`${visual.title}. ${visual.caption}`} labelZh={titleZh && `${titleZh}。${captionZh}`} /> : visual.crop || visual.capture ? <StudyImage src={visual.capture ?? project.cover} alt={visual.capture ? visual.title : project.coverAlt} visual={visual} full={!!visual.capture} zh={titleZh ? { title: titleZh, caption: captionZh!, alt: visual.capture ? titleZh : zh.coverAlt } : undefined} /> : <ProjectDiagram kind={visual.diagram!} slug={slug} />}
+                    {drawVisual(visual, titleZh, captionZh)}
                     <figcaption><span className="study-panel-number" aria-hidden="true">0{index + 1}</span><div><h2 id={`detail-${index}`}><L en={visual.title} zh={titleZh} /></h2><p><L en={visual.caption} zh={captionZh} /></p></div></figcaption>
                   </figure>
                   {visual.arch && <div className="study-chapter-text"><L en={markdown(project.chapters[index].body)} zh={zh.chapters[index] && markdown(zh.chapters[index][1])} /></div>}
                 </section>;
               })}
-            </div>
+            </div>}
           </>}
 
-          {slug !== "cloud" && <details className="study-notes"><summary><L en="Implementation notes" zh={ui.notes} /></summary><div>{project.chapters.map((chapter, i) => <section key={chapter.eyebrow}><h2><L en={chapter.title} zh={zh.chapters[i]?.[0]} /></h2><L en={chapter.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)} zh={zh.chapters[i]?.[1].map(paragraph => <p key={paragraph}>{paragraph}</p>)} /></section>)}</div></details>}
+          {project.value && <section className="study-value" aria-labelledby="study-value">
+            <h2 id="study-value"><L en={`The case for ${project.title}`} zh={ui.value} /></h2>
+            <ol>{project.value.map((point, i) => <li key={point.title}><h3><L en={point.title} zh={zh.value?.[i]?.[0]} /></h3><p><L en={point.body} zh={zh.value?.[i]?.[1]} /></p></li>)}</ol>
+          </section>}
+
+          {slug !== "cloud" && !post && <details className="study-notes"><summary><L en="Implementation notes" zh={ui.notes} /></summary><div>{project.chapters.map((chapter, i) => <section key={chapter.eyebrow}><h2><L en={chapter.title} zh={zh.chapters[i]?.[0]} /></h2><L en={chapter.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)} zh={zh.chapters[i]?.[1].map(paragraph => <p key={paragraph}>{paragraph}</p>)} /></section>)}</div></details>}
 
           {project.evidence && !project.sourceStatus ? <nav className="study-evidence" aria-label="Project code and notes"><span><L en="Code & notes" zh={ui.evidence} /></span>{project.evidence.map((item, i) => <a key={item.href} href={item.href} target="_blank" rel="noreferrer"><L en={item.label} zh={zh.evidence?.[i]} /> ↗</a>)}</nav> : null}
 

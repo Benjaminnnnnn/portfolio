@@ -12,6 +12,8 @@ export type ProjectZh = {
   specimen?: string;
   screen?: string;
   study?: { title: string; finding: string; figures: readonly string[] };
+  problem?: { statement: string; figures: readonly string[] };
+  value?: readonly (readonly [title: string, body: string])[];
   visuals?: readonly (readonly [title: string, caption: string])[];
   chapters: readonly (readonly [title: string, body: readonly string[]])[];
   evidence?: readonly string[];
@@ -30,7 +32,6 @@ export const kindsZh: Record<string, string> = {
 export const uiZh = {
   back: "← 所有作品",
   appStore: "在 App Store 查看 ↗",
-  motionScope: "動作快的那次深蹲做完時，另一次可能還在進行。切換到「實際時間」就能看出差距；「正規化」會把每次動作從頭到尾對齊，方便在動作的同一個進度比較膝關節彎曲的角度。",
   preview: "作品預覽",
   liveDemo: "開啟線上展示",
   repository: "查看原始碼",
@@ -39,6 +40,8 @@ export const uiZh = {
   recording: "介面錄影",
   capture: "介面截圖",
   notes: "實作筆記",
+  problem: "問題",
+  value: "為什麼值得投入",
   evidence: "程式碼與筆記",
   years: "年份",
   type: "類型",
@@ -266,16 +269,52 @@ export const projectsZh: Record<PortfolioProjectSlug, ProjectZh> = {
   },
   "ppe-motion": {
     context: "CMU 軟體工程碩士實務專案 · MSA Safety 贊助",
-    summary: "我們團隊打造了 MotionSense，讓 MSA Safety 的工程師比較同一位消防員穿上不同防護裝備時，動作有什麼差異。整個工作區都在瀏覽器裡本機執行，Xsens 錄下的資料不會離開操作人員的電腦。",
-    coverAlt: "一段連續動作軌跡被切成四項任務的示意圖",
-    specimen: "模擬動作 · 不含受試者資料",
+    summary: "我們團隊打造了 MotionSense，讓 MSA Safety 的工程師看出同一個人穿上不同防護裝備時，動作有什麼不同。它在操作人員自己的電腦上執行，錄下的身體動作資料不會離開那台電腦。",
+    coverAlt: "MSA 的 G1 呼吸器，旁邊是受試者 S4 深蹲時的髖關節活動範圍：只穿防火褲和靴子 126.9°，加上 G1 後 101.8°",
+    scope: "由 CMU 團隊為 MSA Safety 打造。畫面是專案測試錄製中的真實試驗，受試者只以代號標示。原始碼不公開。",
+    specimen: "真實試驗量測 · 受試者 S4",
+    screen: "受試者 S4 做深蹲：左邊背著呼吸器，右邊只穿防火褲和靴子，每一下都從頭到尾對齊。",
+    visuals: [
+      ["一段錄製，十個動作", "受試者 S4 的錄製被切成十個動作。下方的熱圖顯示每個動作裡，身體哪些部位在動。"],
+      ["同一個人，兩套裝備", "只穿防火褲和靴子時，每個關節比加上呼吸器時多動（藍色）或少動（棕色）了幾度。"],
+      ["只有公平的比較才算數", "兩段錄製拿來比較之前，七項檢查都要先跑過。"],
+      ["看整個研究", "兩位受試者，沒穿裝備對比穿上防火褲和靴子。小字的人數表示有幾個人變化方向相同。"],
+      ["它是怎麼做的", "規則在正中間，其他部分都從外圍接進來。"],
+    ],
+    problem: {
+      statement: "消防員穿著很重的裝備工作：厚外套、防火褲、靴子，背上還有一支呼吸器。每多一層，彎腰、伸手和攀爬就更吃力一點，而過度用力正是消防員最常見的受傷原因之一。MSA Safety 生產這種呼吸器，工程師也已經能用動作捕捉裝錄下一個人怎麼動。他們做不到的，是把這些錄製變成一個公平的答案，回答一個問題：只換一件裝備，一個人的動作會有什麼改變？",
+      figures: [
+        "2022 年美國消防員非致命傷害件數",
+        "2016–2020 年美國火場傷害中，因過度用力或拉傷造成的比例",
+        "MSA Safety 2024 年消防裝備營收，占公司 39%",
+      ],
+    },
+    value: [
+      ["用數字做決定", "工程師對新背帶會不會卡住深蹲意見不同時，MotionSense 把爭論變成在場每個人都能檢查的數字。"],
+      ["其他實驗室也能重做的測試", "美國職業安全衛生研究所（NIOSH）的研究人員呼籲，要有一套標準方法測試防護裝備對動作的影響。前提是同一段錄製每次都得到同樣的答案。MotionSense 把量測規則寫進測試裡，所以做得到。"],
+      ["預設就保護隱私", "身體動作的錄製是個人資料。MotionSense 從不把它送到別處，一切都在操作人員的電腦上執行和保存。"],
+      ["任何裝備都適用", "它沒有任何地方只適用於呼吸器。頭盔、外套和背帶都能用同樣的方式比較，而這門生意在 2024 年賣出了 7.127 億美元的消防裝備。"],
+    ],
     chapters: [
-      ["配對試驗", ["每個 MVNX 錄製檔都帶有受試者、裝備配置和測試流程。只要受試者、任務和流程都相同，工程師就能只換一件裝備，逐項檢查每個指標的差異。缺少的量測值就留白，工具只呈現差異，不替裝備排名次。"]],
-      ["從動作裡找出每項任務。", [
-        "一場測試通常是連續錄製，動作之間不會停下來。工具會根據關節角度的變化，先草擬每項任務的邊界：身體靜止的地方，以及一個動作接到下一個動作的地方。選好測試流程後，它會把錄製檔切成流程規定的那幾項任務，經操作人員確認後才算數。",
-        "後端是一個領域模型，搭配 Xsens 檔案、OpenSim、SQLite 和 Parquet 的轉接器。相依關係一律指向內層，一旦違反就會有測試失敗。瀏覽器端的 API 型別由後端 schema 自動產生。",
+      ["一段錄製，十個動作", [
+        "操作人員讓受試者穿上 Xsens 動作捕捉裝，錄下一套固定流程：十個動作，從舉手到深蹲再到短距離步行，中間不停。結果是一段連續的錄製，大約兩分半鐘。",
+        "MotionSense 根據哪些關節在動，找出每個動作從哪裡開始、到哪裡結束。它把切分畫成一排方塊，下面是各個身體部位的熱圖，顏色越深代表動得越多。操作人員檢查切分、調整不對的地方再確認。在有人簽核之前，什麼都不會量測。",
       ]],
-      ["驅動解剖模型", ["MotionSense 把 23 個 Xsens 身體部位對應到綁好骨架的解剖模型上。每根骨頭跟著對應的部位移動，肌肉則在附著點之間平順地變形。工程師可以隱藏肌肉，或把時間對齊的多次試驗疊在一起，比較不同配置下同一個關節的動作。"]],
+      ["同一個人，兩套裝備", [
+        "受試者 S4 把流程做了兩次：一次只穿防火褲和靴子，一次再加上呼吸器。MotionSense 把兩段錄製一個動作一個動作對齊，顯示每個關節各動了多少。",
+        "做深蹲時，S4 背上呼吸器後髖關節少彎了 25.1°。這只描述一個人在某一天的情況，並不能證明是裝備造成的，工具也不假裝能證明：沒有總分，也沒有結論，只有差異。",
+      ]],
+      ["只有公平的比較才算數", [
+        "只有裝備是唯一改變的東西，比較才公平。兩段錄製在比較之前，MotionSense 會跑七項檢查，從「是不是同一個人？」到「是不是拿深蹲比深蹲？」。只要有一項沒過，它會一次列出所有問題，讓操作人員一輪就能修好。",
+      ]],
+      ["看整個研究", [
+        "一個人只是個案。研究畫面會先平均每個人的重複動作，再把每套裝備在所有人身上平均，並算出有幾個人的變化方向相同。",
+        "在兩位受試者身上，穿上防火褲和靴子後，深蹲時膝蓋平均少彎 14.1°、腳踝少彎 12.8°，髖關節反而多彎了 30.4°。兩個人的變化方向都一樣。一種解讀是他們用髖部去彌補比較僵硬的膝蓋和腳踝。這是值得工程師去驗證的線索，不是結論。",
+      ]],
+      ["它是怎麼做的", [
+        "MotionSense 完全在操作人員的電腦上執行。瀏覽器裡的 App 只和同一台電腦上的小伺服器（127.0.0.1）溝通，所以錄製不會跑到別的地方。",
+        "它的中心是一套規則，定義什麼是一次試驗、一個動作，以及什麼才是公平的比較。其他部分都從外圍接進來：讀 Xsens 檔案的程式、本機資料庫、動作資料庫和報告產生器。只要有任何一個反過來往內依賴，就會有測試失敗，讓規則隨著 App 長大仍然集中在一個地方。",
+      ]],
     ],
   },
   splendor: {
@@ -595,6 +634,45 @@ export const diagramZh: Record<string, string> = {
   "Published clips": "已發布的影片",
   Reactions: "互動回應",
   "Content stored through Sanity · conceptual view": "透過 Sanity 儲存的內容 · 概念圖",
+  "Not the same file twice": "不是同一個檔案",
+  "Two different recordings": "兩段不同的錄製",
+  "A copy with a new label": "換了標籤的複本",
+  "Same person": "同一個人",
+  "Each person against themselves": "每個人只跟自己比",
+  "Differences between bodies": "不同人之間的身體差異",
+  "Same routine": "同一套流程",
+  "Both followed one protocol": "兩次都照同一套流程做",
+  "Different exercises": "不同的動作",
+  "Clean data": "資料完整",
+  "No gaps or timing errors": "沒有缺漏或時間錯誤",
+  "Broken recordings": "有問題的錄製",
+  "Different gear": "裝備不同",
+  "The one thing that changed": "唯一改變的東西",
+  "Gear compared with itself": "同一套裝備自己比自己",
+  "Cuts confirmed": "切分已確認",
+  "A person checked every exercise": "每個動作都有人檢查過",
+  "Unchecked or outdated cuts": "沒檢查或過時的切分",
+  "Matching exercises": "動作相符",
+  "A squat against a squat": "深蹲對深蹲",
+  "A squat against a lunge": "拿深蹲比弓步",
+  "One pair describes. It gives no overall score and makes no claim about cause.": "一組比較只做描述，不給總分，也不推論因果。",
+  "Browser app": "瀏覽器 App",
+  "What the operator sees, with the 3D body": "操作人員看到的畫面，包含 3D 人體",
+  "Command line": "命令列",
+  "Exports from the Xsens software": "從 Xsens 軟體匯出",
+  "talks only to this computer, 127.0.0.1": "只和這台電腦溝通（127.0.0.1）",
+  "App services": "App 服務",
+  "Import, cut, measure, compare, report": "匯入、切分、量測、比較、報告",
+  "The rules": "規則",
+  "What a trial, an exercise and a fair comparison are": "定義試驗、動作和公平的比較",
+  "plug in": "接進來",
+  "Xsens reader": "Xsens 讀取器",
+  "The only code that reads the suit’s files": "唯一讀得懂動捕裝檔案的程式",
+  "Local storage": "本機儲存",
+  "SQLite for results, Parquet for motion": "結果用 SQLite，動作用 Parquet",
+  "Reports": "報告",
+  "HTML, CSV, JSON and ZIP": "HTML、CSV、JSON 和 ZIP",
+  "Dependencies point inward. A test fails if one points the wrong way.": "相依關係一律指向內層，方向反了就會有測試失敗。",
 };
 
 // Descriptions inside the Cloud Computing architecture drawings. Service names stay English.

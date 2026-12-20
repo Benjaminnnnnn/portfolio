@@ -130,35 +130,40 @@ function Companion() {
 }
 
 function PpeMotion() {
-  // Schematic trace, not recorded data. Task names from the tool's catalogue.
-  const trace = "M0,30 C6,10 10,50 16,30 S26,10 32,30 S42,50 48,30 L52,30 C58,52 66,52 72,30 S86,52 92,30 L98,30 C104,4 110,4 116,30 S128,4 134,30 L140,30 C150,26 160,34 170,30 S186,28 196,30";
-  return <div className="sp-ppe">
-    <svg viewBox="0 0 196 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d={trace} className="sp-ppe-trace" />
-      {[50, 96, 138].map((x, i) => <line key={x} x1={x} x2={x} y1="2" y2="58" className="sp-ppe-cut" style={{ ["--i" as string]: i }} />)}
-    </svg>
-    <div className="sp-ppe-tasks"><span>walking</span><span>squat</span><span>overhead</span><span>balance</span></div>
+  // MSA's own G1 product shot beside one change MotionSense measured: subject S4's hip
+  // range in the deep squat, in pants and boots, then with the G1 added.
+  return <div className="sp-msa">
+    <img className="sp-msa-product" src={withBasePath("/project-media/specimens/msa-g1-scba.webp")} alt="" />
+    <div className="sp-msa-data">
+      <span className="sp-msa-label"><L en="Subject S4 · deep squat · hip" zh="受試者 S4 · 深蹲 · 髖關節" /></span>
+      <strong className="sp-msa-delta">−25.1°</strong>
+      <span className="sp-msa-note"><L en="of hip movement with the G1 on" zh="背上 G1 後少掉的髖關節活動" /></span>
+      <div className="sp-msa-bars">
+        <div style={{ "--v": "90.6%" } as React.CSSProperties}><span><L en="Pants and boots" zh="防火褲和靴子" /></span><b>126.9°</b><i /></div>
+        <div className="is-g1" style={{ "--v": "72.7%", "--was": "90.6%" } as React.CSSProperties}><span>+ MSA G1 SCBA</span><b>101.8°</b><i /></div>
+      </div>
+    </div>
   </div>;
 }
 
 function Cloud() {
-  // The services the seven projects ran on, as the providers' own architecture icons.
+  // The services the seven projects ran on, as the providers' own architecture icons,
+  // laid out on a canvas with one cloud selected the way a design tool shows it.
   const clouds = [
-    ["aws", "AWS", ["ec2:EC2", "elb:Load Balancing", "cloudwatch:CloudWatch", "emr:EMR", "s3:S3"]],
-    ["google-cloud", "Google Cloud", ["gke:GKE", "cloud-run:Cloud Run", "vertex-ai:Vertex AI", "app-engine:App Engine", "speech-to-text:Speech-to-Text"]],
-    ["azure", "Azure", ["aks:AKS", "front-door:Front Door", "azure-mysql:MySQL", "cosmos-db:Cosmos DB", "azure-redis:Redis"]],
+    ["aws", "AWS", ["ec2", "elb", "cloudwatch", "emr", "s3"]],
+    ["google-cloud", "Google Cloud", ["gke", "cloud-run", "vertex-ai", "app-engine", "speech-to-text"]],
+    ["azure", "Azure", ["aks", "front-door", "azure-mysql", "cosmos-db", "azure-redis"]],
   ] as const;
   const icon = (name: string) => withBasePath(`/cloud-icons/${name}.svg`);
   return <div className="sp-cloud">
-    <strong className="sp-cloud-title"><L en="Seven systems on AWS, Google Cloud and Azure" zh="在 AWS、Google Cloud 與 Azure 上打造的七個系統" /></strong>
-    <p className="sp-cloud-topics"><L en="Autoscaling · Kubernetes · Spark · Databases · Streaming · Machine learning" zh="自動擴展 · Kubernetes · Spark · 資料庫 · 串流處理 · 機器學習" /></p>
     {clouds.map(([logo, name, services]) => <div className="sp-cloud-row" key={name}>
-      <span className="sp-cloud-provider"><img src={icon(logo)} alt="" />{name}</span>
-      {services.map(service => {
-        const [file, label] = service.split(":");
-        return <span className="sp-cloud-svc" key={file}><img src={icon(file)} alt="" /><small>{label}</small></span>;
-      })}
+      <img className="sp-cloud-logo" src={icon(logo)} alt="" />
+      {services.map(file => <img key={file} src={icon(file)} alt="" />)}
     </div>)}
+    <div className="sp-cloud-select" aria-hidden="true">
+      <i /><i /><i /><i />
+      <b><span><L en="Google Cloud · 5 services" zh="Google Cloud · 5 項服務" /></span><span><L en="3 clouds · 7 systems" zh="3 個雲端 · 7 個系統" /></span></b>
+    </div>
   </div>;
 }
 

@@ -15,7 +15,7 @@ into `public/project-media/specimens/`.
 
 Surfaces are layered CSS, not flat colour: `--sp-bg` sets how the ground is lit
 and `--sp-pattern` what it is made of (departure-board flaps, card-back felt,
-ledger rows, blueprint, chart paper, scanlines). The pattern sits quietly across
+ledger rows, blueprint, scanlines). The pattern sits quietly across
 the card and shows at full strength in a pool of light around the pointer. The
 rounded stages, tight grid and pointer-lit field take their cue from
 [bencho.dev](https://bencho.dev/); no code or assets were copied from it.
@@ -52,7 +52,7 @@ node scripts/marketing/covers.mjs    # publish the reworked-UI covers
 | Poreia | Three days in Kyoto | Local production build recorded in Chrome at 1440×900 with map loading pauses trimmed. The sample is hand-authored. The itinerary, map, move and budget controls run in the app. Stills at 390×844 show mobile layouts. Map © OpenStreetMap contributors. Unsplash photo sources in `public/project-media/poreia/credits.txt`. |
 | Tartan Tickets | Events page with the Scotty panel | Prebuilt frontend bundle served locally with no backend, so the event list is empty |
 | Companion | Web landing page; three object renders | Live site at 1512×830; objects are image-model renders from the repo's `apps/web/public/assets/` |
-| MotionSense | Simulated squat comparison | Posed the CC BY-SA 4.0 Écorché rig at 2.5° intervals. No private recordings. See public/project-media/motion-sense-credits.txt |
+| MotionSense | MSA G1 SCBA and a measured change in hip range | [MSA’s G1 SCBA product photo](https://news.msasafety.com/multimedia?cat=2749), multiply-blended into the card, beside subject S4’s deep-squat hip range from the project’s test trials (126.9° in pants and boots, 101.8° with the G1). Live HTML, no video. See public/project-media/motion-sense-credits.txt |
 
 For a local Poreia preview, set `NEXT_PUBLIC_POREIA_URL` to the app’s full `/demo` URL when building the portfolio. Without it, the live link opens the hosted Kyoto sample at `/demo`. Deploy the Poreia app update before publishing the case study.
 

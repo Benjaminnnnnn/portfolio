@@ -1,7 +1,17 @@
-MotionSense portfolio illustration · CC BY-SA 4.0
-https://creativecommons.org/licenses/by-sa/4.0/
+MotionSense project card and case study
 
-Benjamin Zhuang rendered 49 simulated squat poses of the rigged Écorché model for this portfolio. The poses and times are illustrative. No participant recordings were used. Original model attribution follows.
+MSA G1 SCBA product photograph © MSA Safety, LLC
+https://news.msasafety.com/multimedia?cat=2749
+https://news.msasafety.com/download/MSA+G1+SCBA.jpg
+
+The card pairs the product photograph with one change MotionSense measured on the
+project's test trials: subject S4's hip range in the deep squat, 126.9° in pants
+and boots and 101.8° with the G1 added. It describes one person on one day and is
+not a G1 test result.
+
+The case study's playback video shows the app's anatomical model, adapted from
+Écorché under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Original model attribution follows.
 
 # Attribution
 

@@ -1,6 +1,6 @@
 import type { PortfolioProjectSlug } from "./portfolio-projects";
 
-export type DiagramKind = "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "splat-blocks";
+export type DiagramKind = "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "splat-blocks" | "pair-checks" | "motion-architecture";
 export type ArchKind = "autoscale" | "containers" | "pagerank" | "databases" | "social" | "stream" | "fares";
 export type CityFigureKind = "pipeline" | "unseen" | "seam" | "results" | "overlap" | "failure";
 export type StudyVisual = {
@@ -18,11 +18,12 @@ export type StudyVisual = {
   wide?: boolean;
 };
 
-type GallerySlug = Exclude<PortfolioProjectSlug, "handpick" | "ppe-motion">;
+type GallerySlug = Exclude<PortfolioProjectSlug, "handpick">;
 
 export const projectScopeNotes: Partial<Record<GallerySlug, string>> = {
   "city-3d": "Built solo on an M1 Pro with 16 GB of memory. The scenes shown are public datasets, the city is synthetic, and the demo runs locally rather than on a public site.",
   poreia: "I recorded this walkthrough in a local build using a sample trip. You can explore and edit it without an account. Generating and saving your own trip requires sign-in.",
+  "ppe-motion": "Built by a CMU team for MSA Safety. The screens show real trials from the project’s test recordings, with subjects identified only by code. The source is private.",
   "tartan-tickets": "Team coursework on a starter codebase from the course staff; the repository is private. Refunds, session middleware, metrics, and load tests are my work. Other guardrails are teammates'.",
   companion: "A two-person hackathon MVP with a private repository. The landing page's user counts and rating are placeholder copy, and its object images are image-model renders, not app output.",
   splendor: "Built by a four-person team. The repository credits AI assistance for the interface, art, initial infrastructure, and documentation.",
@@ -54,6 +55,15 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "Day 1 with and without the Nishiki Market detour", wide: true, capture: "/project-media/poreia/before.webp", after: "/project-media/poreia/after.webp", caption: "Drag across Day 1 to compare the two plans. The map zooms to fit the remaining stops. The lines show visit order, not walking directions." },
     { title: "Find the next stop on foot", capture: "/project-media/poreia/day.webp", caption: "Swipe through photos to follow the day in order. Tap a stop in the schedule to jump ahead, or switch to the map to see where it is." },
     { title: "Keep the cost with the plan", capture: "/project-media/poreia/budget.webp", caption: "Day 3 now includes lunch between the shrine and tea. The budget shows what changed for each day and what the whole trip still costs in activities." },
+  ],
+  // Real trials from the project's test recordings, captured in the MotionSense workspace.
+  // Subjects appear only as codes.
+  "ppe-motion": [
+    { title: "One recording, ten exercises", capture: "/project-media/motionsense-processing.webp", caption: "Subject S4’s recording, cut into ten exercises. The heat map shows which body parts moved in each one." },
+    { title: "The same person in two sets of gear", capture: "/project-media/motionsense-compare.webp", caption: "How many degrees more (blue) or less (brown) each joint moved in pants and boots than with the breathing tank added." },
+    { title: "Only fair comparisons count", diagram: "pair-checks", caption: "All seven checks run before two recordings are compared." },
+    { title: "Looking across a whole study", capture: "/project-media/motionsense-study.webp", caption: "Two subjects, no gear against pants and boots. The small counts show how many people changed the same way." },
+    { title: "How it’s built", diagram: "motion-architecture", caption: "The rules sit in the middle. Everything else plugs in from the edges." },
   ],
   "tartan-tickets": [
     { title: "Ask Scotty", crop: { x: 72.5, y: 30, width: 27, height: 60 }, caption: "The assistant panel on the events page. Signed-out visitors can chat but cannot refund." },

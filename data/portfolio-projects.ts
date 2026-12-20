@@ -28,6 +28,9 @@ export type PortfolioProject = {
   sourceStatus?: "pending" | "private";
   // A research-style opening for the case study: descriptive title, one finding, its numbers.
   study?: { title: string; finding: string; figures: { value: string; label: string }[] };
+  // A problem-first opening with public figures, then the case for the work.
+  problem?: { statement: string; figures: readonly ProjectMetric[] };
+  value?: readonly { title: string; body: string }[];
   demoUrl?: string;
   metrics: readonly ProjectMetric[];
   chapters: readonly ProjectChapter[];
@@ -232,42 +235,87 @@ export const portfolioProjects = {
     context: "CMU MSE practicum · sponsored by MSA Safety",
     headline: "Does the gear change how a firefighter moves?",
     summary:
-      "Our team built MotionSense so MSA Safety engineers could compare how the same firefighter moves in different protective equipment. The browser workspace runs locally, keeping Xsens recordings on the operator’s machine.",
-    cover: "/project-media/ppe-motion.svg",
-    coverAlt: "Schematic of a continuous motion trace divided into four tasks",
-    coverCaption: "Schematic drawn for this case study. It contains no recorded data.",
+      "Our team built MotionSense so MSA Safety engineers can see how the same person moves in different protective gear. It runs on the operator’s own computer, so recordings of people’s bodies never leave it.",
+    cover: "/project-media/specimens/motion-sense-card.webp",
+    coverAlt: "MSA’s G1 SCBA beside subject S4’s hip range in the deep squat: 126.9° in pants and boots, 101.8° with the G1",
+    coverCaption: "Product photo © MSA Safety, LLC. MotionSense measured the angles on one of the project’s test trials.",
     accent: "#157a3c",
-    stack: ["Python", "FastAPI", "NumPy", "SciPy", "OpenSim", "SQLite", "Parquet", "React", "Three.js", "TypeScript", "Playwright"],
+    stack: ["Python", "FastAPI", "NumPy", "SciPy", "SQLite", "Parquet", "React", "Three.js", "TypeScript", "Playwright"],
     sourceUrl: "https://bitbucket.org/msasafety/kinematic-analysis",
     sourceStatus: "private",
-    metrics: [
-      { value: "A / B", label: "matched trials with one gear change" },
-      { value: "9", label: "measurement rules the code must hold to" },
-      { value: "127.0.0.1", label: "captures stay on the operator's machine" },
+    problem: {
+      statement:
+        "Firefighters work in heavy gear: a thick coat, pants, boots and a breathing tank on their back. Every layer makes it a little harder to bend, reach and climb, and overexertion is one of the most common ways firefighters get hurt. MSA Safety makes that breathing gear, and its engineers can already record how a person moves in a motion-capture suit. What they couldn’t do was turn those recordings into a fair answer to one question: if we change one piece of gear, how does the way a person moves change?",
+      figures: [
+        { value: "65,650", label: "nonfatal firefighter injuries in the US in 2022" },
+        { value: "24%", label: "of US injuries at fires came from overexertion or strain, 2016–2020" },
+        { value: "$712.7M", label: "MSA Safety’s 2024 sales of firefighting gear, 39% of the company" },
+      ],
+    },
+    value: [
+      {
+        title: "Decisions backed by numbers",
+        body: "When engineers disagree about whether a new harness gets in the way of a squat, MotionSense turns the argument into numbers everyone in the room can check.",
+      },
+      {
+        title: "A test other labs can repeat",
+        body: "Researchers at NIOSH, the US workplace safety institute, have called for a standard way to test how protective gear affects movement. That only works if the same recording always gives the same answer. MotionSense writes its measurement rules into its tests, so it does.",
+      },
+      {
+        title: "Private by default",
+        body: "Recordings of people’s bodies are personal. MotionSense never sends them anywhere. Everything runs and stays on the operator’s computer.",
+      },
+      {
+        title: "Works for any gear",
+        body: "Nothing in it is specific to a breathing tank. Helmets, coats and harnesses compare the same way, across a business that sold $712.7 million of firefighting gear in 2024.",
+      },
     ],
+    metrics: [
+      { value: "A / B", label: "the same person in two sets of gear" },
+      { value: "7", label: "checks before two recordings are compared" },
+      { value: "127.0.0.1", label: "recordings stay on the operator’s computer" },
+    ],
+    // Read as a blog post: each chapter sits under the matching visual in data/project-visuals.ts.
     chapters: [
       {
-        "eyebrow": "01 / Context",
-        "title": "Matching the trials",
-        "body": [
-          "Each MVNX recording carries a subject, equipment configuration and protocol. Matching the subject, task and protocol lets an engineer change one piece of gear and inspect the difference in each metric. Missing measurements stay missing. The tool reports differences without ranking the gear."
-        ]
+        eyebrow: "01",
+        title: "One recording, ten exercises",
+        body: [
+          "An operator puts a test subject in an Xsens motion-capture suit and records a set routine: ten exercises, from arm raises to a deep squat and a short walk, with no breaks in between. The result is one continuous recording, about two and a half minutes long.",
+          "MotionSense works out where each exercise starts and ends from which joints are moving. It shows the cuts as a row of blocks above a heat map of each body part, where darker means more movement. The operator checks the cuts, moves any that are off and confirms them. Nothing is measured until a person has signed off.",
+        ],
       },
       {
-        "eyebrow": "02 / Implementation",
-        "title": "Find the tasks in the motion.",
-        "body": [
-          "A study is usually captured without pausing between exercises. The tool drafts task boundaries from joint-angle movement: where the body goes still, and where one exercise flows into the next. With a protocol chosen, it cuts the recording into exactly the tasks that protocol prescribes. The operator confirms the boundaries before they count.",
-          "The backend is one domain model with adapters for Xsens files, OpenSim, SQLite, and Parquet. Dependencies point inward, and a test fails when they do not. The browser's API types are generated from the backend schema."
-        ]
+        eyebrow: "02",
+        title: "The same person in two sets of gear",
+        body: [
+          "Subject S4 did the routine twice: once in pants and boots, and once with the breathing tank added. MotionSense lines the two recordings up exercise by exercise and shows how far each joint moved in each.",
+          "In the deep squat, S4’s hips bent 25.1° less with the tank on. That describes one person on one day. It doesn’t prove the gear caused the change, and the tool doesn’t pretend it does: there’s no overall score and no verdict, only the differences.",
+        ],
       },
       {
-        "eyebrow": "03 / Notes",
-        "title": "Driving the anatomical model",
-        "body": [
-          "MotionSense maps 23 Xsens segments onto a rigged anatomical model. Each bone follows its segment and the muscles blend across attachments. Engineers can hide the muscles or overlay time-aligned trials to inspect the same joint across configurations."
-        ]
-      }
+        eyebrow: "03",
+        title: "Only fair comparisons count",
+        body: [
+          "A comparison is only fair if the gear is the one thing that changed. Before two recordings meet, MotionSense runs seven checks, from “is this the same person?” to “are we comparing a squat with a squat?”. If any fail, it lists every problem at once, so the operator can fix them in one go.",
+        ],
+      },
+      {
+        eyebrow: "04",
+        title: "Looking across a whole study",
+        body: [
+          "One person is an anecdote. The study view averages each person’s repetitions, then each gear setup across people, and counts how many people changed the same way.",
+          "Across two subjects, pants and boots cut knee bend in the deep squat by 14.1° and ankle bend by 12.8° on average, while hip bend went up by 30.4°. Both subjects changed the same way. One reading is that they leaned into their hips to make up for stiffer knees and ankles. That is a lead for an engineer to test, not a conclusion.",
+        ],
+      },
+      {
+        eyebrow: "05",
+        title: "How it’s built",
+        body: [
+          "MotionSense runs entirely on the operator’s computer. The browser app talks to a small server on the same machine at 127.0.0.1, so recordings never go anywhere else.",
+          "At its centre is one set of rules for what a trial, an exercise and a fair comparison are. Everything else plugs in from the edges: the code that reads Xsens files, the local database, the motion store and the report writer. A test fails if any of them reaches inward the wrong way, which keeps the rules in one place as the app grows.",
+        ],
+      },
     ],
   },
   handpick: {
