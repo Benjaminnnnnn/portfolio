@@ -87,15 +87,16 @@ html[data-cards] .work-fade { opacity: 1; }
 .study-finding dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
 .study-finding dt { font-size: 12px; line-height: 1.5; color: var(--label-2); }
 .study-finding dd { margin: 0; font-size: 20px; font-weight: 550; letter-spacing: -.02em; }
-.study-problem > p { max-width: 640px; }
-.study-problem h2, .study-value > h2, .study-post-section > h2 { max-width: 640px; margin: 0 0 16px; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.2; font-weight: 550; letter-spacing: -.03em; text-wrap: balance; }
-/* A post: heading and story at reading width, then the figure at full width. */
+.study-problem h2, .study-value > h2, .study-post-section > h2 { margin: 0 0 16px; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.2; font-weight: 550; letter-spacing: -.03em; text-wrap: balance; }
+/* A post: one 760px column shared by headings, stories, captions and figures. */
+.study-post-page .article-shell { width: min(760px, calc(100% - 80px)); max-width: 760px; }
 .study-post { display: grid; gap: 80px; margin-top: 64px; }
 .study-post-section { scroll-margin-top: 24px; }
-.study-post-section .study-chapter-text { max-width: 640px; margin: 0; }
+.study-post-section .study-chapter-text { margin: 0; }
+.study-post-section .study-chapter-text p { font-size: 18px; line-height: 1.65; }
 .study-post-section .study-chapter-text p:last-child { margin-bottom: 0; }
 .study-post-section .study-visual { margin-top: 28px; }
-.study-art-directed .study-post-section .study-visual > figcaption { display: block; max-width: 640px; margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--label-2); }
+.study-art-directed .study-post-section .study-visual > figcaption { display: block; margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--label-2); }
 .study-art-directed .study-post .project-diagram { min-height: 0; padding-block: 44px; }
 .study-value { margin: 88px 0 44px; }
 .study-value ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px; margin: 0; padding: 0; list-style: none; }
@@ -139,6 +140,8 @@ html[data-cards] .work-fade { opacity: 1; }
   .study-finding dl { grid-template-columns: 1fr; }
   .study-value { margin-bottom: 30px; }
   .study-post { gap: 56px; margin-top: 40px; }
+  .study-post-page .article-shell { width: calc(100% - 40px); }
+  .study-post-section .study-chapter-text p { font-size: 16px; }
   .study-post-section .study-visual { margin-top: 20px; }
   .study-value ol { grid-template-columns: 1fr; gap: 22px; }
   .city-steps { grid-template-columns: 1fr; gap: 12px; }

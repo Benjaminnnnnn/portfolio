@@ -49,6 +49,13 @@ try {
       await page.screenshot({ path: `${output}/motion-sense-desktop.png` });
       continue;
     }
+    if (route.replace(/\/$/, "") === "/companion") {
+      assert.equal(await page.locator(".study-hero video").count(), 1);
+      assert.equal(await page.locator('.study-post img[src*="/project-media/companion/"]').count() > 0, true);
+      await page.screenshot({ path: `${output}/companion-desktop.png` });
+      fullCaptures++;
+      continue;
+    }
     if (route.replace(/\/$/, "") === "/handpick") {
       const captures = page.locator('.study-handpick img[src*="/project-media/handpick/"]');
       assert.equal(await captures.count(), 5);
@@ -155,7 +162,7 @@ try {
           assert.ok(bounds.x >= -1 && bounds.x + bounds.width <= width + 1, `${route} visual outside screen at ${width}px`);
         }
         if (width === 390) {
-          await page.locator(".study-chapter, .study-handpick section, .study-ppe-motion .study-hero").first().evaluate(node => node.scrollIntoView({ block: "start" }));
+          await page.locator(".study-chapter, .study-post-section, .study-handpick section, .study-ppe-motion .study-hero").first().evaluate(node => node.scrollIntoView({ block: "start" }));
           await page.screenshot({ path: `${output}/${route.replaceAll("/", "")}-detail-mobile.png` });
         }
       }

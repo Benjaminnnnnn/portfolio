@@ -189,45 +189,61 @@ export const portfolioProjects = {
     context: "Hackathon MVP · two-person team",
     headline: "Photograph an object. Keep it as a 3D collectible.",
     summary:
-      "An iPhone app that turns a photo of a real object into a textured 3D model to spin, keep, and arrange in a personal collection. A small API hands the photo to an image-to-3D model and converts the result for iOS.",
-    cover: "/project-media/companion.webp",
-    coverAlt: "Companion landing page: the headline 'Bring your collectibles to life' surrounded by floating collectible objects",
+      "An iPhone app and web demo that turn a photo of a real object into a 3D keepsake you can keep, arrange in a room and remember. A small API hands the photo to an image-to-3D model and converts the result for iOS.",
+    cover: "/project-media/companion/companion-room-winter.webp",
+    coverAlt: "Companion’s reading nook at a snowy sunset, with keepsakes on the desk",
     accent: "#1e8a5e",
-    stack: ["Swift", "SwiftUI", "WidgetKit", "Node.js", "Hono", "Zod", "Next.js", "React Three Fiber", "Meshy 6 via Wavespeed"],
+    stack: ["Swift", "SwiftUI", "WidgetKit", "Node.js", "Hono", "Zod", "Next.js", "React Three Fiber", "Blender", "Meshy 6 via Wavespeed"],
     sourceUrl: "https://github.com/Benjaminnnnnn/companion",
     sourceStatus: "private",
     demoUrl: "https://companion-eight-zeta.vercel.app",
     metrics: [
       { value: "1 photo", label: "in, one textured model out" },
-      { value: "30,000", label: "triangle target per model" },
+      { value: "4 seasons", label: "of light in the web demo’s room" },
       { value: "USDZ", label: "converted once, then cached" },
     ],
+    // Read as a blog post: each chapter sits under the matching visual in data/project-visuals.ts.
     chapters: [
       {
-        "eyebrow": "01 / Context",
-        "title": "A shelf for things you care about.",
-        "body": [
-          "Companion was built in a week as a hackathon MVP. You photograph an object, wait while a model is generated, and get a 3D collectible that lives in a gallery and on home screen widgets."
-        ]
+        eyebrow: "01",
+        title: "One thing, front and centre",
+        body: [
+          "The landing page leads with a single keepsake. It resolves out of coarse pixels, the way a scan becomes a model, while everything already collected circles behind it on a ring you can spin.",
+        ],
       },
       {
-        "eyebrow": "02 / Implementation",
-        "title": "Submit, poll, convert once.",
-        "body": [
-          "The API sends the photo to Meshy 6 through Wavespeed and returns a prediction ID, which the app polls. The first time a prediction completes, the server downloads the GLB, converts it to USDZ with a Python script, and caches the result so later polls and downloads reuse it.",
-          "Routes are described with Zod schemas that also generate the OpenAPI document. The model provider, converter, and cache sit behind small interfaces, so the generation flow reads top to bottom."
-        ]
+        eyebrow: "02",
+        title: "A room that keeps changing",
+        body: [
+          "In the web demo your keepsakes stand on the desk of a reading nook, modelled in Blender and lit for every season and time of day. Snow falls past the window in winter; the trees outside blossom in spring.",
+        ],
       },
       {
-        "eyebrow": "03 / Notes",
-        "title": "What is real and what is a mock-up.",
-        "body": [
-          "The 3D generation path is real. The web landing page is a marketing mock-up: its user counts, rating, and community screens are placeholder content, and its object pictures are image-model renders rather than app output.",
-          "I worked on the iOS interface, widgets, model rendering, the web app, and the API scaffold, with one teammate. The repository is private."
-        ]
-      }
+        eyebrow: "03",
+        title: "Scan it in the browser",
+        body: [
+          "Scanning happens on the page. Companion cuts the object out of a photo taken against a plain background, then rounds its outline into a double-sided relief, using each pixel’s distance from the edge rather than inventing a back it never saw. The photo stays on the device.",
+          "Give it a name and a memory, then put it on the desk or the shelf.",
+        ],
+      },
+      {
+        eyebrow: "04",
+        title: "From photo to keepsake",
+        body: [
+          "The page explains the idea in three steps: a dithered photo, the orb that shapes it, and the finished keepsake. The objects on the page are image-model renders made for it, not app output.",
+        ],
+      },
+      {
+        eyebrow: "05",
+        title: "How a photo becomes a model",
+        body: [
+          "In the iPhone app, the API sends the photo to Meshy 6 through Wavespeed and returns a prediction ID for the app to poll. The first time a prediction finishes, the server downloads the GLB, converts it to USDZ and caches it, so later requests reuse the file.",
+          "I worked on the iOS interface, widgets, model rendering, the web app and the API scaffold, with one teammate.",
+        ],
+      },
     ],
   },
+
   "ppe-motion": {
     slug: "ppe-motion",
     title: "MotionSense",
