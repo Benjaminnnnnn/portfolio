@@ -1,27 +1,12 @@
 import { LoopVideo } from "@/components/LoopVideo";
 import { withBasePath } from "@/lib/base-path";
+import { L } from "@/components/site/LocaleProvider";
 
 // One graphic object per project, built from that project's own material:
 // its states, its data, its UI vocabulary. Sized in container units so the
 // same piece works as a card, a case-study cover and a thumbnail.
 
 const img = (name: string) => withBasePath(`/project-media/specimens/${name}.webp`);
-
-function Relay() {
-  const rows = [
-    ["0.000", "ENQUEUED", "—"],
-    ["0.016", "CLAIMED", "CRASH-VICTIM"],
-    ["0.943", "LEASE EXPIRED", "CRASH-VICTIM"],
-    ["0.998", "CLAIMED", "REPLACEMENT"],
-    ["3.003", "SUCCEEDED", "REPLACEMENT"],
-  ];
-  return <div className="sp-relay">
-    <div className="sp-relay-head"><span>RELAY</span><span>ONE JOB · ATTEMPT 2</span></div>
-    {rows.map(([t, state, worker], i) => <div className={`sp-relay-row sp-relay-row-${i}`} key={t}>
-      <span>{t}s</span><strong>{state.split("").map((c, k) => <i key={k} style={{ ["--k" as string]: k }}>{c === " " ? " " : c}</i>)}</strong><span>{worker}</span>
-    </div>)}
-  </div>;
-}
 
 function Handpick() {
   return <div className="sp-handpick" style={{ ["--hp-photo" as string]: `url(${img("handpick-cinque-terre")})` }}>
@@ -156,13 +141,34 @@ function PpeMotion() {
   </div>;
 }
 
+function Cloud() {
+  // The services the seven projects ran on, as the providers' own architecture icons.
+  const clouds = [
+    ["aws", "AWS", ["ec2:EC2", "elb:Load Balancing", "cloudwatch:CloudWatch", "emr:EMR", "s3:S3"]],
+    ["google-cloud", "Google Cloud", ["gke:GKE", "cloud-run:Cloud Run", "vertex-ai:Vertex AI", "app-engine:App Engine", "speech-to-text:Speech-to-Text"]],
+    ["azure", "Azure", ["aks:AKS", "front-door:Front Door", "azure-mysql:MySQL", "cosmos-db:Cosmos DB", "azure-redis:Redis"]],
+  ] as const;
+  const icon = (name: string) => withBasePath(`/cloud-icons/${name}.svg`);
+  return <div className="sp-cloud">
+    <strong className="sp-cloud-title"><L en="Seven systems on AWS, Google Cloud and Azure" zh="在 AWS、Google Cloud 與 Azure 上打造的七個系統" /></strong>
+    <p className="sp-cloud-topics"><L en="Autoscaling · Kubernetes · Spark · Databases · Streaming · Machine learning" zh="自動擴展 · Kubernetes · Spark · 資料庫 · 串流處理 · 機器學習" /></p>
+    {clouds.map(([logo, name, services]) => <div className="sp-cloud-row" key={name}>
+      <span className="sp-cloud-provider"><img src={icon(logo)} alt="" />{name}</span>
+      {services.map(service => {
+        const [file, label] = service.split(":");
+        return <span className="sp-cloud-svc" key={file}><img src={icon(file)} alt="" /><small>{label}</small></span>;
+      })}
+    </div>)}
+  </div>;
+}
+
 function City3d() {
   // One flight rendered twice in the viewer, as points and as splats, with a line sweeping between them.
   return <LoopVideo className="sp-bg" src="/project-media/city-3d/city" />;
 }
 
 const pieces: Record<string, () => React.JSX.Element> = {
-  "city-3d": City3d, relay: Relay, handpick: Handpick, splendor: Splendor, "algo-explorer": AlgoExplorer, "simple-db": SimpleDb,
+  "city-3d": City3d, cloud: Cloud, handpick: Handpick, splendor: Splendor, "algo-explorer": AlgoExplorer, "simple-db": SimpleDb,
   "petclinic-devops": PetClinic, "333gle": Gle333, xv6: Xv6, cypress: Cypress,
   "leetcode-clone": LeetCode, cliphop: ClipHop, poreia: Poreia, "tartan-tickets": TartanTickets,
   companion: Companion, "ppe-motion": PpeMotion,

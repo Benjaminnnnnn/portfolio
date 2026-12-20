@@ -14,9 +14,6 @@
 .specimen * { box-sizing: border-box; }
 /* A project's own photograph or capture behind its object. */
 .specimen .sp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.specimen-relay { --sp-ink: #f3efe6; --sp-bg: radial-gradient(90% 80% at 50% 0, #2b2825, #121212 70%);
-  /* the unlit flaps of the board */
-  --sp-pattern: linear-gradient(#0000 47%, #000 47% 53%, #0000 53%) 0 0 / 100% 7.2cqw, repeating-linear-gradient(90deg, #0000 0 .5cqw, #ffffff12 .5cqw 4.6cqw) 0 0 / 100% 100%, linear-gradient(#121212 .5cqw, #0000 .5cqw) 0 0 / 100% 7.2cqw; --sp-rest: .3; }
 .specimen-handpick { --sp-bg: #e9b596; --sp-ink: #1d1512; }
 .specimen-splendor { --sp-ink: #f6e7b8; --sp-bg: radial-gradient(75% 85% at 50% 42%, #1f6b50, #0d3628 62%, #07211a);
   /* card-back lattice stamped into the felt */
@@ -55,22 +52,29 @@
 .specimen-ppe-motion { --sp-ink: #fff; --sp-bg: radial-gradient(90% 90% at 50% 30%, #1aa356, #0c7839 62%, #075a2a);
   /* chart paper */
   --sp-pattern: conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff55 0) 50% 50% / 10.5cqw 10.5cqw, conic-gradient(from 90deg at 1px 1px, #0000 90deg, #ffffff22 0) 50% 50% / 2.1cqw 2.1cqw; --sp-rest: .4; }
+.specimen-cloud { --sp-ink: #202124; --sp-bg: linear-gradient(160deg, #e8f0fe, #d2e3fc); }
 .specimen-city-3d { --sp-bg: #0b0c0f; --sp-ink: #fff; }
 .specimen-city-3d .sp-bg { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
 .specimen-host:hover .specimen-city-3d .sp-bg { transform: scale(1.05); }
 
-/* Relay — a departures board of one job's life */
-.sp-relay { width: 84cqw; font: 500 3.1cqw/1 "mono", monospace; letter-spacing: .02em; }
-.sp-relay-head { display: flex; justify-content: space-between; padding-bottom: 2.4cqw; margin-bottom: 1.2cqw; border-bottom: 1px solid #ffffff33; font-size: 2.2cqw; color: #ffffff88; }
-.sp-relay-row { display: grid; grid-template-columns: 17% 1fr 32%; align-items: center; padding: 1.55cqw 0; border-bottom: 1px solid #ffffff14; }
-.sp-relay-row > span { color: #ffffff77; }
-.sp-relay-row > span:last-child { text-align: right; }
-.sp-relay-row strong { display: flex; font-weight: 600; color: #ffd24a; }
-.sp-relay-row strong i { font-style: normal; display: inline-block; min-width: .64em; padding: .18em .04em; margin-right: .08em; text-align: center; background: #1e1e1e; border-radius: .12em; }
-.sp-relay-row-2 strong { color: #ff6a3d; }
-.sp-relay-row-4 strong { color: #7dffa8; }
-.specimen-host:hover .sp-relay-row strong i { animation: sp-flap .5s calc(var(--k) * 28ms) steps(3) both; }
-@keyframes sp-flap { 0% { transform: rotateX(90deg); } 60% { transform: rotateX(-20deg); } 100% { transform: none; } }
+
+/* Cloud — a plain title over the real service icons, grouped by provider */
+.sp-cloud { width: 86cqw; }
+.sp-cloud-title { display: block; margin: 0 0 1.4cqw; font-size: 4.6cqw; font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
+.sp-cloud-topics { margin: 0 0 3cqw; font-size: 1.9cqw; color: #3c4043; }
+.sp-cloud-row { display: grid; grid-template-columns: 19cqw repeat(5, 1fr); align-items: center; padding: 1.7cqw 0; border-top: 1px solid #b6cbee; }
+.sp-cloud-provider { display: flex; align-items: center; gap: 1.2cqw; font-size: 2cqw; font-weight: 600; }
+.sp-cloud-provider img { width: 3.6cqw; height: 3.6cqw; object-fit: contain; }
+.sp-cloud-svc { display: grid; justify-items: center; gap: .9cqw; }
+.sp-cloud-svc img { width: 5.4cqw; height: 5.4cqw; }
+.sp-cloud-svc small { font-size: 1.45cqw; color: #5f6368; white-space: nowrap; }
+@container (max-width: 560px) {
+  .sp-cloud-topics, .sp-cloud-svc small { display: none; }
+  .sp-cloud-title { margin-bottom: 4cqw; font-size: 5.4cqw; }
+  .sp-cloud-svc img { width: 7cqw; height: 7cqw; }
+  .sp-cloud-row { grid-template-columns: 23cqw repeat(5, 1fr); }
+  .sp-cloud-provider { font-size: 2.4cqw; }
+}
 
 /* Handpick — a stack you can decide on */
 .sp-handpick::before { content: ""; position: absolute; z-index: -1; inset: -40cqh -60cqw; background: linear-gradient(#ffcdb2a6, #ffcdb240), var(--hp-photo) 50% 50% / 100cqw auto; filter: blur(5cqw) saturate(1.35); }
@@ -228,4 +232,4 @@
 }
 
 /* Dark tiles need an edge on the dark theme. */
-html.dark .specimen-relay, html.dark .specimen-xv6, html.dark .specimen-algo-explorer { border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1f; }
+html.dark html.dark .specimen-xv6, html.dark .specimen-algo-explorer { border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1f; }

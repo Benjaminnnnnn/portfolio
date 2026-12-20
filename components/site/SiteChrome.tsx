@@ -184,8 +184,8 @@ export function SiteChrome({ scramble = false }: { scramble?: boolean }) {
             </>
           ) : (
             <>
-              <Link href="/#work">WORK</Link>
-              <Link href="/#contact">CONTACT</Link>
+              <Link href="/#work">{t.work}</Link>
+              <Link href="/#contact">{t.contact}</Link>
             </>
           )}
           <a href={withBasePath("/Zheyi%20Zhuang.pdf")} target="_blank" rel="noopener noreferrer" aria-label={t.resumeAria}>{label(t.resume)}</a>

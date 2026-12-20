@@ -6,7 +6,7 @@ const origin = process.argv[2] ?? "http://127.0.0.1:3000";
 const routes = [
   "/",
   "/city-3d",
-  "/relay",
+  "/cloud",
   "/handpick",
   "/simple-db",
   "/petclinic-devops",
@@ -53,7 +53,7 @@ for (const route of routes) {
       await page.getByRole("button", { name: "Play comparison" }).click();
       await page.waitForFunction(() => document.querySelector('input[type="range"]').valueAsNumber > 1);
       await page.getByRole("button", { name: "Pause comparison" }).click();
-    } else assert.equal(await page.locator(".study-chapter").count(), route === "/city-3d" ? 9 : 3, `${route} is missing case-study chapters`);
+    } else assert.equal(await page.locator(".study-chapter").count(), route === "/city-3d" ? 9 : route === "/cloud" ? 7 : 3, `${route} is missing case-study chapters`);
   }
   const brokenVisibleImages = await page.locator("img:visible").evaluateAll((images) => images.filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenVisibleImages, [], `${route} has broken visible images`);
@@ -113,9 +113,9 @@ assert.equal(await page.locator(".study-handpick [role=status]").innerText(), "K
 await page.goBack();
 await page.locator(".home-root.intro-ready").waitFor();
 await page.emulateMedia({ reducedMotion: "reduce" });
-await page.locator('.project-description a[href*="/relay"]').click();
+await page.locator('.project-description a[href*="/cloud"]').click();
 assert.equal(await transition.count(), 0, "reduced motion should skip the project transition");
-await page.locator(".study-relay").waitFor();
+await page.locator(".study-cloud").waitFor();
 await page.emulateMedia({ reducedMotion: "no-preference" });
 
 await page.setViewportSize({ width: 390, height: 844 });
@@ -145,6 +145,17 @@ const mobileStudyOverflow = await page.locator(".article-scroll").evaluate((node
   heading: node.querySelector("h1")?.getBoundingClientRect().toJSON(),
 }));
 assert.equal(mobileStudyOverflow.fits, true, `mobile case study overflows horizontally: ${JSON.stringify(mobileStudyOverflow)}`);
+
+// The language chosen on the home page carries into case studies, diagrams included.
+await page.evaluate(() => globalThis.localStorage.setItem("locale", "zh-TW"));
+await page.goto(`${origin}/cloud`, { waitUntil: "networkidle" });
+await page.locator("html[lang=zh-TW]").waitFor();
+assert.match(await page.locator(".study-context").innerText(), /雲端運算/);
+assert.match(await page.locator(".study-chapter h2").first().innerText(), /自動擴展/);
+assert.match(await page.locator(".cloud-arch svg").first().getAttribute("aria-label"), /負載產生器/);
+assert.equal(await page.getByRole("button", { name: "語言" }).count(), 1, "case studies offer the language menu");
+assert.equal(await page.locator(".study-toc a").count(), 7, "long case studies list their sections");
+await page.evaluate(() => globalThis.localStorage.removeItem("locale"));
 
 await browser.close();
 assert.deepEqual(pageErrors, [], `browser errors: ${pageErrors.join(" | ")}`);

@@ -17,8 +17,52 @@
 .study-layout-diptych .study-panel-2 { grid-column: span 5; }
 .study-layout-sequence .study-panel-1 { grid-column: span 8; }
 .study-layout-sequence .study-panel-2 { grid-column: span 4; }
-.study-relay .study-chapter { grid-column: 1 / -1; }
 .study-petclinic-devops .study-chapter { grid-column: 1 / -1; }
+/* Cloud: one project per row. The heading comes first, then its architecture drawing, then the notes. */
+.study-cloud .study-intro > p { grid-column: 1 / -1; }
+/* Side list of sections for long case studies, in the margin left of the reading column. */
+.study-toc { display: none; }
+.study-art-directed .study-chapter { scroll-margin-top: 24px; }
+@media (min-width: 1240px) {
+  .study-toc { display: block; position: fixed; z-index: 5; top: 50%; left: var(--page-gutter, 64px); width: calc((100vw - 860px) / 2 - var(--page-gutter, 64px) - 32px); max-width: 240px; transform: translateY(-50%); }
+  .study-toc ol { margin: 0; padding: 0; list-style: none; }
+  .study-toc li + li { margin-top: 14px; }
+  .study-toc a { display: block; font-size: 13px; line-height: 1.4; color: var(--label-2); text-decoration: none; transition: color .2s; }
+  .study-toc a:hover, .study-toc a[aria-current] { color: var(--label-1); }
+}
+.study-cloud .study-gallery { row-gap: 64px; }
+.study-cloud .study-chapter { grid-column: 1 / -1; padding-top: 28px; border-top: 1px solid var(--line); }
+.study-cloud .study-visual { display: flex; flex-direction: column; gap: 20px; }
+.study-art-directed.study-cloud .study-visual > figcaption { order: -1; display: block; margin: 0; }
+.study-cloud .study-panel-number { display: block; margin-bottom: 6px; }
+.study-art-directed.study-cloud .study-visual figcaption h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+.study-art-directed.study-cloud .study-visual figcaption p { margin-top: 6px; font-size: 15px; color: var(--label-1, inherit); }
+.study-chapter-text { margin-top: 22px; }
+.study-chapter-text h3 { margin: 26px 0 8px; font: 500 11px/1.4 "mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--label-2); }
+.study-chapter-text h3:first-child { margin-top: 0; }
+.study-chapter-text ul { margin: 0; padding-left: 1.2em; list-style: disc; }
+.study-chapter-text li { margin: 0 0 6px; padding-left: .2em; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+.study-chapter-text li::marker { color: var(--project-accent); }
+.study-chapter-text p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; text-wrap: pretty; }
+.study-chapter-text strong { font-weight: 600; }
+.study-chapter-text code { padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--study-ink) 8%, transparent); font: .86em "mono", monospace; }
+.cloud-arch { overflow-x: auto; background: #fff; border: 1px solid #dadce0; border-radius: 8px; }
+.cloud-arch svg { display: block; width: 100%; min-width: 700px; height: auto; font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
+.arch-zone-cloud { fill: #f1f3f4; }
+.arch-zone-group { fill: #e1f5fe; }
+.arch-zone-cluster { fill: #fce4ec; }
+.arch-zone-system { fill: #f1f8e9; }
+.arch-zone-label { font-size: 12px; font-weight: 500; fill: #5f6368; }
+.arch-card { fill: #fff; stroke: #dadce0; filter: drop-shadow(0 1px 1.5px rgb(60 64 67 / .25)); }
+.arch-card-dashed { stroke: #80868b; stroke-dasharray: 4 3; filter: none; }
+.arch-title { font-size: 13px; font-weight: 500; fill: #202124; }
+.arch-sub, .arch-label { font-size: 11px; fill: #5f6368; }
+.arch-flow polyline { fill: none; stroke: #4285f4; stroke-width: 2; }
+.arch-flow path { fill: #4285f4; }
+.arch-dashed polyline { stroke: #80868b; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.arch-dashed path { fill: #80868b; }
+.arch-note rect { fill: #fef7e0; stroke: #f9ab00; }
+.arch-note text { font: 11px "mono", monospace; fill: #3c4043; }
 .study-art-directed .study-screen-spread { margin: 0 0 8px; min-width: 0; grid-column: 1 / -1; }
 .study-screen-spread figcaption { display: flex; align-items: baseline; gap: 12px 28px; margin-top: 12px; }
 .study-screen-spread figcaption > span { flex-shrink: 0; font: 10px/1.6 "mono", monospace; }
@@ -66,19 +110,6 @@
   .study-handpick .study-back { grid-column: 1 / -1; justify-self: start; }
   .study-handpick .handpick-intro { grid-area: 2 / 2 / 4 / 3; margin-top: 0; }
 }
-.study-relay .diagram-leases { background: #202d35; color: #f1e9df; }
-.lease-proof h3 { font-size: 24px; font-weight: 550; }
-.lease-proof dl { display: grid; grid-template-columns: 1fr 2.3fr; margin-block: 20px; }
-.lease-proof dt, .lease-proof dd { padding: 16px 0; border-top: 1px solid #52616b; line-height: 1.5; font-size: 15px; }
-.lease-proof dt { font-weight: 600; color: #f4c4ab; }
-.lease-proof p, .lease-proof code { font-size: 13px; line-height: 1.6; }
-@media (max-width: 550px) {
-  .lease-proof dl { display: block; }
-  .lease-proof dt { padding-bottom: 4px; }
-  .lease-proof dd { border: 0; padding-top: 0; }
-}
-.study-relay .diagram-throughput { background: #f2dfd3; }
-.study-relay .chart-track > span { background: #a43f23; }
 
 @media (max-width: 1050px) and (min-width: 761px) {
   .study-layout-sequence .study-panel-1, .study-layout-sequence .study-panel-2 { grid-column: span 6; }
