@@ -7,7 +7,7 @@ export const profile = {
   alternateName: "Zheyi Zhuang",
   jobTitle: "Software Engineer",
   description:
-    "Software engineer and master's student at Carnegie Mellon University. Builds web applications, AI products, and backend systems, and studies the systems underneath them. Previously at Microsoft on Teams Rooms.",
+    "Software engineer and Carnegie Mellon Master of Software Engineering graduate. Builds AI products, iOS/web apps, and backend systems. Previously at Microsoft (Teams Rooms) and PicCollage.",
   email: "benjaminzhuangjobs@outlook.com",
   locality: "Pittsburgh",
   region: "PA",

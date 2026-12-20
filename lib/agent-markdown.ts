@@ -20,7 +20,7 @@ export function homeMarkdown() {
     "",
     `> ${profile.description}`,
     "",
-    `I'm ${profile.name}, a product-minded software engineer shipping AI applications, iOS/web products, and the distributed systems that power them—from LLM-driven workflows to fault-tolerant job queues. Previously at Microsoft, I worked on production people identification for Teams Rooms. Completed my master's at Carnegie Mellon, I'm looking to join a team where I can own high-impact products end to end.`,
+    `I'm ${profile.name}, a Carnegie Mellon Master of Software Engineering graduate who builds across the stack: on-device iOS apps, 3D vision tools, AI workflows with hard server-side guardrails, and cloud backend systems. Previously, I shipped people identification for Teams Rooms at Microsoft and built shared editor SDK features for 100K+ monthly users at PicCollage. I'm looking for a software engineering team where I can own hard problems end to end.`,
     "",
     `- Website: ${siteUrl}/`,
     `- Email: ${profile.email}`,
@@ -97,7 +97,7 @@ export function llmsTxt() {
   return [
     `# ${profile.name}`,
     "",
-    `> Portfolio of ${profile.name} (${profile.alternateName}), a software engineer and master's student at Carnegie Mellon University. ${projects.length} case studies of AI products, web and iOS apps, and backend and distributed systems, each with links to source code and evidence.`,
+    `> Portfolio of ${profile.name} (${profile.alternateName}), a software engineer and Carnegie Mellon University Master of Software Engineering graduate. ${projects.length} case studies of AI products, web and iOS apps, and backend and distributed systems, each with links to source code and evidence.`,
     "",
     "This is a personal portfolio, not a product or API. There is nothing to sign up for, call, or install. Every HTML page has a Markdown copy at the same path plus `index.md`; this file links to those copies.",
     "",
