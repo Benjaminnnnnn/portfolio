@@ -1,20 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef } from "react";
 import { useLocale } from "../../../site/LocaleProvider";
 import { SectionFrame } from "../../shared/SectionFrame";
-import { ProjectCard } from "./ProjectCard";
-import { projects } from "./projects";
+import { ProjectCard, ProjectRow } from "./ProjectCard";
+import { leadProjects, moreProjects } from "./projects";
 import { useProjectReveal } from "./useProjectReveal";
-
-// Tells the card under the pointer where it is being lit from (see specimens.css).
-function light(event: PointerEvent) {
-  const card = (event.target as Element).closest<HTMLElement>(".specimen-host");
-  if (!card) return;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${((event.clientX - box.left) / box.width * 100).toFixed(1)}%`);
-  card.style.setProperty("--my", `${((event.clientY - box.top) / box.height * 100).toFixed(1)}%`);
-}
 
 export function WorkSection() {
   const section = useRef<HTMLElement>(null);
@@ -36,9 +27,11 @@ export function WorkSection() {
   return (
     <SectionFrame ref={section} name="work" className="work-section work-gallery-section" id="work">
       <header className="work-gallery-heading"><h2>{t.workTitle}</h2></header>
-      <div ref={grid} className="projects-grid work-gallery-grid" onPointerMove={light}>
-        {projects.map((project) => <ProjectCard project={project} key={project.slug} />)}
+      <div ref={grid} className="projects-grid work-gallery-grid">
+        {leadProjects.map((project) => <ProjectCard project={project} key={project.slug} />)}
       </div>
+      <h3 className="work-more">{t.moreWork}</h3>
+      <ul className="project-rows">{moreProjects.map((project) => <ProjectRow project={project} key={project.slug} />)}</ul>
       <div className="work-fade" aria-hidden="true" />
       <a className="all-repositories" href="https://github.com/Benjaminnnnnn?tab=repositories" target="_blank" rel="noreferrer">{t.allRepos} <span aria-hidden="true">↗</span></a>
     </SectionFrame>

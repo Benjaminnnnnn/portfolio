@@ -44,31 +44,6 @@ function renderSvg(kind: DiagramKind, slug: string, t: Translate): { w: number; 
         ),
       };
 
-    case "film-score": {
-      const runs = [["First version", 7, "7 right", "23 wrong, all flagged"], ["Follows colour, times floor hits", 16, "16 right", "14 wrong, all flagged"]] as const;
-      const unit = 712 / 30;
-      return {
-        w: 760,
-        h: 262,
-        alt: t("Stacked bars of 30 readings on real clips. First version: 7 right, 23 wrong and all flagged. With colour following and floor-hit timing: 16 right, 14 wrong and all flagged."),
-        body: (
-          <>
-            <text className="td-chart-sub" x={24} y={30}>{t("30 readings: three clicks on each of ten real clips")}</text>
-            {runs.map(([name, right, good, bad], i) => (
-              <g key={name} transform={`translate(24 ${50 + i * 92})`}>
-                <text className="td-row-title" y={14}>{t(name)}</text>
-                <rect className="td-bar-pass" y={24} width={right * unit - 2} height={22} rx={3} />
-                <rect className="td-bar-muted" x={right * unit} y={24} width={(30 - right) * unit} height={22} rx={3} />
-                <text className="td-bar-val" y={63}>{t(good)}</text>
-                <text className="td-bar-label" x={right * unit} y={63}>{t(bad)}</text>
-              </g>
-            ))}
-            <text className="td-footnote" x={24} y={246}>{t("The reader was tuned on these clips, so new footage may score lower.")}</text>
-          </>
-        ),
-      };
-    }
-
     case "motion-architecture":
       return {
         w: 760,
@@ -542,88 +517,6 @@ function renderSvg(kind: DiagramKind, slug: string, t: Translate): { w: number; 
                 {t("RISC-V 64-bit Hardware Emulation · QEMU + GDB")}
               </text>
             </g>
-          </>
-        ),
-      };
-
-    case "workspace":
-      return {
-        w: 440,
-        h: 342,
-        alt: t("Cypress implemented prototype shell: authentication routes lead into a multi-workspace sidebar and dashboard setup context; collaborative editor and AI summaries remain unbuilt."),
-        body: (
-          <>
-            <Zone x={16} y={16} w={408} h={238} label={t("Implemented Next.js Application Shell")} tone="blue" />
-            <Node x={32} y={48} w={376} h={48} icon="lock" title={t("Auth routes")} sub={t("Login · Signup · Session guard")} />
-
-            <Flow p={[[122, 96], [122, 124]]} tone="primary" />
-            <Flow p={[[318, 96], [318, 124]]} tone="primary" />
-
-            <Node x={32} y={126} w={178} h={108} icon="layers" title={t("Sidebar nav")} sub={t("Switch workspaces")} />
-            <Node x={230} y={126} w={178} h={108} icon="browser" title={t("Dashboard")} sub={t("Setup wizard · State")} tone="primary" />
-
-            <Callout
-              x={16}
-              y={272}
-              w={408}
-              tone="amber"
-              lines={[
-                t("Implemented: accounts, workspaces & navigation"),
-                t("Not built: collaborative editor & AI summaries"),
-              ]}
-            />
-          </>
-        ),
-      };
-
-    case "content":
-      if (slug === "cypress") {
-        return {
-          w: 800,
-          h: 244,
-          alt: t("Cypress data layer: Next.js App Router talks through typed Drizzle ORM schemas (users, workspaces, collaborators) to Supabase PostgreSQL."),
-          body: (
-            <>
-              <Node x={20} y={64} w={218} h={68} icon="browser" title={t("Next.js App Router")} sub={t("Auth · Setup · Sidebar")} />
-              <Flow p={[[238, 98], [286, 98]]} tone="primary" label={t("queries")} labelAt={[262, 88]} />
-
-              <Node x={288} y={64} w={224} h={68} icon="code" title={t("Drizzle ORM")} sub={t("users · workspaces · collaborators")} tone="primary" />
-              <Flow p={[[512, 98], [560, 98]]} tone="success" label={t("SQL")} labelAt={[536, 88]} />
-
-              <Node x={562} y={64} w={218} h={68} icon="database" title={t("Supabase Postgres")} sub={t("Managed DB + Auth")} tone="success" />
-
-              <Callout
-                x={140}
-                y={166}
-                w={520}
-                tone="neutral"
-                lines={[t("Typed schema & migrations live in TypeScript; editor & AI remain unbuilt.")]}
-              />
-            </>
-          ),
-        };
-      }
-      return {
-        w: 800,
-        h: 294,
-        alt: t("ClipHop content model: Next.js client with Google OAuth reads and publishes creators, video posts, topics, follows, reactions, and messages in Sanity CMS."),
-        body: (
-          <>
-            <Node x={16} y={64} w={196} h={58} icon="browser" title={t("Next.js Client")} sub={t("Feed · Search · Profiles")} />
-            <Node x={16} y={168} w={196} h={54} icon="lock" title={t("Google OAuth 2.0")} sub={t("Creator sign-in")} />
-            <Flow p={[[114, 168], [114, 124]]} tone="muted" dashed />
-            <Flow p={[[212, 93], [268, 93]]} tone="primary" label={t("GROQ")} labelAt={[240, 84]} />
-
-            <Zone x={270} y={18} w={514} h={258} label={t("Sanity CMS Document Graph")} tone="blue" />
-            <Node x={290} y={64} w={172} h={56} icon="user" title={t("Creator")} sub={t("Profile · Follows")} tone="primary" />
-            <Flow p={[[462, 92], [516, 92]]} tone="primary" label={t("publishes")} labelAt={[489, 83]} />
-
-            <Node x={518} y={64} w={244} h={56} icon="video" title={t("Video Post")} sub={t("Asset · Topic · Likes · Comments")} tone="success" />
-            <Flow p={[[376, 120], [376, 174]]} tone="muted" dashed />
-            <Flow p={[[640, 120], [640, 174]]} tone="muted" dashed />
-
-            <Node x={290} y={176} w={172} h={54} icon="file" title={t("Messages")} sub={t("Direct threads")} />
-            <Node x={518} y={176} w={244} h={54} icon="grid" title={t("Topic Index")} sub={t("Filter feed without reload")} />
           </>
         ),
       };

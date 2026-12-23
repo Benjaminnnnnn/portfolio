@@ -1,24 +1,43 @@
-/* Work index: a tight wall of rounded stages. Rows alternate 2 and 3, and the
-   wide card swaps sides each time, so 17 cards end on a full row. */
+/* Work: eight lead projects, two to a row with the wide one swapping sides, then an index. */
 .work-gallery-section { padding-top: 118px; }
 .work-gallery-heading { align-items: end; margin-bottom: 28px; }
 .work-gallery-heading h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1; letter-spacing: -.04em; }
-.work-gallery-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 34px 16px; }
-.work-gallery-grid .project-card-gallery { grid-column: span 4; display: flex; flex-direction: column; }
-.work-gallery-grid .project-card-gallery:nth-child(10n + 1), .work-gallery-grid .project-card-gallery:nth-child(10n + 7) { grid-column: span 7; }
-.work-gallery-grid .project-card-gallery:nth-child(10n + 2), .work-gallery-grid .project-card-gallery:nth-child(10n + 6) { grid-column: span 5; }
+.work-gallery-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 20px; }
+/* Picture and caption share their rows with the card beside them, so both always line up. */
+.work-gallery-grid .project-card-gallery { grid-column: span 5; grid-row: span 2; display: grid; grid-template-rows: subgrid; margin-bottom: 56px; }
+.work-gallery-grid .project-card-gallery:is(:nth-child(4n + 1), :nth-child(4n)) { grid-column: span 7; }
 
-.project-card-gallery .project-media { position: relative; display: block; flex: 1; aspect-ratio: 4 / 3; overflow: hidden; background: none; border-radius: 24px; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
-.work-gallery-grid .project-card-gallery:nth-child(10n + 1) .project-media, .work-gallery-grid .project-card-gallery:nth-child(10n + 7) .project-media { aspect-ratio: auto; }
-.project-card-gallery .project-media:active { transform: scale(.985); }
-/* The second row carries Poreia's 16:10 tour video, so the whole row takes that shape. */
-.work-gallery-grid .project-card-gallery:nth-child(3) .project-media, .work-gallery-grid .project-card-gallery:nth-child(4) .project-media, .work-gallery-grid .project-card-gallery:nth-child(5) .project-media { aspect-ratio: 16 / 10; }
-.project-card-gallery .project-artwork { position: absolute; inset: 0; background: none; border-radius: inherit; }
-.project-card-gallery .project-description { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 6px 0; }
-.project-card-gallery .project-description h3 { margin: 0; font: 550 16px/1.4 "tiktok", sans-serif; letter-spacing: -.01em; text-transform: none; }
-.project-card-gallery .project-facts { display: flex; gap: 14px; margin: 0; font: 12px/1.4 "mono", monospace; color: rgba(var(--label-d), .78); white-space: nowrap; }
-.project-year { color: var(--label-1); }
+/* Footage fills the frame. One hover for every card: the picture leans in, slowly. */
+.project-artwork > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at); transform: scale(var(--zoom)); transform-origin: var(--at); }
+.project-card-gallery .project-media { position: relative; display: block; aspect-ratio: auto; overflow: hidden; border-radius: 14px; background: none; }
+/* A hairline keeps pale screens off the pale page. */
+:is(.project-media, .project-row-shot)::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: inherit; pointer-events: none; }
+.work-gallery-grid .project-card-gallery:is(:nth-child(4n + 1), :nth-child(4n)) .project-media { aspect-ratio: 16 / 10; }
+.project-card-gallery .project-artwork { position: absolute; inset: 0; background: none; transition: scale 1.2s cubic-bezier(.16, 1, .3, 1); }
+.project-card-gallery:has(a:hover) .project-artwork { scale: 1.035; }
 .project-card-gallery .project-media:focus-visible { outline: 2px solid var(--label-1); outline-offset: 4px; }
+.project-card-gallery .project-description { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 2px 20px; padding: 14px 0 0; font-size: 16px; line-height: 1.4; letter-spacing: -.01em; }
+.project-card-gallery .project-description h3 { margin: 0; font: 550 16px/1.4 "tiktok", sans-serif; letter-spacing: -.01em; text-transform: none; }
+.project-card-gallery .project-description p { grid-column: 1; margin: 0; color: var(--label-2); text-wrap: pretty; }
+.project-card-gallery .project-year { grid-area: 1 / 2; }
+.project-year { font-size: 14px; color: var(--label-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The rest as an index. The row in hand stays dark, the others step back, and its screen opens. */
+.work-more { margin: 112px 0 20px; font: 550 22px/1.3 "tiktok", sans-serif; letter-spacing: -.02em; text-transform: none; }
+.project-rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.project-row { position: relative; display: grid; grid-template-columns: 3fr 6fr min(300px, 24vw) 84px; align-items: baseline; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; color: var(--label-1); text-decoration: none; transition: opacity .3s; }
+.project-row strong { font-size: 20px; font-weight: 550; letter-spacing: -.02em; }
+.project-row-line { color: var(--label-2); }
+.project-row .project-year { grid-column: 4; text-align: right; }
+.project-row:focus-visible { outline: 2px solid var(--label-1); outline-offset: -2px; }
+.project-row-shot { position: absolute; z-index: 2; top: 50%; right: 104px; width: min(300px, 24vw); aspect-ratio: 16 / 10; margin-top: calc(min(300px, 24vw) / -3.2); overflow: hidden; border-radius: 10px; pointer-events: none; clip-path: inset(50% 0 round 10px); transition: clip-path .45s cubic-bezier(.16, 1, .3, 1); }
+.project-row-shot .project-artwork { position: absolute; inset: 0; scale: 1.12; transition: scale .9s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) and (min-width: 761px) {
+  .project-rows:has(.project-row:hover) .project-row:not(:hover) { opacity: .38; }
+  .project-row:hover .project-row-shot { clip-path: inset(0 round 10px); }
+  .project-row:hover .project-artwork { scale: 1; }
+}
+.project-row:focus-visible .project-row-shot { clip-path: inset(0 round 10px); }
 
 /* The fixed header and status line sit over the cards here, so the page colour
    fades in behind them while cards pass underneath. */
@@ -27,20 +46,20 @@ html[data-cards] .home-root .site-header::before { opacity: 1; }
 .work-fade { position: fixed; z-index: 60; inset: auto 0 0; height: 96px; background: linear-gradient(#0000, var(--background-1) 50%); }
 html[data-cards] .work-fade { opacity: 1; }
 
-@media (max-width: 1050px) and (min-width: 761px) {
-  .work-gallery-grid .project-card-gallery:nth-child(n) { grid-column: span 6; }
-  .work-gallery-grid .project-card-gallery:nth-child(n) .project-media { aspect-ratio: 4 / 3; }
-  /* An odd count leaves the last card alone, so it takes the whole row. */
-  .work-gallery-grid .project-card-gallery:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .work-gallery-grid .project-card-gallery:last-child:nth-child(odd) .project-media { aspect-ratio: 2 / 1; }
-}
 @media (max-width: 760px) {
-  .work-gallery-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
-  .work-gallery-grid .project-card-gallery:nth-child(n) { grid-column: 1; }
-  .work-gallery-grid .project-card-gallery:nth-child(n) .project-media { aspect-ratio: 4 / 3; border-radius: 20px; }
-  .work-gallery-grid .project-card-gallery:has(.specimen-poreia) .project-media { aspect-ratio: 16 / 10; }
+  .work-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .work-gallery-grid .project-card-gallery:nth-child(n) { grid-column: 1; margin-bottom: 36px; }
+  .work-gallery-grid .project-card-gallery:nth-child(n) .project-media { aspect-ratio: 16 / 10; border-radius: 12px; }
+  .work-gallery-grid .project-card-gallery:nth-child(2) .project-media { aspect-ratio: 1; }
+  .work-more { margin-top: 72px; }
+  /* No pointer to open a row with, so its screen is always there. */
+  .project-row { grid-template-columns: 1fr 104px; gap: 4px 18px; align-items: start; }
+  .project-row-line { grid-row: 2; font-size: 15px; }
+  .project-row .project-year { grid-area: 3 / 1; text-align: left; }
+  .project-row-shot { position: relative; inset: auto; grid-area: 1 / 2 / 4 / 3; width: 104px; margin: 4px 0 0; border-radius: 8px; clip-path: none; }
+  .project-row-shot .project-artwork { scale: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .project-card-gallery .project-media { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .project-artwork, .project-row, .project-row-shot { transition: none !important; } .project-card-gallery:has(a:hover) .project-artwork { scale: 1; } }
 
 /* Case study: a quiet column, a flat specimen, and a metadata sheet. */
 .study-art-directed .study-header { border-bottom: 0; margin-bottom: 26px; padding-bottom: 0; }
@@ -85,7 +104,7 @@ html[data-cards] .work-fade { opacity: 1; }
 .study-art-directed .study-chapter-wide { grid-column: 1 / -1; }
 @media (min-width: 761px) { :is(.study-city-3d, .study-ppe-motion) .study-panel-3 { grid-column: span 6; } }
 .study-finding { margin: 0 0 44px; padding-block: 28px; border-block: 1px solid var(--line); }
-.study-finding > p { max-width: 34em; font-size: 22px; line-height: 1.4; letter-spacing: -.015em; text-wrap: pretty; }
+.study-finding > p { font-size: 22px; line-height: 1.4; letter-spacing: -.015em; text-wrap: pretty; }
 .study-finding dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; margin: 26px 0 0; }
 .study-finding dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
 .study-finding dt { font-size: 12px; line-height: 1.5; color: var(--label-2); }
@@ -166,28 +185,27 @@ html[data-cards] .work-fade { opacity: 1; }
 
 .study-poreia .study-image-full .study-crop { max-width: 255px; border-radius: 12px; }
 
-/* A card being made: frame, light, artwork, caption (see useProjectReveal). */
-@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-[data-reveal] .project-media { box-shadow: inset 0 0 0 1px var(--line); }
-[data-reveal] .project-media::before { content: attr(data-size); position: absolute; top: 16px; left: 20px; font: 11px/1 "mono", monospace; color: var(--label-2); }
-[data-reveal] .project-media::after { content: ""; position: absolute; inset: 0; z-index: 2; padding: 2px; border-radius: inherit; opacity: 0; pointer-events: none;
-  background: conic-gradient(from var(--sweep), #0000 62%, var(--card-accent) 92%, color-mix(in srgb, var(--card-accent) 35%, #fff) 99%, #0000);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-[data-reveal="wait"] :is(.project-media::before, .project-artwork, .project-description) { opacity: 0; }
-[data-reveal="wait"] .project-media::before { opacity: 0; }
-[data-reveal="draw"] .project-media::before { animation: card-size 1s ease-out both; }
-[data-reveal="draw"] .project-media::after { animation: card-sweep 1.15s cubic-bezier(.45, 0, .3, 1) both; }
-[data-reveal="draw"] .project-artwork { animation: card-develop .6s .75s cubic-bezier(.22, 1, .36, 1) both; }
-[data-reveal="draw"] .project-description { animation: card-caption .5s .95s cubic-bezier(.22, 1, .36, 1) both; }
-@keyframes card-size { 0%, 100% { opacity: 0; } 20%, 70% { opacity: 1; } }
-@keyframes card-sweep { 0% { --sweep: 200deg; opacity: 0; } 15%, 75% { opacity: 1; } 100% { --sweep: 640deg; opacity: 0; } }
-@keyframes card-develop { from { opacity: 0; scale: 1.04; } }
-@keyframes card-caption { from { opacity: 0; translate: 0 6px; } }
+/* A lead card is unveiled from its foot while the picture settles back into place. */
+[data-reveal] .project-media { transition: clip-path 1.1s var(--wait, 0s) cubic-bezier(.16, 1, .3, 1); clip-path: inset(0 round 14px); }
+[data-reveal] .project-description { transition: opacity .6s calc(var(--wait, 0s) + .35s); }
+[data-reveal="wait"] .project-media { clip-path: inset(100% 0 0 round 14px); }
+[data-reveal="wait"] .project-artwork { scale: 1.16; }
+[data-reveal="wait"] .project-description { opacity: 0; }
 
-/* Essays: text and the lead image keep the 760px column, so the image fits the first screen; later figures run on into the empty right side. */
-@media (min-width: 1201px) {
-  .study-post-page { --figure: min(1100px, calc(50vw + 380px - var(--page-gutter, 64px))); }
-  .study-post-page :is(.study-screen-spread, .study-post .study-visual, .study-post-pair) { width: var(--figure); }
-  .study-post-page .study-post-pair .study-visual { width: auto; }
-  .study-post-page .study-visual > figcaption { max-width: 760px; }
-}
+/* Case studies: one centred 760px column. Navigation sits in the left margin; the right margin stays free. */
+.study-art-directed:not(.study-handpick) .article-shell { max-width: 760px; }
+.study-art-directed .study-gallery .study-chapter { grid-column: 1 / -1; }
+.study-art-directed .study-hero .study-image-full { padding: 0; border-radius: 16px; background: none; overflow: hidden; }
+.study-art-directed .study-hero.study-screen-spread figcaption { flex-wrap: nowrap; }
+.study-hero.study-screen-spread figcaption > p { font: 13px/1.6 "tiktok", sans-serif; }
+
+/* A project shown as its own live page: a slim header, then the page in what is left of the screen. */
+.study-embed .article-shell { display: flex; flex-direction: column; width: calc(100% - 2 * var(--page-gutter, 64px)); max-width: none !important; height: 100%; padding: 12px 0 12px; }
+.study-embed-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding-bottom: 14px; font-size: 14px; line-height: 1.5; }
+.study-embed-header .study-back { margin: 0; }
+.study-embed-header h1 { margin: 0; font: 600 20px/1.3 "tiktok", sans-serif; letter-spacing: -.02em; }
+.study-embed-header p { margin: 0; color: var(--label-2); }
+.study-embed-header nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-left: auto; }
+.study-embed-header nav a { color: var(--label-1); text-underline-offset: 4px; }
+.study-embed iframe { flex: 1; min-height: 420px; width: 100%; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+@media (max-width: 760px) { .study-embed .article-shell { width: calc(100% - 24px); padding-top: 34px; } .study-embed-header { padding-inline: 8px; } .study-embed-header p { display: none; } .study-embed-header nav { margin-left: 0; } }

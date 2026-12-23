@@ -12,9 +12,7 @@ const routes = [
   "/petclinic-devops",
   "/algo-explorer",
   "/splendor",
-  "/cypress",
   "/leetcode-clone",
-  "/cliphop",
   "/poreia",
   "/physics-anything",
   "/tartan-tickets",
@@ -40,7 +38,10 @@ for (const route of routes) {
   assert.ok((await page.title()).length > 4, `${route} is missing a document title`);
   if (route !== "/") {
     assert.equal(await page.locator(".article-shell").count(), 1, `${route} is missing the case-study shell`);
-    if (route === "/handpick") assert.equal(await page.locator(".study-handpick figure img").count(), 3);
+    if (route === "/physics-anything") {
+      assert.equal(await page.locator("iframe").getAttribute("src"), "https://benjaminnnnnn.github.io/physics-anything/", "physics-anything embeds its live page");
+      assert.ok((await page.locator("iframe").boundingBox()).height > 500, "the live page gets the screen");
+    } else if (route === "/handpick") assert.equal(await page.locator(".study-handpick figure img").count(), 3);
     else if (route === "/ppe-motion") {
       assert.equal(await page.locator("h1").innerText(), "MotionSense");
       assert.equal(await page.locator(".study-header + .study-problem").count(), 1, "MotionSense opens with the problem");
@@ -52,7 +53,7 @@ for (const route of routes) {
       assert.equal(await page.locator(".study-post-section").count(), 5, "Companion reads as a post");
       assert.equal(await page.locator(".study-hero video").count(), 1, "Companion leads with the landing page tour");
       assert.equal(await page.locator(".study-post video").count(), 1, "the room plays through the seasons");
-    } else if (["/city-3d", "/poreia", "/physics-anything", "/tartan-tickets", "/splendor"].includes(route)) {
+    } else if (["/city-3d", "/poreia", "/tartan-tickets", "/splendor"].includes(route)) {
       assert.equal(await page.locator(".study-post-section").count(), 3, `${route} reads as an essay`);
     } else assert.equal(await page.locator(".study-chapter").count(), route === "/cloud" ? 7 : 3, `${route} is missing case-study chapters`);
   }
@@ -114,7 +115,7 @@ assert.equal(await page.locator(".study-handpick [role=status]").innerText(), "K
 await page.goBack();
 await page.locator(".home-root.intro-ready").waitFor();
 await page.emulateMedia({ reducedMotion: "reduce" });
-await page.locator('.project-description a[href*="/cloud"]').click();
+await page.locator('.project-row[href*="/cloud"]').click();
 assert.equal(await transition.count(), 0, "reduced motion should skip the project transition");
 await page.locator(".study-cloud").waitFor();
 await page.emulateMedia({ reducedMotion: "no-preference" });

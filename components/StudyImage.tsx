@@ -12,10 +12,9 @@ export function StudyImage({ src, alt: altEn, visual, full = false, zh }: { src:
   const dialog = useRef<HTMLDialogElement>(null);
   const crop = visual.crop ?? { x: 0, y: 0, width: 100, height: 100 };
   const imageRatios: Record<string, number> = {
-    "333gle": 1800 / 988, algo: 1800 / 988, cliphop: 1800 / 948,
-    cypress: 1800 / 1038,
+    "333gle": 1800 / 988, algo: 1800 / 988,
     "petclinic-pipeline": 1920 / 380, "petclinic-sonar": 2000 / 503, "petclinic-grafana": 2000 / 1093,
-    "algo-v2": 1.6, "splendor-v2": 1.6, "leetcode-v2": 1.6, "cypress-v2": 1.6, "cliphop-v2": 1.6, leetcode: 1800 / 1013,
+    "algo-v2": 1.6, "splendor-v2": 1.6, "leetcode-v2": 1.6, leetcode: 1800 / 1013,
     "companion-hero": 1.6, "companion-scan": 1600 / 963, "companion-stages": 1.6,
     "motionsense-processing": 1.6, "motionsense-compare": 1.6, "motionsense-study": 1.6,
     day: 390 / 844, budget: 390 / 844, "tartan-tickets": 1800 / 989, companion: 1800 / 989, splendor: 1800 / 981, xv6: 1800 / 993,
