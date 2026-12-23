@@ -71,6 +71,32 @@
 /* The G1 bar keeps the lost range as hatching, so the gap reads at a glance. */
 .sp-msa-bars .is-g1 i { background: linear-gradient(90deg, #009534 var(--v), #0000 0), repeating-linear-gradient(-45deg, #0095346b 0 .45cqw, #0000 .45cqw .9cqw) 0 0 / var(--was) 100% no-repeat, #0b3d1c12; }
 
+/* physics-anything — a measured bounce, and a notice that lands on the same floor.
+   Hover drops both on one curve: the ball draws its trail as it goes. */
+.specimen-physics-anything { --sp-ink: #1b1f24; --sp-bg: linear-gradient(170deg, #fdfdfd, #eef0f3);
+  /* drafting paper */
+  --sp-pattern: conic-gradient(from 90deg at 1px 1px, #0000 90deg, #1b1f2414 0) 50% 50% / 4cqw 4cqw; --sp-rest: .7; }
+.sp-pa { --drop: 34cqw; --trail: 40cqw; --run: 1.4s; width: 84cqw; height: calc(var(--drop) + 9cqw); margin-bottom: 4cqw; border-bottom: .3cqw solid #1b1f2430; }
+.sp-pa svg { position: absolute; left: 0; bottom: 1.7cqw; width: var(--trail); height: var(--drop); overflow: visible; }
+.sp-pa polyline { fill: none; stroke: #c8321f; stroke-width: .5cqw; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sp-pa b { position: absolute; left: calc(var(--at) / 100 * var(--trail)); bottom: calc(var(--h) * var(--drop) + 3.1cqw); transform: translateX(-50%); font: 600 2.2cqw/1 "mono", monospace; }
+.sp-pa-ball { position: absolute; left: 0; bottom: 0; translate: var(--trail); }
+.sp-pa-ball i { display: block; width: 3.4cqw; height: 3.4cqw; margin-left: -1.7cqw; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #ff9a86, #d63a25 46%, #a32212); }
+.sp-pa-notice { position: absolute; right: 0; bottom: .3cqw; display: flex; align-items: center; gap: 1.6cqw; width: 36cqw; padding: 1.8cqw 2cqw; border-radius: 3cqw; background: #fff; box-shadow: 0 1.6cqw 3.4cqw -1.4cqw #1b1f2447, 0 0 0 1px #1b1f240f; }
+.sp-pa-notice i { flex: none; display: grid; place-items: center; width: 4.4cqw; height: 4.4cqw; border-radius: 50%; background: #1b1f24; color: #fff; font: 600 2.2cqw/1 "tiktok", sans-serif; }
+.sp-pa-notice p { flex: 1; margin: 0; font: 600 2.4cqw/1.2 "tiktok", sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+.sp-pa-notice small { display: block; font-size: 1.8cqw; font-weight: 400; color: #5d6670; }
+.sp-pa-notice span { padding: 1.1cqw 1.7cqw; border-radius: 99px; background: #eef0f3; font: 600 1.9cqw/1 "tiktok", sans-serif; }
+.sp-pa-key { position: absolute; top: calc(100% + 1.8cqw); left: 0; right: 0; display: flex; justify-content: space-between; margin: 0; font: 500 1.8cqw/1 "mono", monospace; color: #c8321f; }
+.sp-pa-key span + span { color: #1f55c4; }
+.specimen-host:hover :is(.sp-pa-ball i, .sp-pa-notice) { animation: sp-pa-fall var(--run) var(--pa-bounce) both; }
+.specimen-host:hover .sp-pa-ball { animation: sp-pa-run var(--run) linear both; }
+.specimen-host:hover .sp-pa svg { animation: sp-pa-trail var(--run) linear both; }
+.specimen-host:hover .sp-pa b { animation: sp-type .2s calc(var(--at) / 100 * var(--run)) both; }
+@keyframes sp-pa-fall { from { transform: translateY(calc(-1 * var(--drop))); } }
+@keyframes sp-pa-run { from { translate: 0; } }
+@keyframes sp-pa-trail { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+
 /* Cloud — the real service icons on one canvas, a cloud selected as in a design tool */
 .sp-cloud { --row: 8.6cqw; --gap: 4.8cqw; --pad: 3.2cqw; position: relative; display: grid; gap: var(--gap); width: 76cqw; padding: var(--pad) 3.6cqw; border-radius: 2.4cqw; background: #fff; box-shadow: 0 2.4cqw 5cqw -2.6cqw #1b3b7a47, 0 0 0 1px #1b3b7a14; }
 .sp-cloud-row { display: grid; grid-template-columns: 10cqw repeat(5, 1fr); align-items: center; justify-items: center; height: var(--row); }

@@ -111,6 +111,20 @@ function Poreia() {
   return <LoopVideo className="sp-bg" src="/project-media/poreia/tour" />;
 }
 
+// Height over time for the rubber ball: [% of the length, share of the drop]. Taken from
+// `physics-anything materials ball --on card --ms 1400`; drawn as the trail, and played by both the ball and the notice.
+const bounce = [[0,1],[1.1,.996],[2.4,.984],[3.6,.965],[4.7,.937],[5.9,.904],[7,.863],[8.1,.814],[9.4,.75],[10.6,.686],[11.7,.615],[13,.525],[14.1,.438],[15.3,.344],[16.6,.228],[17.7,.118],[18.9,0],[20.4,.099],[22,.185],[23.4,.251],[25,.311],[26.6,.356],[28,.385],[29.4,.404],[31,.41],[32.6,.402],[34,.384],[35.4,.353],[37,.306],[38.4,.252],[40,.179],[41.6,.092],[43,0],[45.3,.098],[46.4,.136],[47.4,.164],[48.6,.188],[49.7,.205],[50.7,.215],[51.9,.218],[52.9,.215],[54,.205],[55.1,.187],[56.1,.165],[57.1,.139],[58.3,.101],[59.4,.055],[60.6,0],[62.7,.068],[64.3,.104],[65.9,.125],[67.6,.133],[69.3,.124],[70.9,.101],[72.4,.065],[74.4,0],[75.9,.038],[77.1,.062],[78.4,.075],[79.7,.081],[81.1,.075],[82.4,.061],[83.7,.036],[85.1,0],[87.1,.036],[88.3,.046],[89.3,.049],[91.3,.038],[92.3,.024],[93.4,0],[95.1,.023],[96.7,.03],[98.3,.023],[100,0]];
+
+function PhysicsAnything() {
+  return <div className="sp-pa" style={{ "--pa-bounce": `linear(${bounce.map(([at, h]) => `${+(1 - h).toFixed(3)} ${at}%`).join(", ")})` } as React.CSSProperties}>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={bounce.map(([at, h]) => `${at},${100 - h * 100}`).join(" ")} /></svg>
+    {([["64%", 31, .41], ["73%", 51.9, .218], ["78%", 67.6, .133]] as const).map(([kept, at, h]) => <b key={kept} style={{ "--at": at, "--h": h } as React.CSSProperties}>{kept}</b>)}
+    <span className="sp-pa-ball"><i /></span>
+    <div className="sp-pa-notice"><i>✓</i><p>Changes saved<small>Just now</small></p><span>Undo</span></div>
+    <p className="sp-pa-key"><span><L en="speed kept at each bounce" zh="每次落地保留的速度" /></span><span><L en="notice, 1400 ms" zh="通知，1400 毫秒" /></span></p>
+  </div>;
+}
+
 function TartanTickets() {
   // Wording from Scotty's system prompt, placeholders included.
   return <div className="sp-tt">
@@ -175,7 +189,7 @@ const pieces: Record<string, () => React.JSX.Element> = {
   "city-3d": City3d, cloud: Cloud, handpick: Handpick, splendor: Splendor, "algo-explorer": AlgoExplorer, "simple-db": SimpleDb,
   "petclinic-devops": PetClinic, "333gle": Gle333, xv6: Xv6, cypress: Cypress,
   "leetcode-clone": LeetCode, cliphop: ClipHop, poreia: Poreia, "tartan-tickets": TartanTickets,
-  companion: Companion, "ppe-motion": PpeMotion,
+  companion: Companion, "ppe-motion": PpeMotion, "physics-anything": PhysicsAnything,
 };
 
 export function Specimen({ slug }: { slug: string }) {

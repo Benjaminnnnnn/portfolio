@@ -1,6 +1,6 @@
 import type { PortfolioProjectSlug } from "./portfolio-projects";
 
-export type DiagramKind = "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "splat-blocks" | "pair-checks" | "motion-architecture";
+export type DiagramKind = "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "splat-blocks" | "pair-checks" | "motion-architecture" | "film-score";
 export type ArchKind = "autoscale" | "containers" | "pagerank" | "databases" | "social" | "stream" | "fares";
 export type CityFigureKind = "pipeline" | "unseen" | "seam" | "results" | "overlap" | "failure";
 export type StudyVisual = {
@@ -24,6 +24,7 @@ export const projectScopeNotes: Partial<Record<GallerySlug, string>> = {
   "city-3d": "Built solo on a 2021 M1 Pro (16 GB unified memory, 20 GB disk budget). Scenes come from public datasets, the city block is synthetic, and the upload demo runs locally.",
   poreia: "Recorded on a local production build using a hand-authored Kyoto sample. You can explore and edit the sample without signing in; generating and saving your own trips requires an account.",
   "ppe-motion": "Built by our CMU MSE practicum team for MSA Safety as an on-premise enterprise workstation app. Screens show real test trials with pseudonymous subject codes; the source is private.",
+  "physics-anything": "Built solo, with commits written alongside coding agents. Material clips belong to their authors and are credited in the repository; only the measured points are included.",
   "tartan-tickets": "Four-person CMU Quality Management team on a course starter codebase (private repo). I owned Scotty's refund tool, session auth middleware, `@tartan/shared`, Prometheus/Grafana alerts, Playwright CUJs, and k6 load tests.",
   companion: "Six-person team hackathon MVP at PicCollage Innofest 2026 (Top 3 of 31 projects). Marketing keepsake renders are image-model visuals; the repository is private.",
   splendor: "Four-person CMU QA team project. The repo explicitly credits AI assistance for UI, art, initial scaffolding, and docs; I owned the Achievements subsystem, shared Playwright fixtures, CI, and AI-override tests.",
@@ -65,6 +66,11 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "Seven checks before two trials can meet", diagram: "pair-checks", caption: "All seven domain checks run before pairing two recordings and report every failure at once." },
     { title: "Pooling upward across a full study", capture: "/project-media/motionsense-study.webp", caption: "Two subjects, baseline vs. pants and boots. Small counts track how many subjects shifted in the same direction rather than claiming statistical proof from n = 2." },
     { title: "On-premise architecture with enforced boundaries", diagram: "motion-architecture", caption: "One DDD bounded context in the center, MVNX isolated in adapters/xsens, and pytest boundary tests blocking any outward dependency." },
+  ],
+  "physics-anything": [
+    { title: "One drop, from clip to interface", video: "/project-media/physics-anything/measure", wide: true, caption: "The clip is a ball rendered in Blender with the bounce measured from the real one. The notice on the right follows the same curve." },
+    { title: "Right about half the time, and honest about the rest", diagram: "film-score", wide: true, caption: "Three clicks on each of ten real clips, before and after the reader learned to follow colour and time floor hits." },
+    { title: "The browser’s default ease beside the measured ball", video: "/project-media/physics-anything/ease-vs-ball", wide: true, caption: "Both notices drop at the same moment for the same 900 ms. One slides to a stop; the other lands." },
   ],
   "tartan-tickets": [
     { title: "Chat is open; refunds require a server session", crop: { x: 72.5, y: 30, width: 27, height: 60 }, caption: "Scotty sits on the events page for quick lookups, but attachSessionUser rejects unauthenticated refund calls at the gateway before the tool runs." },

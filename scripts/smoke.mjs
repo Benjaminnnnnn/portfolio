@@ -16,6 +16,7 @@ const routes = [
   "/leetcode-clone",
   "/cliphop",
   "/poreia",
+  "/physics-anything",
   "/tartan-tickets",
   "/companion",
   "/ppe-motion",
@@ -51,7 +52,9 @@ for (const route of routes) {
       assert.equal(await page.locator(".study-post-section").count(), 5, "Companion reads as a post");
       assert.equal(await page.locator(".study-hero video").count(), 1, "Companion leads with the landing page tour");
       assert.equal(await page.locator(".study-post video").count(), 1, "the room plays through the seasons");
-    } else assert.equal(await page.locator(".study-chapter").count(), route === "/city-3d" ? 9 : route === "/cloud" ? 7 : 3, `${route} is missing case-study chapters`);
+    } else if (["/city-3d", "/poreia", "/physics-anything", "/tartan-tickets", "/splendor"].includes(route)) {
+      assert.equal(await page.locator(".study-post-section").count(), 3, `${route} reads as an essay`);
+    } else assert.equal(await page.locator(".study-chapter").count(), route === "/cloud" ? 7 : 3, `${route} is missing case-study chapters`);
   }
   const brokenVisibleImages = await page.locator("img:visible").evaluateAll((images) => images.filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenVisibleImages, [], `${route} has broken visible images`);

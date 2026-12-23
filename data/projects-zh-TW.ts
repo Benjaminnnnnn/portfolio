@@ -26,6 +26,7 @@ export const kindsZh: Record<string, string> = {
   Systems: "系統",
   "Web app": "Web 應用",
   "Computer vision": "電腦視覺",
+  "Developer tool": "開發者工具",
   DevOps: "DevOps",
 };
 
@@ -153,6 +154,43 @@ export const projectsZh: Record<PortfolioProjectSlug, ProjectZh> = {
         "邊緣拍攝覆蓋也決定了畫質上限。最差的六個測試視角裡，有五個朝向街區外緣，每個點中位數只被 15 到 16 張訓練圖拍到（中段視角是 35 張）。整塊訓練在最差視角反而只有 15.1 dB，比切四塊的 17.4 dB 更低，代表糊掉的是視角覆蓋不足，不是切塊。",
       ]],
     ],
+  },
+  "physics-anything": {
+    context: "個人開源專案 · MIT 授權",
+    summary: "叫 coding agent 做一個「自然的彈跳」，它只能憑感覺猜一條曲線。physics-anything 直接給它從真實影片量出來的動態，輸出就是純 CSS。我做了能在影片裡追蹤物體的讀取器、七種現成材質，還有把動態交出去的網站、命令列工具、MCP server 和 agent skills。",
+    coverAlt: "橡皮球彈跳的實測軌跡，旁邊的「Changes saved」通知用同樣的彈跳落下",
+    scope: "個人專案，開發過程有 coding agent 協助。材質影片屬於原作者，出處都列在儲存庫裡；專案只收錄量測到的數據點。",
+    specimen: "通知照著橡皮球實測的彈跳落下，曲線由工具產生",
+    screen: "專案網站上的 agent 操作重播（有縮短）。它追蹤 3D 算圖範例影片裡的球，量出球先保留 63%、再保留 71% 的速度，接著寫出 keyframes。儲存通知先照這樣落下，App 裡另外五個地方再跟著套用。",
+    study: {
+      title: "從真實物體量出來的 UI 動態",
+      finding: "橡皮球第一次落地保留 64% 的速度，第二次 73%，之後大約 78%。單一個彈性參數描述不了這件事，所以每種材質都用自己的影片擬合出 keyframes。要讀懂任意影片就難多了：在十支實拍影片上，讀取器大約只對一半，但讀錯的每一次都有跳出警告。",
+      figures: ["從 Creative Commons 影片量出的材質", "實拍影片讀對的次數，加入顏色追蹤與落地計時前後", "這些影片裡讀錯卻沒警告的次數"],
+    },
+    visuals: [
+      ["同一次落下，從影片到介面", "影片是用 Blender 算圖的球，彈跳數據來自真的那顆。右邊的通知走的是同一條曲線。"],
+      ["大約對一半，另一半會老實說", "十支實拍影片各點三次，比較讀取器學會追蹤顏色、計算落地時間前後的結果。"],
+      ["瀏覽器預設 ease 對上實測的球", "兩個通知同時落下，都是 900 毫秒。一個滑到停，另一個真的落地。"],
+    ],
+    chapters: [
+      ["第一次落地，損失最多。", [
+        "我從 Creative Commons 影片量了七樣東西：橡皮球、被拍的果凍、疊在大球上的小球、被推一下的氣球、掉落的書、節拍器和鋼彈簧。量球的時候，我替每一段飛行擬合重力拋物線，再一段一段比較。",
+        "撞得越重，損失的速度越多。只有一個彈性參數的 easing 每次都扣同樣比例，自然抓不到第一次落地掉了多少。書剛好相反：它完全不彈，只滑行落下距離的 13%，沉重感就是這樣來的。",
+        "### 影片回答不了的事",
+        "- **真實速度：** 果凍和雙球影片是慢動作，又沒標示幀率，所以只量得到形狀。\n- **太快的抖動：** 彈簧影片每秒 30 幀，量到的每秒 10.19 次，也可能是更快的抖動看起來變慢。\n- **沒收錄的：** 海綿、尺、旋轉的硬幣和水滴都量不出我信得過的數據，所以沒放進來。",
+      ]],
+      ["讀錯了，就要說出來。", [
+        "`film` 指令會追蹤你影片裡的物體、擬合動態，再存成一個小 JSON 檔，之後用起來跟內建材質一樣。我拿十支實拍影片各點三次來評分，第一版 30 次只對 7 次；加入顏色追蹤和落地計時後提高到 16 次。",
+        "只對一半，前提是你得知道是哪一半。有疑慮的讀數不會存檔，除非你強制要求，工具也會說明哪裡不對勁。實拍影片上讀錯的 14 次，全部都有警告。",
+        "我另外留了一組 Blender 算圖影片不拿來調校，因為每一幀的真實動態都已知。那組讀錯的 12 次裡，有一次沒被抓到：抖動快過影片幀率。我沒去修，因為一修就等於拿保留的測試集來調校。十支實拍影片已經用在調校上，換成新影片分數可能更低；果凍、鐘擺和彈簧目前還是常常失敗。",
+      ]],
+      ["給 agent 數字，不要給形容詞。", [
+        "Agent 透過 MCP server 或命令列挑材質、元件和時間長度，拿回來的 CSS keyframes 只動 `transform` 和 `opacity`，使用者要求減少動態時會自動關閉。頁面不必多裝任何函式庫。",
+        "每條曲線先取樣，再用 Ramer-Douglas-Peucker 精簡到最少的點，誤差維持在大約三分之一像素內。這個作品的卡片就是用工具的輸出做的：通知和球共用同一條曲線。",
+        "同一個套件也能用 Chromium 打開線上網頁，找出卡頓、造成版面位移或無視減少動態設定的動畫，再把修法寫成 prompt。",
+      ]],
+    ],
+    evidence: ["每種材質的影片出處", "影片讀取器的評分方式"],
   },
   poreia: {
     context: "個人產品設計與開發",
@@ -571,6 +609,17 @@ export const diagramZh: Record<string, string> = {
   "7.7 GB (45%) · 32 min": "7.7 GB（45%）· 32 分鐘",
   "6.4 GB (37%) · 2 h": "6.4 GB（37%）· 2 小時",
   "Overlap is trained twice and stored once (each block keeps its core).": "重疊區訓練兩次、只存一次（每塊只保留核心區域）。",
+
+  // physics-anything film-score
+  "30 readings: three clicks on each of ten real clips": "30 次讀取：十支實拍影片各點三次",
+  "First version": "第一版",
+  "Follows colour, times floor hits": "追蹤顏色、計算落地時間",
+  "7 right": "7 次正確",
+  "16 right": "16 次正確",
+  "23 wrong, all flagged": "23 次錯誤，全部有警告",
+  "14 wrong, all flagged": "14 次錯誤，全部有警告",
+  "The reader was tuned on these clips, so new footage may score lower.": "讀取器曾用這些影片調校，換成新影片分數可能更低。",
+  "Stacked bars of 30 readings on real clips. First version: 7 right, 23 wrong and all flagged. With colour following and floor-hit timing: 16 right, 14 wrong and all flagged.": "實拍影片 30 次讀取的堆疊長條圖。第一版：7 次正確，23 次錯誤且全部有警告。加入顏色追蹤與落地計時後：16 次正確，14 次錯誤且全部有警告。",
 
   // ppe-motion motion-architecture
   "On-premise workstation · 127.0.0.1 · Zero external network": "地端企業工作站 · 127.0.0.1 · 零對外連線",

@@ -44,6 +44,31 @@ function renderSvg(kind: DiagramKind, slug: string, t: Translate): { w: number; 
         ),
       };
 
+    case "film-score": {
+      const runs = [["First version", 7, "7 right", "23 wrong, all flagged"], ["Follows colour, times floor hits", 16, "16 right", "14 wrong, all flagged"]] as const;
+      const unit = 712 / 30;
+      return {
+        w: 760,
+        h: 262,
+        alt: t("Stacked bars of 30 readings on real clips. First version: 7 right, 23 wrong and all flagged. With colour following and floor-hit timing: 16 right, 14 wrong and all flagged."),
+        body: (
+          <>
+            <text className="td-chart-sub" x={24} y={30}>{t("30 readings: three clicks on each of ten real clips")}</text>
+            {runs.map(([name, right, good, bad], i) => (
+              <g key={name} transform={`translate(24 ${50 + i * 92})`}>
+                <text className="td-row-title" y={14}>{t(name)}</text>
+                <rect className="td-bar-pass" y={24} width={right * unit - 2} height={22} rx={3} />
+                <rect className="td-bar-muted" x={right * unit} y={24} width={(30 - right) * unit} height={22} rx={3} />
+                <text className="td-bar-val" y={63}>{t(good)}</text>
+                <text className="td-bar-label" x={right * unit} y={63}>{t(bad)}</text>
+              </g>
+            ))}
+            <text className="td-footnote" x={24} y={246}>{t("The reader was tuned on these clips, so new footage may score lower.")}</text>
+          </>
+        ),
+      };
+    }
+
     case "motion-architecture":
       return {
         w: 760,

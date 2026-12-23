@@ -40,9 +40,11 @@ export type PortfolioProject = {
 export const projectOrder = [
   "city-3d", "handpick",
   "poreia", "ppe-motion", "cloud",
-  "tartan-tickets", "companion", "splendor",
-  "algo-explorer", "simple-db", "petclinic-devops",
-  "333gle", "xv6", "cypress", "leetcode-clone", "cliphop",
+  "physics-anything", "companion",
+  "tartan-tickets", "splendor", "algo-explorer",
+  "simple-db", "petclinic-devops",
+  "333gle", "xv6", "cypress",
+  "leetcode-clone", "cliphop",
 ] as const;
 
 export const portfolioProjects = {
@@ -104,6 +106,70 @@ export const portfolioProjects = {
           "Coverage sets the ceiling on image quality too. Five of the six worst test views look over the outer edge of the block, where each point appears in a median of 15 or 16 training photos instead of 35. Training the block in one piece scored even lower on the worst view (15.1 vs 17.4 dB), confirming that thin camera coverage caused the blur rather than the block cuts.",
         ],
       },
+    ],
+  },
+  "physics-anything": {
+    slug: "physics-anything",
+    title: "physics-anything",
+    category: "Developer tool",
+    context: "Solo open-source project · MIT",
+    headline: "Film it. Measure it. Ship it as UI motion.",
+    summary:
+      "Ask a coding agent for a nice bounce and it guesses a curve. physics-anything gives it one measured from a real object on video, as plain CSS. I built the reader that follows an object through a clip, seven ready-made materials, and the website, command line, MCP server and agent skills that hand the motion over.",
+    cover: "/project-media/physics-anything/agent-poster.webp",
+    coverAlt: "The measured path of a bouncing rubber ball beside a “Changes saved” notice that lands with the same bounce",
+    accent: "#c8321f",
+    study: {
+      title: "UI motion, measured from real objects",
+      finding:
+        "A rubber ball keeps 64% of its speed on the first bounce, 73% on the second and about 78% after that. One bounciness setting cannot describe that, so each material ships as keyframes fitted to its own footage. Reading motion from any clip is harder: on ten real clips the reader was right about half the time, and it flagged every reading it got wrong.",
+      figures: [
+        { value: "7", label: "materials measured from Creative Commons footage" },
+        { value: "7 → 16 of 30", label: "correct readings on real clips, before and after following colour and timing floor hits" },
+        { value: "0 of 14", label: "wrong readings on those clips shown without a warning" },
+      ],
+    },
+    stack: ["TypeScript", "Node.js", "Model Context Protocol", "Playwright", "React", "Vite", "Zod", "Blender", "FFmpeg"],
+    sourceUrl: "https://github.com/Benjaminnnnnn/physics-anything",
+    demoUrl: "https://benjaminnnnnn.github.io/physics-anything/",
+    metrics: [
+      { value: "7", label: "materials measured from real footage" },
+      { value: "16 of 30", label: "correct readings on ten real clips, tuned on the same clips" },
+      { value: "0", label: "libraries to install: the output is plain CSS" },
+    ],
+    chapters: [
+      {
+        eyebrow: "01 / Measuring",
+        title: "The first bounce costs the most.",
+        body: [
+          "I measured seven things in Creative Commons clips: a rubber ball, slapped jelly, a small ball riding a big one, a nudged balloon, a dropped book, a metronome and a steel spring. For the ball I fitted a gravity arc to each flight and compared one with the next.",
+          "Hard hits cost it more than soft ones. An easing with a single bounciness setting loses the same share every time, so it misses how much the first landing takes. The book taught me the opposite lesson: it does not bounce at all, it slides 13% of its drop, and that is what makes it feel heavy.",
+          "### What the footage could not tell me",
+          "- **Real speed:** The jelly and ball-on-a-ball clips are slow motion with no stated frame rate, so only their shape is measured.\n- **Fast wobbles:** The spring clip runs at 30 frames a second. Its 10.19 wobbles a second could be a faster buzz that only looks slower.\n- **Left out:** Sponges, rulers, spinning coins and water drops never gave a reading I trusted, so they are not in the set.",
+        ],
+      },
+      {
+        eyebrow: "02 / Reading any clip",
+        title: "A wrong reading has to say so.",
+        body: [
+          "The `film` command follows an object in your own video, fits its motion and saves it as a small JSON file that works like a built-in material. I scored it with three clicks on each of ten real clips. The first version got 7 of 30 right. Following the object’s colour and timing its floor hits raised that to 16.",
+          "Half right is only useful if you know which half. A doubtful reading is not saved unless you force it, and the tool explains what looked wrong. All 14 wrong readings on the real clips carried a warning.",
+          "I also kept a set of Blender-rendered clips out of tuning, where the true motion is known in every frame. One of 12 wrong readings there slipped through unflagged: a shake too fast for the frame rate. I left it, because fixing it would have meant tuning on the held-back set. The ten real clips were used for tuning, so new footage may score lower. Jelly, pendulums and springs still fail often.",
+        ],
+      },
+      {
+        eyebrow: "03 / Handing it to an agent",
+        title: "Give the agent numbers, not adjectives.",
+        body: [
+          "An agent picks a material, a component and a length through the MCP server or the command line. It gets back CSS keyframes that only move `transform` and `opacity` and switch off for people who ask for reduced motion. There is no library to add to the page.",
+          "Each curve is sampled, then thinned with Ramer-Douglas-Peucker to the fewest points that stay within about a third of a pixel. The card for this project uses that output: the notice and the ball share one curve generated by the tool.",
+          "The same package can open a live page in Chromium, find motion that stutters, shifts the layout or ignores reduced motion, and write the fix as a prompt.",
+        ],
+      },
+    ],
+    evidence: [
+      { label: "Where each material comes from", href: "https://github.com/Benjaminnnnnn/physics-anything/blob/main/docs/materials-sources.md" },
+      { label: "How the clip reader is scored", href: "https://github.com/Benjaminnnnnn/physics-anything/blob/main/evals/film/README.md" },
     ],
   },
   poreia: {

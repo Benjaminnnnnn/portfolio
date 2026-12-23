@@ -32,6 +32,7 @@ const markdown = (blocks: readonly string[]) => blocks.map(block => block.starts
 const flagshipEssayVisuals: Partial<Record<PortfolioProjectSlug, readonly (readonly number[])[]>> = {
   "city-3d": [[0, 1], [2, 5, 3, 4], [6, 7, 8]],
   poreia: [[0], [1, 2], [3]],
+  "physics-anything": [[0], [1], [2]],
   "tartan-tickets": [[0, 1], [2], []],
   splendor: [[2], [0, 1], []],
 };
