@@ -34,7 +34,7 @@ node scripts/marketing/covers.mjs    # publish the reworked-UI covers
 | city-3d | Flights over the city block, Barn and garden; a sped-up upload | Rendered from the project's own viewer, stepped frame by frame on a virtual clock. The points half of the cover is the same model with splats capped at 2 px. Scenes: MatrixCity (CC BY-NC 4.0), Tanks and Temples Barn (CC BY 4.0), Mip-NeRF 360 garden |
 | Handpick | App Store screenshots | `Marketing/AppStore/final/01–03` in the handpick repo, phone crops; the cover sets two of them on one plate |
 | Splendor | Reworked home page; real four-player game | Local build of the repo; four browser sessions joined one lobby, board state set through the repo's test-state endpoint |
-| AlgoExplorer | Reworked explore page; A* run with the tutor panel | Local build, A* played to completion |
+| AlgoExplorer | Four lessons at double speed; a walkthrough; topic, lesson and problem pages | Recorded from https://algo-explorer.vercel.app in Chrome, stepped frame by frame on a virtual clock |
 | SimpleDB | `BufferPool.getPage` | Source excerpt from the repository, lines 75–91 |
 | PetClinic / DevOps | Grafana, SonarQube | Screenshots committed in the repo's `screenshots/`, bookmarks bar cropped out |
 | 333gle | Search results; `HttpServer.cc` accept loop | Existing capture; source excerpt from the repository |
@@ -59,7 +59,7 @@ default branch:
 
 | Repository | Patch | What changed |
 | --- | --- | --- |
-| algo-explorer | `docs/reworks/algo-explorer.patch` | Aurora dark theme, spotlight + meteor hero, glowing category cards, luminous pathfinding grid |
+| algo-explorer | `docs/reworks/algo-explorer.patch` | Aurora dark theme for version one; replaced by the 2026 rebuild, so the patch no longer applies |
 | splendor | `docs/reworks/splendor.patch` | Gold lamp hero with floating gem tokens, 3D hand of real card art, moving-border CTA |
 | leetcode-clone | `docs/reworks/leetcode-clone.patch` | Background-beams hero, difficulty bento, topic marquee, pill difficulty rows, offline problem fallback |
 | cypress | `docs/reworks/cypress.patch` | Hero highlight with cursor-lit dot grid, honest feature list, scroll-flattening 3D product frame |

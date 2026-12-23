@@ -286,13 +286,13 @@ function renderSvg(kind: DiagramKind, slug: string, t: Translate): { w: number; 
       return {
         w: 800,
         h: 304,
-        alt: t("AlgoExplorer shared state architecture: pure generators emit a typed Frame stream driving both the interactive canvas/pseudocode view and the context-aware Gemini/OpenAI tutor."),
+        alt: t("How AlgoExplorer plays a lesson: the algorithm runs once and records every step, then the picture, code and AI tutor all read the step on screen."),
         body: (
           <>
-            <Node x={14} y={120} w={178} h={60} icon="code" title={t("Pure generators")} sub={t("19 algorithms · 6 shapes")} />
+            <Node x={14} y={120} w={178} h={60} icon="code" title={t("Lesson code")} sub={t("One file per topic")} />
             <Flow p={[[192, 150], [224, 150]]} tone="primary" />
 
-            <Zone x={226} y={20} w={252} h={264} label={t("Typed Frame Stream")} tone="blue" />
+            <Zone x={226} y={20} w={252} h={264} label={t("Recorded steps")} tone="blue" />
             {[0, 1, 2].map((idx) => {
               const gx = 244 + idx * 76;
               const active = idx === 1;
@@ -316,23 +316,23 @@ function renderSvg(kind: DiagramKind, slug: string, t: Translate): { w: number; 
                     );
                   })}
                   <text className="td-frame-lbl" x={33} y={65} textAnchor="middle">
-                    {t("Frame")} {idx + 1}
+                    {t("Step")} {idx + 1}
                   </text>
                 </g>
               );
             })}
 
             <Flow p={[[352, 128], [352, 162]]} tone="primary" />
-            <Node x={244} y={164} w={216} h={54} icon="layers" title={t("Active Frame")} sub={t("State · Frontier · Code line")} tone="primary" />
+            <Node x={244} y={164} w={216} h={54} icon="layers" title={t("Step on screen")} sub={t("State · Caption · Code line")} tone="primary" />
             <text className="td-footnote" x={352} y={258} textAnchor="middle">
-              {t("Single discriminated union")}
+              {t("Go back by picking an earlier step")}
             </text>
 
             <Flow p={[[478, 114], [508, 114], [508, 82], [538, 82]]} tone="primary" label={t("render")} labelAt={[508, 72]} />
             <Flow p={[[478, 192], [508, 192], [508, 214], [538, 214]]} tone="success" label={t("context")} labelAt={[508, 232]} />
 
-            <Node x={540} y={52} w={246} h={60} icon="grid" title={t("Canvas + Pseudocode")} sub={t("Pause · Step · Replay")} />
-            <Node x={540} y={184} w={246} h={60} icon="spark" title={t("AI Tutor (Gemini / OpenAI)")} sub={t("Active frame + learner question")} tone="success" />
+            <Node x={540} y={52} w={246} h={60} icon="grid" title={t("Picture + code")} sub={t("Shapes glide between steps")} />
+            <Node x={540} y={184} w={246} h={60} icon="spark" title={t("AI tutor")} sub={t("This step + your question")} tone="success" />
           </>
         ),
       };

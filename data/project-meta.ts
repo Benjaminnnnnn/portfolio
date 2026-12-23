@@ -19,7 +19,7 @@ export const projectMeta: Record<PortfolioProjectSlug, ProjectMeta> = {
   cloud: { years: "2026", kind: "Systems", specimen: "Services used across the seven projects" },
   handpick: { years: "2026", kind: "iOS app", specimen: "Photos from Handpick's CC0 demo library" },
   splendor: { years: "2025–2026", kind: "Team project", specimen: "Card and noble art from the game's repository" },
-  "algo-explorer": { years: "2025–2026", kind: "Web app", specimen: "A* grid redrawn from a recorded run" },
+  "algo-explorer": { years: "2025–2026", kind: "Web app", specimen: "Four lessons recorded from the live site at double speed" },
   "simple-db": { years: "2023", kind: "Systems", specimen: "BufferPool.getPage, from the repository" },
   "petclinic-devops": { years: "2026", kind: "DevOps", specimen: "Jenkins health in Grafana, captured from the running pipeline" },
   "333gle": { years: "2023", kind: "Systems", specimen: "Wordmark cropped from the search page capture" },
