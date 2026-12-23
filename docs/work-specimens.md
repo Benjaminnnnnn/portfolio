@@ -34,7 +34,7 @@ node scripts/marketing/covers.mjs    # publish the reworked-UI covers
 | city-3d | Flights over the city block, Barn and garden; a sped-up upload | Rendered from the project's own viewer, stepped frame by frame on a virtual clock. The points half of the cover is the same model with splats capped at 2 px. Scenes: MatrixCity (CC BY-NC 4.0), Tanks and Temples Barn (CC BY 4.0), Mip-NeRF 360 garden |
 | Handpick | App Store screenshots | `Marketing/AppStore/final/01–03` in the handpick repo, phone crops; the cover sets two of them on one plate |
 | Splendor | Reworked home page; real four-player game | Local build of the repo; four browser sessions joined one lobby, board state set through the repo's test-state endpoint |
-| AlgoExplorer | Reworked explore page; A* run with the tutor panel | Local build, A* played to completion |
+| AlgoExplorer | Four lessons at double speed; a walkthrough; topic, lesson and problem pages | Recorded from https://algo-explorer.vercel.app in Chrome, stepped frame by frame on a virtual clock |
 | SimpleDB | `BufferPool.getPage` | Source excerpt from the repository, lines 75–91 |
 | PetClinic / DevOps | Grafana, SonarQube | Screenshots committed in the repo's `screenshots/`, bookmarks bar cropped out |
 | 333gle | Search results; `HttpServer.cc` accept loop | Existing capture; source excerpt from the repository |
@@ -43,7 +43,7 @@ node scripts/marketing/covers.mjs    # publish the reworked-UI covers
 | Poreia | Three days in Kyoto | Local production build recorded in Chrome at 1440×900 with map loading pauses trimmed. The sample is hand-authored. The itinerary, map, move and budget controls run in the app. Stills at 390×844 show mobile layouts. Map © OpenStreetMap contributors. Unsplash photo sources in `public/project-media/poreia/credits.txt`. |
 | physics-anything | The tracked rubber ball; the live page | The clip is the Blender render from the project (`assets/source/ball-rendered.webm`) with the measured path drawn over it by its `scripts/readme-media.mjs` stage. The case study embeds the live GitHub Pages site |
 | Tartan Tickets | Events page with the Scotty panel | Prebuilt frontend bundle served locally with no backend, so the event list is empty |
-| Companion | The web demo’s reading nook through the seasons | Recorded from a local build of the redesigned web app at 1440×900, cycling winter, spring, summer and autumn at sunset with the room’s controls hidden. The nook is modelled in Blender; the keepsakes are image-model renders made into reliefs. The case study’s tour and stills come from the same local build. |
+| Companion | A walk through the web demo’s 3D home; its lamps; a tour; the reading nook through the seasons | The home, lamps and tour are recorded from https://companion-eight-zeta.vercel.app in Chrome at 1280×800, stepped frame by frame on a virtual clock, with the controls hidden in the first two. The house is modelled in Blender with Poly Haven CC0 models and textures. The reading nook clip and the scan and stages stills come from an earlier local build; the keepsakes are image-model renders made into reliefs. |
 | MotionSense | Synchronized 3D playback of a deep squat with and without the G1 | Recorded from the app on subject S4. See public/project-media/motion-sense-credits.txt |
 
 For a local Poreia preview, set `NEXT_PUBLIC_POREIA_URL` to the app’s full `/demo` URL when building the portfolio. Without it, the live link opens the hosted Kyoto sample at `/demo`. Deploy the Poreia app update before publishing the case study.
@@ -59,7 +59,7 @@ default branch:
 
 | Repository | Patch | What changed |
 | --- | --- | --- |
-| algo-explorer | `docs/reworks/algo-explorer.patch` | Aurora dark theme, spotlight + meteor hero, glowing category cards, luminous pathfinding grid |
+| algo-explorer | `docs/reworks/algo-explorer.patch` | Aurora dark theme for version one; replaced by the 2026 rebuild, so the patch no longer applies |
 | splendor | `docs/reworks/splendor.patch` | Gold lamp hero with floating gem tokens, 3D hand of real card art, moving-border CTA |
 | leetcode-clone | `docs/reworks/leetcode-clone.patch` | Background-beams hero, difficulty bento, topic marquee, pill difficulty rows, offline problem fallback |
 | cypress | `docs/reworks/cypress.patch` | Hero highlight with cursor-lit dot grid, honest feature list, scroll-flattening 3D product frame |

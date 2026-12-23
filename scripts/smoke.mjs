@@ -52,7 +52,7 @@ for (const route of routes) {
     } else if (route === "/companion") {
       assert.equal(await page.locator(".study-post-section").count(), 5, "Companion reads as a post");
       assert.equal(await page.locator(".study-hero video").count(), 1, "Companion leads with the landing page tour");
-      assert.equal(await page.locator(".study-post video").count(), 1, "the room plays through the seasons");
+      assert.equal(await page.locator(".study-post video").count(), 2, "the home and the reading nook both play");
     } else if (["/city-3d", "/poreia", "/tartan-tickets", "/splendor"].includes(route)) {
       assert.equal(await page.locator(".study-post-section").count(), 3, `${route} reads as an essay`);
     } else assert.equal(await page.locator(".study-chapter").count(), route === "/cloud" ? 7 : 3, `${route} is missing case-study chapters`);

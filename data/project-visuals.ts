@@ -26,9 +26,9 @@ export const projectScopeNotes: Partial<Record<GallerySlug, string>> = {
   "ppe-motion": "Built by our CMU MSE practicum team for MSA Safety as an on-premise enterprise workstation app. Screens show real test trials with pseudonymous subject codes; the source is private.",
   "physics-anything": "Built solo, with commits written alongside coding agents. Material clips belong to their authors and are credited in the repository; only the measured points are included.",
   "tartan-tickets": "Four-person CMU Quality Management team on a course starter codebase (private repo). I owned Scotty's refund tool, session auth middleware, `@tartan/shared`, Prometheus/Grafana alerts, Playwright CUJs, and k6 load tests.",
-  companion: "Six-person team hackathon MVP at PicCollage Innofest 2026 (Top 3 of 31 projects). Marketing keepsake renders are image-model visuals; the repository is private.",
+  companion: "Six-person team hackathon MVP at PicCollage Innofest 2026 (Top 3 of 31 projects). I rebuilt the web landing page afterwards, alongside a coding agent. Marketing keepsake renders are image-model visuals, the house uses Poly Haven models and textures (CC0), and the repository is private.",
   splendor: "Four-person CMU QA team project. The repo explicitly credits AI assistance for UI, art, initial scaffolding, and docs; I owned the Achievements subsystem, shared Playwright fixtures, CI, and AI-override tests.",
-  "algo-explorer": "Built solo with React, TypeScript, Gemini, and OpenAI. Automated generator tests and checked tutor eval examples remain open on the roadmap.",
+  "algo-explorer": "Built solo, with the 2026 rebuild written alongside a coding agent. Lessons follow well-known LeetCode problems, which link out to LeetCode. The AI tutor's explanations haven't been formally evaluated.",
   "simple-db": "Database internals coursework on a Java teaching framework. Course JUnit tests live in the repo and were not rerun for this page.",
   "petclinic-devops": "CMU 17-636 DevOps extension around open-source Spring PetClinic. Archived captures show separate pipeline runs against the documented dev-container + Vagrant VM setup.",
   "333gle": "UW CSE 333 systems programming coursework built with course-provided scaffolding and static indexing libraries.",
@@ -72,7 +72,7 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "Write-ahead state and reconciliation on failure", wide: true, diagram: "refund-recovery", caption: "The DB commits refund_pending before calling TartanPay with an idempotency key; a reconciliation sweep resolves any stuck order instead of guessing." },
   ],
   companion: [
-    { title: "One object, before the whole shelf", capture: "/project-media/companion/companion-hero.webp", caption: "Opening screen of the web demo: one keepsake resolves into focus while the rest of the collection orbits behind it." },
+    { title: "A home you can walk through, lit without a single live light", video: "/project-media/companion/home-light", caption: "The living room from day to night, then each lamp switched off and on. Every change is a new mix of the same baked layers." },
     { title: "A reading nook that shifts with the seasons", video: "/project-media/specimens/companion-room", caption: "The Blender reading nook lit across winter, spring, summer, and autumn sunsets." },
     { title: "Instant browser scanning without inventing a fake back", capture: "/project-media/companion/companion-scan.webp", caption: "On-device cutout extruded via silhouette distance field: fast, private, and honest about what the camera actually saw." },
     { title: "Showing the scan loop in three beats", capture: "/project-media/companion/companion-stages.webp", caption: "Dithered capture, shaping orb, and finished keepsake (marketing renders created for the landing layout)." },
@@ -84,9 +84,9 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "Domain commands guard every mutation", wide: true, diagram: "rules", caption: "Every player action passes through a GameCommand before mutating shared state, making rules testable without sockets." },
   ],
   "algo-explorer": [
-    { title: "Every step is a typed frame", crop: { x: 12, y: 35, width: 48, height: 54 }, caption: "Completed A* path on the grid: start, goal, walls, visited frontier, and reconstructed path are all driven by a pure GridFrame snapshot." },
-    { title: "Ask about the exact frame on screen", crop: { x: 73, y: 7, width: 27, height: 93 }, caption: "The resizable tutor panel sits right beside the paused grid so learners never have to copy-paste state into a separate chat window." },
-    { title: "Shared state feeds both UI and tutor", diagram: "frames", caption: "The active frame's algorithm, state snapshot, and question are packaged into the system prompt for either Gemini or OpenAI." },
+    { title: "Topics in the order you'd study them", capture: "/project-media/algo-explorer/algo-topics.webp", caption: "Seven steps, from recursion and sorting to dynamic programming. Every card is a still from its lesson and plays when you hover over it." },
+    { title: "One recorded run drives everything on screen", diagram: "frames", caption: "The algorithm runs once and saves each step. The picture, caption, code line and tutor all read the step you're on, so they can't disagree." },
+    { title: "From understanding it to practising it", capture: "/project-media/algo-explorer/algo-problems.webp", caption: "111 LeetCode problems grouped by pattern, each with a one-line clue for when to use it. Blue ones have a lesson, and ticks are saved in the browser." },
   ],
   cloud: [
     { title: "Autoscaling on AWS", arch: "autoscale", caption: "Replacing low-signal CPU alarms (<12% at peak) with request-count-per-target alarms and an 1,800 s cooldown kept instance hours under budget." },

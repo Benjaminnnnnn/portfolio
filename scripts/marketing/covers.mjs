@@ -4,7 +4,6 @@ import sharp from "sharp";
 const SRC = new URL("./captures/", import.meta.url).pathname;
 const OUT = new URL("../../public/project-media/", import.meta.url).pathname;
 const covers = {
-  "algo-v2": "algo-tutor",
   "splendor-v2": "splendor-board",
   "leetcode-v2": "leetcode-workspace",
   "cypress-v2": "cypress-home",

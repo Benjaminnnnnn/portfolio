@@ -25,7 +25,7 @@ export const projectLinesZh: Partial<Record<PortfolioProjectSlug, string>> = {
   "ppe-motion": "穿上裝備，會改變消防員的動作嗎？",
   splendor: "介面靠 AI 加速，規則靠五層測試把關。",
   "algo-explorer": "停在看不懂的那一步，直接問。",
-  companion: "拍下紀念物，擺上你的 3D 書桌。",
+  companion: "拍下紀念物，在 3D 裡給它一個家。",
   "tartan-tickets": "能動到錢的助理，就當成不可信的客戶端。",
   cloud: "七套雲端系統，和各自踩過的坑。",
   "petclinic-devops": "Jenkins 活著，建置卻一直失敗。",
@@ -301,21 +301,22 @@ export const projectsZh: Record<PortfolioProjectSlug, ProjectZh> = {
   },
   companion: {
     context: "PicCollage Innofest 2026 黑客松 MVP · 六人團隊 · 31 組前 3 名",
-    summary: "在 PicCollage Innofest 2026 和五位隊友一起打造的黑客松 MVP，從 31 組參賽作品裡拿下前 3 名。Companion 能把實體物品的照片變成 3D 紀念物，不只可以在手機上旋轉、放上主畫面小工具，還能擺進會跟著四季變換光影的 3D 閱讀角落。我負責後端 API 與影像轉 3D 管線、iOS 小工具與 GLB 渲染，以及 Next.js + React Three Fiber 網頁互動 demo。",
-    coverAlt: "Companion 的閱讀角落，窗外是下雪的夕陽，書桌上擺著紀念物",
-    scope: "六人團隊在 PicCollage Innofest 2026 打造的黑客松 MVP（31 組前 3 名）。首頁行銷展示物是影像模型渲染圖；儲存庫不公開。",
-    specimen: "網頁 demo 的閱讀角落",
-    screen: "網頁互動 demo 導覽：單件紀念物首屏、四季變換的 Blender 閱讀角落、瀏覽器本機掃描，以及從照片到紀念物的流程。",
+    summary: "在 PicCollage Innofest 2026 和五位隊友一起打造的黑客松 MVP，從 31 組參賽作品裡拿下前 3 名。Companion 能把實體物品的照片變成 3D 紀念物，不只可以在手機上旋轉、放上主畫面小工具，還能擺進會跟著四季變換光影的 3D 閱讀角落。我負責後端 API 與影像轉 3D 管線、iOS 小工具與 GLB 渲染，以及網頁互動 demo。現在 demo 一打開，就是一棟可以走進去逛的 3D 房子。",
+    coverAlt: "雪地裡一棟剖開的房子，天色將暗，屋裡的燈全亮著",
+    scope: "六人團隊在 PicCollage Innofest 2026 打造的黑客松 MVP（31 組前 3 名）。網頁首頁是賽後由我與 coding agent 協作重做的。首頁行銷展示物是影像模型渲染圖，房子使用 Poly Haven 的 CC0 模型與材質；儲存庫不公開。",
+    specimen: "走進網頁 demo 的 3D 房子",
+    screen: "正式網站的 demo 導覽：走進房子、關掉檯燈、拿起奶奶的馬克杯，再到閱讀角落看四季變換，最後看一張照片怎麼變成紀念物。",
     visuals: [
-      ["先看一件東西，再看整面收藏架", "網頁 demo 首屏：單一件紀念物先清晰成形，其他已經收藏的物件在背後環繞旋轉。"],
+      ["可以走進去逛的家，卻沒有一盞即時燈光", "客廳從白天到夜晚，再把燈一盞盞關掉、打開。每次變化都只是把同一組烘焙好的光重新混合。"],
       ["會跟著四季換光的閱讀角落", "用 Blender 建好的書桌角落，依序走過冬、春、夏、秋四個季節的夕陽。"],
       ["在瀏覽器裡立刻掃描，不亂掰背面", "本機去背再依輪廓距離場推出雙面浮雕，速度快、照片不出裝置，也不會硬生沒拍過的背面細節。"],
       ["三個節奏看懂掃描流程", "抖色照片、成形光球到完成的紀念物（為首頁版面製作的視覺渲染圖）。"],
       ["iOS 轉檔管線與 Clean Architecture API", "透過 Wavespeed 叫 Meshy 6 拿回 GLB，API 轉成 USDZ 一次後就快取起來，讓 iOS 重複載入不用重轉。"],
     ],
     chapters: [
-      ["先看一件東西，再看整面收藏架", [
-        "黑客松評審時間很短，我們不想用一整段字解釋什麼是 3D 重建。首頁一進來只放一件紀念物，看著它從粗像素慢慢解析清楚，其他收藏品則安靜地在後方圓環上緩緩繞轉，滑鼠一拖就能跟著轉。",
+      ["可以走進去逛的家，卻沒有一盞即時燈光", [
+        "黑客松結束後，我把首頁開場換成一棟用 Blender 建模、蓋在雪地裡的剖面房子。往下捲就會走進客廳、廚房和臥室，屋裡有五件紀念物，拿起來就能讀到它們的故事。",
+        "每盞燈都有開關，但沒有任何即時光源。我用 Blender 腳本把日光和每組燈具分別烘焙成獨立的圖層，再由 shader 疊加，所以不管什麼時段、開哪幾盞燈，都共用同一組檔案。代價是下載量：3D 畫面出現前要先載入約 8 MB，等待時會先顯示一張靜態圖。目前還沒在實體手機上測試過。",
       ]],
       ["會跟著四季換光的閱讀角落", [
         "為了讓掃好的小物有個歸屬感，我用 Blender 和 React Three Fiber 做了一個能互動的閱讀角落，配齊春夏秋冬與不同時段的光照：冬天窗外飄雪，春天窗外開花，每個紀念物都能直接擺上書桌和書架隨意移動。",
@@ -413,26 +414,28 @@ export const projectsZh: Record<PortfolioProjectSlug, ProjectZh> = {
   },
   "algo-explorer": {
     context: "個人產品實作",
-    summary: "多數演算法視覺化工具像在播影片，多數 AI 聊天機器人又只能猜你現在看到哪一步。我做 AlgoExplorer 就是為了讓兩邊共用同一份狀態：19 種演算法、6 種資料結構畫面全靠有型別的影格驅動，你可以一格一格倒退看，同時把眼前這張影格直接丟給 AI 家教發問。",
-    coverAlt: "改版後的 AlgoExplorer：深色網格上發光的 A* 完整路徑，旁邊是 AI 家教面板",
-    scope: "個人使用 React、TypeScript、Gemini 與 OpenAI 打造。19 個演算法產生器的自動化測試和家教回答評測集仍在 roadmap 上。",
-    specimen: "依照錄下的執行過程重繪的 A* 網格",
-    screen: "改版後的深色工作區，A* 執行完畢：左邊暫停的網格影格會直接送進右邊的 AI 家教面板。",
+    summary: "這個面試準備網站不用長篇大論解釋演算法，而是直接演給你看。26 種資料結構與常考題型都能一步一步播放，正在執行的那行 Python 會在畫面旁邊同步亮起。你可以往回拉、換成自己的輸入，看懂之後再照著讀書順序練 111 題 LeetCode。",
+    coverAlt: "AlgoExplorer 課程畫面：三條排序好的鏈結串列正在合併成一條，旁邊亮著目前執行的 Python 程式碼",
+    scope: "個人專案，2026 年的重寫版與 coding agent 協作完成。課程取材自常見的 LeetCode 題目，並附上原題連結。AI 家教的解釋品質還沒有正式評測過。",
+    specimen: "從正式網站錄下的四堂課，兩倍速播放",
+    screen: "播放「Container With Most Water」、往回退幾步，再換成自己的數字重跑。程式碼、圖和說明永遠停在同一步，練完的題目可以在清單上打勾。",
     visuals: [
-      ["每一步都是一張有型別的 Frame", "A* 跑完的網格：起點、終點、牆壁、探索邊界和回溯路徑，全由純函數產生的 `GridFrame` 驅動。"],
-      ["盯著畫面直接問，不用複製貼上", "可調寬度的家教面板就靠在暫停的網格旁邊，不用跳出去自己描述走到哪一步。"],
-      ["前端和 AI 吃同一份狀態", "目前演算法名稱、這張影格的狀態和你的問題會一起包進 system prompt，送到 Gemini 或 OpenAI。"],
+      ["照著讀書順序排好的主題", "分成七個階段，從遞迴、排序一路到動態規劃。每張卡片都是課程裡的一格畫面，滑鼠移上去就會播放。"],
+      ["整個畫面都來自同一次執行紀錄", "演算法只跑一次，每一步都存下來。圖、說明、程式碼行和家教讀的都是你目前停的那一步，不會各說各話。"],
+      ["看懂之後，接著練題", "111 題 LeetCode 依題型分組，每組都用一句話提示什麼時候該用。藍色題目有動畫課程，打勾紀錄存在瀏覽器裡。"],
     ],
     chapters: [
-      ["把演算法執行過程做成純函數影格串流。", [
-        "如果用 `setTimeout` 硬寫動畫，想單步倒退或同步虛擬碼行號很快就會亂成一團。我把 19 種演算法全寫成純產生器，吐出一串 discriminated-union `Frame` 陣列（`ArrayFrame`、`GridFrame`、`GraphFrame`、`IntervalFrame`、`LinkedListFrame`、`TrieFrame`），每張影格自帶資料結構快照、指標或佇列狀態、白話說明和對應的虛擬碼行號。",
-        "寫純產生器也順手抓出一個很隱蔽的 JavaScript 陷阱：Dijkstra 網格裡原本寫 `grid[nr][nc].distance || Infinity`，結果起點距離是 `0`、剛好被當成 falsy 變成無限大，害起點重複被塞回 priority queue；後來加上 visited 集合並改成 `??` 才解掉。",
+      ["先把演算法跑完，再來畫圖。", [
+        "每堂課都是一個檔案，裡面只有單純的函式：`run(input)` 把演算法從頭跑完，並把每一步存成資料；`caption` 用幾個字說明發生了什麼；`draw` 把某一步變成一組圖形。暫停、拖拉進度、倒退，其實都只是換一步來看，所以每堂課都不用另外寫動畫。",
+        "每個圖形都有自己的 key。下一步如果出現同一個 key，小型 SVG 渲染器就會讓它從目前的位置滑到新位置，就算上一段動畫還沒播完也沒問題。執行時只依賴 React，全部 JavaScript 壓縮後約 100 KB。",
       ]],
-      ["把眼前的影格交給家教，而不是空白對話框。", [
-        "在 A* 或 Bellman-Ford 走到一半按暫停、問「為什麼這一步選這個點」時，前端會把目前演算法名稱和這張影格的狀態直接塞進 system prompt，再串流呼叫 Gemini 或後端的 OpenAI 端點（`/api/chatgpt`），搭配 `Cmd+K` 指令面板快速切換不同演算法。",
+      ["教錯比不教更糟。", [
+        "測試會用最簡單的慢方法把每一題再解一次，每個主題用 60 組隨機輸入比對答案。另外也會在三種螢幕尺寸下畫出每一步，只要缺值、程式碼行號不對，或兩個圖形用了同一個 key，就算失敗。",
+        "這套測試真的抓到一個 bug。「Merge k Sorted Lists」把所有串列放在同一個長陣列裡，某條串列用完時，它的標記剛好落在下一條的第一個節點上，程式就誤認成已經結束的那條，結果有些節點被合併了兩次。",
       ]],
-      ["還缺什麼還沒補完。", [
-        "視覺化和雙模型家教都已經能順跑，但 19 個影格產生器的單元測試，以及拿標準題驗證家教解釋對不對的評測集，目前還留在 README 的待辦清單上。",
+      ["第一版解釋得太多了。", [
+        "第一版有 19 種演算法、深色儀表板，還有塞滿文字的聊天面板。後來我照大家實際準備面試的方式重做：七個讀書階段、每種題型一句提示、必練題篩選，以及存在瀏覽器裡的打勾紀錄。A*、氣泡排序這類面試很少考的演算法就拿掉了。",
+        "重寫時也補上一個安全漏洞。舊的家教端點會把任何網站送來的請求，用我的金鑰原封不動轉給 OpenAI。新版把模型、指示和回答長度都固定在伺服器端，而且只接受從網站本身送出的簡短提問。目前還沒有針對個別訪客限流，也還沒量測過家教解釋的正確率。",
       ]],
     ],
   },
@@ -690,19 +693,19 @@ export const diagramZh: Record<string, string> = {
   "Reject invalid move": "退回不合法動作",
 
   // algo-explorer frames
-  "Pure generators": "純函數產生器",
-  "19 algorithms · 6 shapes": "19 種演算法 · 6 種資料結構",
-  "Typed Frame Stream": "有型別的影格串流",
-  Frame: "影格",
-  "Active Frame": "目前影格",
-  "State · Frontier · Code line": "狀態 · 邊界 · 虛擬碼行號",
-  "Single discriminated union": "單一 discriminated union 型別",
+  "Lesson code": "課程程式",
+  "One file per topic": "每個主題一個檔案",
+  "Recorded steps": "錄下的每一步",
+  Step: "步驟",
+  "Step on screen": "目前這一步",
+  "State · Caption · Code line": "狀態 · 說明 · 程式碼行",
+  "Go back by picking an earlier step": "選前一步就能倒退",
   render: "渲染",
   context: "脈絡",
-  "Canvas + Pseudocode": "畫布＋虛擬碼",
-  "Pause · Step · Replay": "暫停 · 單步 · 重播",
-  "AI Tutor (Gemini / OpenAI)": "AI 家教（Gemini / OpenAI）",
-  "Active frame + learner question": "目前影格＋學習者提問",
+  "Picture + code": "圖＋程式碼",
+  "Shapes glide between steps": "圖形在步驟之間滑動",
+  "AI tutor": "AI 家教",
+  "This step + your question": "這一步＋你的問題",
 
   // simple-db buffer, transactions, operators
   "Query operator": "查詢運算子",
