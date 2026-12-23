@@ -165,3 +165,29 @@ html[data-cards] .work-fade { opacity: 1; }
 }
 
 .study-poreia .study-image-full .study-crop { max-width: 255px; border-radius: 12px; }
+
+/* A card being made: frame, light, artwork, caption (see useProjectReveal). */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+[data-reveal] .project-media { box-shadow: inset 0 0 0 1px var(--line); }
+[data-reveal] .project-media::before { content: attr(data-size); position: absolute; top: 16px; left: 20px; font: 11px/1 "mono", monospace; color: var(--label-2); }
+[data-reveal] .project-media::after { content: ""; position: absolute; inset: 0; z-index: 2; padding: 2px; border-radius: inherit; opacity: 0; pointer-events: none;
+  background: conic-gradient(from var(--sweep), #0000 62%, var(--card-accent) 92%, color-mix(in srgb, var(--card-accent) 35%, #fff) 99%, #0000);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+[data-reveal="wait"] :is(.project-media::before, .project-artwork, .project-description) { opacity: 0; }
+[data-reveal="wait"] .project-media::before { opacity: 0; }
+[data-reveal="draw"] .project-media::before { animation: card-size 1s ease-out both; }
+[data-reveal="draw"] .project-media::after { animation: card-sweep 1.15s cubic-bezier(.45, 0, .3, 1) both; }
+[data-reveal="draw"] .project-artwork { animation: card-develop .6s .75s cubic-bezier(.22, 1, .36, 1) both; }
+[data-reveal="draw"] .project-description { animation: card-caption .5s .95s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes card-size { 0%, 100% { opacity: 0; } 20%, 70% { opacity: 1; } }
+@keyframes card-sweep { 0% { --sweep: 200deg; opacity: 0; } 15%, 75% { opacity: 1; } 100% { --sweep: 640deg; opacity: 0; } }
+@keyframes card-develop { from { opacity: 0; scale: 1.04; } }
+@keyframes card-caption { from { opacity: 0; translate: 0 6px; } }
+
+/* Essays: text and the lead image keep the 760px column, so the image fits the first screen; later figures run on into the empty right side. */
+@media (min-width: 1201px) {
+  .study-post-page { --figure: min(1100px, calc(50vw + 380px - var(--page-gutter, 64px))); }
+  .study-post-page :is(.study-screen-spread, .study-post .study-visual, .study-post-pair) { width: var(--figure); }
+  .study-post-page .study-post-pair .study-visual { width: auto; }
+  .study-post-page .study-visual > figcaption { max-width: 760px; }
+}

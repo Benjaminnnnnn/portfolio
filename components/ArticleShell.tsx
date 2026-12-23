@@ -12,6 +12,7 @@ import { HandpickStudy } from "./HandpickStudy";
 import { Compare } from "./Compare";
 import { CityFigure } from "./CityFigure";
 import { CloudArchitecture } from "./CloudArchitecture";
+import { DiagramMotion } from "./DiagramMotion";
 import { LoopVideo } from "./LoopVideo";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { ProjectDiagram } from "./ProjectDiagram";
@@ -79,6 +80,7 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
   return (
     <LocaleProvider><div className={`article-root study-art-directed study-${slug} study-layout-${art.layout}${essay ? " study-post-page" : ""}`} style={{ "--project-accent": art.accent, "--study-paper": art.paper, "--study-ink": art.ink, "--study-contrast": art.contrast } as CSSProperties}>
       <SiteChrome />
+      <DiagramMotion />
       {toc && <StudyToc items={toc} />}
       <main className="article-scroll no-scrollbar">
         <article className="article-shell">

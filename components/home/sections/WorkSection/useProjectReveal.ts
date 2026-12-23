@@ -1,36 +1,37 @@
 "use client";
 
-import type { RefObject } from "react";
-import { gsap, useGSAP } from "../../../animation/gsap";
+import { useEffect, type RefObject } from "react";
 
-export function useProjectReveal(
-  section: RefObject<HTMLElement | null>,
-  grid: RefObject<HTMLDivElement | null>,
-) {
-  useGSAP(
-    () => {
-      const trigger = grid.current;
-      const scroller = section.current?.closest<HTMLElement>("#home-scroll");
-      if (!trigger || !scroller) return;
-
-      const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-project-card]", {
-          y: 42,
-          autoAlpha: 0,
-          duration: 0.7,
-          stagger: 0.06,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger,
-            scroller,
-            start: "top 78%",
-            once: true,
-          },
-        });
+// Each card is made as you reach it: an empty frame, a light around its edge, then the
+// artwork, then its hover gesture once (touch screens have no other way to see it).
+// The steps are timed in work.css under [data-reveal].
+export function useProjectReveal(section: RefObject<HTMLElement | null>, grid: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const root = section.current?.closest<HTMLElement>("#home-scroll");
+    if (!grid.current || !root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = [...grid.current.querySelectorAll<HTMLElement>("[data-project-card]")];
+    const timers: number[] = [];
+    const later = (run: () => void, ms: number) => timers.push(window.setTimeout(run, ms));
+    for (const card of cards) {
+      const media = card.querySelector<HTMLElement>(".project-media")!;
+      media.dataset.size = `${media.offsetWidth} × ${media.offsetHeight}`;
+      card.dataset.reveal = "wait";
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach(({ target }, i) => {
+        const card = target as HTMLElement;
+        const media = card.querySelector(".project-media")!;
+        observer.unobserve(card);
+        later(() => { card.dataset.reveal = "draw"; }, i * 140);
+        later(() => media.classList.add("is-playing"), i * 140 + 1500);
+        later(() => { delete card.dataset.reveal; media.classList.remove("is-playing"); }, i * 140 + 3400);
       });
-      return () => media.revert();
-    },
-    { scope: section },
-  );
+    }, { root, threshold: .3 });
+    cards.forEach((card) => observer.observe(card));
+    return () => {
+      observer.disconnect();
+      timers.forEach(clearTimeout);
+      for (const card of cards) delete card.dataset.reveal;
+    };
+  }, [section, grid]);
 }
