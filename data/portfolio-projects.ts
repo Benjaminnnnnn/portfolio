@@ -285,11 +285,11 @@ export const portfolioProjects = {
     title: "Companion",
     category: "3D collectibles app",
     context: "PicCollage Innofest 2026 hackathon MVP · six-person team · Top 3 of 31",
-    headline: "Photograph a keepsake. Put it on your 3D desk.",
+    headline: "Photograph a keepsake. Give it a home in 3D.",
     summary:
-      "Built on a six-person team for PicCollage Innofest 2026, where it placed Top 3 out of 31 projects. Companion turns a photo of a real object into a 3D collectible you can spin, keep on a home-screen widget, and place inside a seasonal 3D reading nook. I built the backend API and image-to-3D pipeline, the iOS widgets and GLB rendering, and the interactive Next.js + React Three Fiber web demo.",
-    cover: "/project-media/companion/companion-room-winter.webp",
-    coverAlt: "Companion’s reading nook at a snowy sunset, with keepsakes on the desk",
+      "Built on a six-person team for PicCollage Innofest 2026, where it placed Top 3 out of 31 projects. Companion turns a photo of a real object into a 3D collectible you can spin, keep on a home-screen widget, and place inside a seasonal 3D reading nook. I built the backend API and image-to-3D pipeline, the iOS widgets and GLB rendering, and the interactive web demo, which now opens on a 3D family home you can walk through.",
+    cover: "/project-media/companion/home-poster.webp",
+    coverAlt: "A cutaway family home in the snow at dusk, with every lamp lit",
     accent: "#1e8a5e",
     stack: ["Swift", "SwiftUI", "WidgetKit", "Node.js", "Hono", "Zod", "OpenAPI", "Next.js", "React Three Fiber", "Blender", "Meshy 6 via Wavespeed"],
     sourceUrl: "https://github.com/Benjaminnnnnn/companion",
@@ -304,9 +304,10 @@ export const portfolioProjects = {
     chapters: [
       {
         eyebrow: "01",
-        title: "One object, before the whole shelf",
+        title: "A home you can walk through, lit without a single live light",
         body: [
-          "During the hackathon we wanted the first screen to feel immediately tactile instead of explaining 3D reconstruction in paragraphs. The landing page opens on one keepsake resolving out of coarse pixels while the rest of your collection orbits quietly behind it on a ring you can spin.",
+          "After the hackathon I replaced the landing page's opening with a snowy cutaway house modelled in Blender. Scrolling walks you into the living room, kitchen and bedroom, where five keepsakes lift up and tell their stories.",
+          "Every lamp has a switch, but nothing is lit in real time. A Blender script bakes daylight and each group of lamps as separate layers, and a shader adds them together, so any mix of time and lamps needs only one set of files. The trade-off is download size: about 8 MB loads before the 3D appears, so a still image covers the wait. I haven't tested it on a real phone yet.",
         ],
       },
       {
