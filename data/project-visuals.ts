@@ -1,6 +1,6 @@
 import type { PortfolioProjectSlug } from "./portfolio-projects";
 
-export type DiagramKind = "buffer" | "transactions" | "operators" | "rules" | "frames" | "workspace" | "practice" | "content" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "splat-blocks" | "pair-checks" | "motion-architecture";
+export type DiagramKind = "buffer" | "transactions" | "operators" | "rules" | "frames" | "practice" | "search" | "kernel" | "itinerary-check" | "refund-gate" | "refund-recovery" | "model3d" | "splat-blocks" | "pair-checks" | "motion-architecture";
 export type ArchKind = "autoscale" | "containers" | "pagerank" | "databases" | "social" | "stream" | "fares";
 export type CityFigureKind = "pipeline" | "unseen" | "seam" | "results" | "overlap" | "failure";
 export type StudyVisual = {
@@ -24,6 +24,7 @@ export const projectScopeNotes: Partial<Record<GallerySlug, string>> = {
   "city-3d": "Built solo on a 2021 M1 Pro (16 GB unified memory, 20 GB disk budget). Scenes come from public datasets, the city block is synthetic, and the upload demo runs locally.",
   poreia: "Recorded on a local production build using a hand-authored Kyoto sample. You can explore and edit the sample without signing in; generating and saving your own trips requires an account.",
   "ppe-motion": "Built by our CMU MSE practicum team for MSA Safety as an on-premise enterprise workstation app. Screens show real test trials with pseudonymous subject codes; the source is private.",
+  "physics-anything": "Built solo, with commits written alongside coding agents. Material clips belong to their authors and are credited in the repository; only the measured points are included.",
   "tartan-tickets": "Four-person CMU Quality Management team on a course starter codebase (private repo). I owned Scotty's refund tool, session auth middleware, `@tartan/shared`, Prometheus/Grafana alerts, Playwright CUJs, and k6 load tests.",
   companion: "Six-person team hackathon MVP at PicCollage Innofest 2026 (Top 3 of 31 projects). Marketing keepsake renders are image-model visuals; the repository is private.",
   splendor: "Four-person CMU QA team project. The repo explicitly credits AI assistance for UI, art, initial scaffolding, and docs; I owned the Achievements subsystem, shared Playwright fixtures, CI, and AI-override tests.",
@@ -32,9 +33,7 @@ export const projectScopeNotes: Partial<Record<GallerySlug, string>> = {
   "petclinic-devops": "CMU 17-636 DevOps extension around open-source Spring PetClinic. Archived captures show separate pipeline runs against the documented dev-container + Vagrant VM setup.",
   "333gle": "UW CSE 333 systems programming coursework built with course-provided scaffolding and static indexing libraries.",
   xv6: "Operating-systems coursework on MIT's RISC-V xv6 teaching kernel. Upstream kernel and lwIP sources belong to their original authors.",
-  cypress: "Early full-stack workspace prototype. The refreshed landing page lists only implemented features; rich-text editing and AI summaries remain unbuilt.",
   "leetcode-clone": "Early full-stack coding-practice build. Submissions run in the browser via an Acorn AST extractor rather than an isolated remote judge.",
-  cliphop: "Early full-stack social video app backed by Sanity CMS and Google OAuth; custom video transcoding and CDN engineering were intentionally left out of scope.",
 };
 
 // Crops refer to the existing project images, not additional product screens.
@@ -66,6 +65,7 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "Pooling upward across a full study", capture: "/project-media/motionsense-study.webp", caption: "Two subjects, baseline vs. pants and boots. Small counts track how many subjects shifted in the same direction rather than claiming statistical proof from n = 2." },
     { title: "On-premise architecture with enforced boundaries", diagram: "motion-architecture", caption: "One DDD bounded context in the center, MVNX isolated in adapters/xsens, and pytest boundary tests blocking any outward dependency." },
   ],
+  "physics-anything": [],
   "tartan-tickets": [
     { title: "Chat is open; refunds require a server session", crop: { x: 72.5, y: 30, width: 27, height: 60 }, caption: "Scotty sits on the events page for quick lookups, but attachSessionUser rejects unauthenticated refund calls at the gateway before the tool runs." },
     { title: "Seven deterministic checks before money moves", diagram: "refund-gate", caption: "Even if a user tries prompt injection or fake confirmation, every refund request passes these seven server-side checks in order." },
@@ -117,19 +117,9 @@ export const projectVisuals: Record<GallerySlug, readonly StudyVisual[]> = {
     { title: "Running Unix utilities in QEMU", crop: { x: 0, y: 27, width: 39, height: 71 }, caption: "Archived terminal capture from the xv6 shell; included as visual context rather than a new benchmark run." },
     { title: "What the kernel tracks per process", diagram: "operators", caption: "Address space, open file descriptors, and saved registers managed inside MIT's teaching kernel." },
   ],
-  cypress: [
-    { title: "An honest landing page", crop: { x: 18, y: 17, width: 64, height: 52 }, caption: "Reworked hero listing only what the prototype ships, with the unbuilt editor and AI claims removed." },
-    { title: "Account and workspace shell", diagram: "workspace", caption: "Schematic of the implemented auth, workspace creation wizard, and dashboard sidebar." },
-    { title: "Typed PostgreSQL schema in Drizzle", diagram: "content", caption: "Users, workspaces, and collaborators tables modeled in Drizzle ORM on top of Supabase." },
-  ],
   "leetcode-clone": [
     { title: "Problem spec beside the editor", crop: { x: 0, y: 7, width: 50, height: 60 }, caption: "Left pane holds the statement, examples, and constraints with keyboard navigation between problems." },
     { title: "Acorn AST extraction and live test cases", crop: { x: 50, y: 7, width: 50, height: 93 }, caption: "Parsing submissions with acorn extracts the user's function cleanly before running bundled test cases in the browser." },
     { title: "Tight local practice loop", diagram: "practice", caption: "Split-pane layout keeping problem description, editor, and test feedback visible together." },
-  ],
-  cliphop: [
-    { title: "Hover-playable video cards", crop: { x: 42, y: 12, width: 47, height: 56 }, caption: "Each post pairs the video player and timeline scrubbing with creator attribution, likes, and comments." },
-    { title: "Topic filtering beside the feed", crop: { x: 11.5, y: 18, width: 28, height: 42 }, caption: "Topic chips and creator search slice the Sanity dataset without breaking feed navigation." },
-    { title: "Relational social graph on Sanity", diagram: "content", caption: "Creators, videos, follows, reactions, and messages modeled as linked Sanity documents." },
   ],
 };

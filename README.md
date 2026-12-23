@@ -49,12 +49,12 @@ set `CHROME_PATH` if it is installed somewhere other than the default macOS path
 
 ## Portfolio content
 
-- Sixteen project specimens in a tight 2-3-3 grid of rounded stages. Each has one crafted object on a surface drawn from the project's own material, with a hover gesture; see `docs/work-specimens.md`
+- Eight lead projects as large cards filled with their own footage or screens, then an index of the rest that uncovers each screen on hover or focus; see `docs/work-specimens.md`
 - Narrow, artwork-first detail pages with four or five visual panels and expandable implementation notes
 - Project writing in `data/portfolio-projects.ts` and `data/systems-projects.ts`
 - Gallery captions, screenshot crops, and scope notes in `data/project-visuals.ts`
 - Five project UIs reworked with Aceternity-style patterns, captured into the case studies
-- Case studies open on the project's specimen and close with a metadata sheet
+- Case studies open on the project's own footage or screen and close with a metadata sheet; physics-anything embeds its live page instead
 - Existing interface captures remain in `public/project-media/`; explanatory diagrams use selectable HTML text
 - Earlier generated artwork and prompts are retained for recovery but no longer rendered on covers
 - Full-image dialogs with keyboard dismissal and restored focus

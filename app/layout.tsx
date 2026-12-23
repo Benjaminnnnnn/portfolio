@@ -6,7 +6,6 @@ import "./original.css";
 import "./globals.css";
 import "./project-studies.css";
 import "./project-art-direction.css";
-import "./specimens.css";
 import "./work.css";
 
 export const metadata: Metadata = {

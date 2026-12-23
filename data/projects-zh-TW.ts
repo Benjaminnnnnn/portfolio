@@ -19,6 +19,22 @@ export type ProjectZh = {
   evidence?: readonly string[];
 };
 
+// The sentence under a project's name in the work section, where it has no study title.
+export const projectLinesZh: Partial<Record<PortfolioProjectSlug, string>> = {
+  handpick: "整理相簿，不必每滑一張都猶豫。",
+  "ppe-motion": "穿上裝備，會改變消防員的動作嗎？",
+  splendor: "介面靠 AI 加速，規則靠五層測試把關。",
+  "algo-explorer": "停在看不懂的那一步，直接問。",
+  companion: "拍下紀念物，擺上你的 3D 書桌。",
+  "tartan-tickets": "能動到錢的助理，就當成不可信的客戶端。",
+  cloud: "七套雲端系統，和各自踩過的坑。",
+  "petclinic-devops": "Jenkins 活著，建置卻一直失敗。",
+  "leetcode-clone": "乾淨解析使用者的函式，讓回饋夠快。",
+  "simple-db": "追著一條 SQL，一路到 4 KiB 頁面和 deadlock 圖。",
+  "333gle": "用 C++ 處理 socket、HTTP 拆包和 100 條執行緒。",
+  xv6: "跟著一條 shell 指令，跨進系統呼叫。",
+};
+
 export const kindsZh: Record<string, string> = {
   "AI product": "AI 產品",
   "Team project": "團隊專案",
@@ -26,6 +42,7 @@ export const kindsZh: Record<string, string> = {
   Systems: "系統",
   "Web app": "Web 應用",
   "Computer vision": "電腦視覺",
+  "Developer tool": "開發者工具",
   DevOps: "DevOps",
 };
 
@@ -153,6 +170,38 @@ export const projectsZh: Record<PortfolioProjectSlug, ProjectZh> = {
         "邊緣拍攝覆蓋也決定了畫質上限。最差的六個測試視角裡，有五個朝向街區外緣，每個點中位數只被 15 到 16 張訓練圖拍到（中段視角是 35 張）。整塊訓練在最差視角反而只有 15.1 dB，比切四塊的 17.4 dB 更低，代表糊掉的是視角覆蓋不足，不是切塊。",
       ]],
     ],
+  },
+  "physics-anything": {
+    context: "個人開源專案 · MIT 授權",
+    summary: "叫 coding agent 做一個「自然的彈跳」，它只能憑感覺猜一條曲線。physics-anything 直接給它從真實影片量出來的動態，輸出就是純 CSS。我做了能在影片裡追蹤物體的讀取器、七種現成材質，還有把動態交出去的網站、命令列工具、MCP server 和 agent skills。",
+    coverAlt: "橡皮球彈跳的實測軌跡，旁邊的「Changes saved」通知用同樣的彈跳落下",
+    scope: "個人專案，開發過程有 coding agent 協助。材質影片屬於原作者，出處都列在儲存庫裡；專案只收錄量測到的數據點。",
+    specimen: "Blender 算圖的球，照實測的彈跳落下，由工具追蹤",
+    screen: "專案網站上的 agent 操作重播（有縮短）。它追蹤 3D 算圖範例影片裡的球，量出球先保留 63%、再保留 71% 的速度，接著寫出 keyframes。儲存通知先照這樣落下，App 裡另外五個地方再跟著套用。",
+    study: {
+      title: "從真實物體量出來的 UI 動態",
+      finding: "橡皮球第一次落地保留 64% 的速度，第二次 73%，之後大約 78%。單一個彈性參數描述不了這件事，所以每種材質都用自己的影片擬合出 keyframes。要讀懂任意影片就難多了：在十支實拍影片上，讀取器大約只對一半，但讀錯的每一次都有跳出警告。",
+      figures: ["從 Creative Commons 影片量出的材質", "實拍影片讀對的次數，加入顏色追蹤與落地計時前後", "這些影片裡讀錯卻沒警告的次數"],
+    },
+    chapters: [
+      ["第一次落地，損失最多。", [
+        "我從 Creative Commons 影片量了七樣東西：橡皮球、被拍的果凍、疊在大球上的小球、被推一下的氣球、掉落的書、節拍器和鋼彈簧。量球的時候，我替每一段飛行擬合重力拋物線，再一段一段比較。",
+        "撞得越重，損失的速度越多。只有一個彈性參數的 easing 每次都扣同樣比例，自然抓不到第一次落地掉了多少。書剛好相反：它完全不彈，只滑行落下距離的 13%，沉重感就是這樣來的。",
+        "### 影片回答不了的事",
+        "- **真實速度：** 果凍和雙球影片是慢動作，又沒標示幀率，所以只量得到形狀。\n- **太快的抖動：** 彈簧影片每秒 30 幀，量到的每秒 10.19 次，也可能是更快的抖動看起來變慢。\n- **沒收錄的：** 海綿、尺、旋轉的硬幣和水滴都量不出我信得過的數據，所以沒放進來。",
+      ]],
+      ["讀錯了，就要說出來。", [
+        "`film` 指令會追蹤你影片裡的物體、擬合動態，再存成一個小 JSON 檔，之後用起來跟內建材質一樣。我拿十支實拍影片各點三次來評分，第一版 30 次只對 7 次；加入顏色追蹤和落地計時後提高到 16 次。",
+        "只對一半，前提是你得知道是哪一半。有疑慮的讀數不會存檔，除非你強制要求，工具也會說明哪裡不對勁。實拍影片上讀錯的 14 次，全部都有警告。",
+        "我另外留了一組 Blender 算圖影片不拿來調校，因為每一幀的真實動態都已知。那組讀錯的 12 次裡，有一次沒被抓到：抖動快過影片幀率。我沒去修，因為一修就等於拿保留的測試集來調校。十支實拍影片已經用在調校上，換成新影片分數可能更低；果凍、鐘擺和彈簧目前還是常常失敗。",
+      ]],
+      ["給 agent 數字，不要給形容詞。", [
+        "Agent 透過 MCP server 或命令列挑材質、元件和時間長度，拿回來的 CSS keyframes 只動 `transform` 和 `opacity`，使用者要求減少動態時會自動關閉。頁面不必多裝任何函式庫。",
+        "每條曲線先取樣，再用 Ramer-Douglas-Peucker 精簡到最少的點，誤差維持在大約三分之一像素內。",
+        "同一個套件也能用 Chromium 打開線上網頁，找出卡頓、造成版面位移或無視減少動態設定的動畫，再把修法寫成 prompt。",
+      ]],
+    ],
+    evidence: ["每種材質的影片出處", "影片讀取器的評分方式"],
   },
   poreia: {
     context: "個人產品設計與開發",
@@ -485,30 +534,6 @@ export const projectsZh: Record<PortfolioProjectSlug, ProjectZh> = {
       ]],
     ],
   },
-  cypress: {
-    context: "早期全端實作 · Next.js + Drizzle",
-    summary: "早期用 Next.js、Supabase 和 Drizzle ORM 練習的類 Notion 工作區原型。我先把重心放在登入驗證、有型別的 PostgreSQL schema（`workspaces` 與 `collaborators`）、建立工作區流程和側欄導覽，並如實標出原型停在哪裡。",
-    coverAlt: "改版後的 Cypress 首頁，有醒目的標題和已實作的功能清單",
-    scope: "早期全端工作區原型。改版後的首頁只列出實際做完的功能，協作編輯器與 AI 摘要並未實作。",
-    specimen: "依照元件重繪的工作區設定表單",
-    screen: "改版後的首頁，把沒做完的承諾拿掉，只列出實際跑得起來的帳號、工作區和導覽功能。",
-    visuals: [
-      ["只寫做完的功能", "改版後的首頁主視覺，誠實列出原型實際具備的範圍，拿掉未實作的編輯器與 AI 宣稱。"],
-      ["帳號與工作區骨架", "已實作的登入、建立工作區精靈和儀表板側欄結構示意。"],
-      ["用 Drizzle 寫死的 PostgreSQL Schema", "在 Supabase 之上以 Drizzle ORM 建好的使用者、工作區與 `collaborators` 資料表。"],
-    ],
-    chapters: [
-      ["先打好帳號和工作區的資料骨架。", [
-        "比起先拿假資料刻一個編輯器畫面，我先從資料邊界動手：用 Drizzle 寫好 users、workspaces 和 `collaborators` 的 schema 與 SQL migration，接上共用的登入註冊頁和建立工作區流程。",
-      ]],
-      ["把有型別的查詢接進多工作區介面。", [
-        "Next.js 路由負責驗證與切換工作區，儀表板側欄則透過 Supabase 和 Drizzle 的型別查詢維護目前工作區狀態。",
-      ]],
-      ["做到哪就寫到哪。", [
-        "專案在開始做即時協作編輯器、版本歷史和 AI 摘要之前就先收手了。整理作品集重新設計首頁時，我把那些還沒做的項目全從文案裡刪掉，只保留程式碼真的跑得動的功能。",
-      ]],
-    ],
-  },
   "leetcode-clone": {
     context: "個人全端實作",
     summary: "用 Next.js、TypeScript 和 Firebase 做的刷題練習站。除了左右分割編輯器、鍵盤切題和深淺色主題，比較有趣的工程細節是怎麼在瀏覽器裡穩穩跑完使用者的 JavaScript 提交：後來改用 `acorn` AST 剖析器精準抓出函式，並替各題 handler 補上單元測試。",
@@ -530,30 +555,6 @@ export const projectsZh: Record<PortfolioProjectSlug, ProjectZh> = {
       ]],
       ["範圍界線。", [
         "程式碼是在瀏覽器端直接執行以換取即時回饋與極簡 Vercel 部署，不是後端隔離容器的評測系統（online judge）。",
-      ]],
-    ],
-  },
-  cliphop: {
-    context: "個人產品實作",
-    summary: "短影音社群網頁應用，具備 Google OAuth 登入、主題篩選動態牆、創作者主頁、追蹤、按讚、留言、上傳和私訊功能。用 Next.js、TypeScript 搭配 Sanity CMS，把心思放在乾淨的社群資料建模和順手的播放互動上，不自己造影片轉檔基礎建設。",
-    coverAlt: "改版後的 ClipHop 夜間動態牆：主題標籤、推薦創作者，以及帶霓虹外框的影片貼文",
-    scope: "早期全端短影音應用，媒體與內容由 Sanity CMS 處理、登入走 Google OAuth；不涵蓋自建影片轉檔與 CDN。",
-    specimen: "動態牆側欄的主題清單",
-    screen: "改版後的夜間動態牆，直接讀取專案 Sanity 資料集裡的真實貼文、主題和創作者。",
-    visuals: [
-      ["滑鼠移上去就播的影片卡片", "每張卡片整合了影片播放、時間軸拖曳、創作者資訊、按讚與留言。"],
-      ["動態牆旁邊的主題篩選", "主題標籤和創作者搜尋直接切分同一份 Sanity 資料，不用離開動態流。"],
-      ["架在 Sanity 上的社群資料模型", "創作者、影片、追蹤、互動和私訊以關聯文件存在 Sanity 裡。"],
-    ],
-    chapters: [
-      ["在 Sanity 裡把影片、創作者和互動建乾淨。", [
-        "貼文、創作者檔案、追蹤關係、留言和私訊對話全都以結構化文件存在 Sanity，讓 Next.js 前端能用同一份資料直接切主題動態、搜尋帳號，或切換創作者的已發布／已按讚分頁，不必到處重複維護狀態。",
-      ]],
-      ["讓探索和互動一氣呵成。", [
-        "中央動態牆旁固定放著主題分類和推薦創作者，讓瀏覽不會走到死巷；影片卡片加上懸停播放／靜音和進度條拖曳，後續改版又補上了追蹤系統和私訊聊天。",
-      ]],
-      ["把焦點留在產品流程，媒體交給現成服務。", [
-        "把影片存放交給 Sanity、登入交給 Google Identity，讓我把時間花在社群互動流程，而不是自建影片轉檔管線或 CDN。",
       ]],
     ],
   },
@@ -764,36 +765,6 @@ export const diagramZh: Record<string, string> = {
   "CPU Context": "CPU 上下文",
   "trapframe · swtch.S registers": "trapframe · swtch.S 暫存器",
   "Teaching kernel resource structure studied through QEMU and GDB.": "透過 QEMU 與 GDB 追蹤研究的教學核心資源架構。",
-
-  // cypress workspace & content
-  "Implemented Next.js Application Shell": "已實作的 Next.js 應用骨架",
-  "Auth routes": "登入驗證路由",
-  "Login · Signup · Session guard": "登入 · 註冊 · Session 保護",
-  "Sidebar nav": "側欄導覽",
-  "Switch workspaces": "切換工作區",
-  Dashboard: "儀表板",
-  "Setup wizard · State": "建立精靈 · 狀態管理",
-  "Implemented: accounts, workspaces & navigation": "已實作：帳號、工作區與導覽",
-  "Not built: collaborative editor & AI summaries": "未實作：協作編輯器與 AI 摘要",
-  "Auth · Setup · Sidebar": "驗證 · 設定 · 側欄",
-  queries: "查詢",
-  "Managed DB + Auth": "託管資料庫＋驗證",
-  "Typed schema & migrations live in TypeScript; editor & AI remain unbuilt.": "型別 schema 與 migration 皆以 TypeScript 維護；編輯器與 AI 並未實作。",
-
-  // cliphop content
-  "Next.js Client": "Next.js 前端",
-  "Feed · Search · Profiles": "動態牆 · 搜尋 · 個人檔案",
-  "Creator sign-in": "創作者登入",
-  "Sanity CMS Document Graph": "Sanity CMS 文件關聯圖",
-  Creator: "創作者",
-  "Profile · Follows": "檔案 · 追蹤",
-  publishes: "發布",
-  "Video Post": "影片貼文",
-  "Asset · Topic · Likes · Comments": "媒體 · 主題 · 讚 · 留言",
-  Messages: "私訊",
-  "Direct threads": "一對一對話",
-  "Topic Index": "主題索引",
-  "Filter feed without reload": "免重載篩選動態牆",
 
   // leetcode-clone practice
   "In-Browser Coding Loop": "瀏覽器內刷題迴圈",

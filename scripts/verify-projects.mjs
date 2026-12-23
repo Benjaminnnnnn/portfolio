@@ -13,25 +13,21 @@ try {
   await page.addInitScript(() => { window.localStorage.setItem("sound", "off"); if (!window.localStorage.getItem("theme")) window.localStorage.setItem("theme", "light"); });
   await page.goto(origin, { waitUntil: "networkidle" });
   await page.locator(".home-root.intro-ready").waitFor({ state: "visible" });
-  assert.equal(await page.locator(".project-card-gallery").count(), 16);
-  assert.equal(await page.locator(".project-card-gallery .project-artwork").count(), 16);
-  const productCovers = page.locator(".project-card-gallery .product-cover");
-  assert.equal(await productCovers.count(), 16, "each project needs a product preview");
-  const coverKinds = await productCovers.evaluateAll(nodes => nodes.map(node => node.dataset.coverKind));
-  assert.equal(coverKinds.filter(kind => kind === "specimen").length, 16, "every card uses its specimen");
-  assert.equal(await page.locator('.project-card-gallery img[src*="art-direction"]').count(), 0, "no abstract artwork should remain on a product cover");
-  assert.equal(new Set(await productCovers.locator(".specimen").evaluateAll(nodes => nodes.map(node => node.className))).size, 16, "each project has its own specimen");
+  assert.equal(await page.locator(".project-card-gallery").count(), 8, "eight lead projects");
+  assert.equal(await page.locator(".project-row").count(), 7, "the rest sit in the index");
+  const covers = await page.locator("#work .project-artwork").evaluateAll(nodes => nodes.map(node => node.querySelector("img, video")?.getAttribute("src")));
+  assert.equal(new Set(covers).size, 15, "each project shows its own footage or screen");
+  assert.ok(covers.every(src => src && !src.includes("art-direction")), "no abstract artwork on a cover");
   assert.equal(await page.locator("#work canvas").count(), 0, "the work index stays flat: no shader canvas");
-  assert.equal(await page.locator(".project-card-gallery .project-year").count(), 16, "each card shows its years");
-  const palettes = await page.locator(".project-card-gallery").evaluateAll(nodes => nodes.map(node => node.style.getPropertyValue("--card-paper")));
-  assert.equal(new Set(palettes).size, 16, "project palettes should be distinct");
+  assert.equal(await page.locator("#work .project-year").count(), 15, "each project shows its years");
+  const tops = await page.locator(".project-card-gallery .project-media").evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().height)));
+  for (let i = 0; i < 8; i += 2) assert.equal(tops[i], tops[i + 1], "cards in a row share one picture height");
   // Reduced motion: loops stay on their poster. The visible-motion case is checked at the end.
   assert.equal(await page.locator("#work video").evaluateAll(nodes => nodes.every(node => node.paused && node.poster)), true, "video covers must respect reduced motion");
   let fullCaptures = 0;
-  assert.equal(await page.locator(".project-stack, .archive-row").count(), 0, "index should use visual cards and small labels");
   const links = await page.locator("#work a[href^='/']").evaluateAll((nodes) => [...new Set(nodes.map((node) => node.getAttribute("href")))]);
-  assert.equal(links.length, 16, "every project should have a case study");
-  for (const card of await page.locator(".project-card-gallery").all()) {
+  assert.equal(links.length, 15, "every project should have a case study");
+  for (const card of await page.locator(".project-card-gallery, .project-row").all()) {
     await card.scrollIntoViewIfNeeded();
     await card.locator("img").evaluateAll(nodes => Promise.all(nodes.map(node => node.decode())));
   }
@@ -43,6 +39,10 @@ try {
   for (const route of links) {
     const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
     assert.equal(response.status(), 200, route);
+    if (route.replace(/\/$/, "") === "/physics-anything") {
+      assert.equal(await page.locator(".study-embed iframe").count(), 1);
+      continue;
+    }
     if (route.replace(/\/$/, "") === "/ppe-motion") {
       assert.equal(await page.locator(".study-hero video").count(), 1);
       assert.equal(await page.locator('.study-post .study-image-button img[src*="motionsense-"]').count(), 3);
@@ -73,7 +73,7 @@ try {
       const slug = route.replaceAll("/", "");
       assert.equal(await page.locator(".study-notes").count(), 0, `${route} inline essay has no collapsed notes`);
       assert.equal(await page.locator(".study-post-section").count(), 3, `${route} inline essay sections`);
-      assert.equal(await page.locator(".study-hero .specimen").count(), 1, `${route} hero specimen`);
+      assert.equal(await page.locator(".study-hero").locator("img, video").count() > 0, true, `${route} opens on its own footage or screen`);
       assert.equal(await page.locator(".study-meta dt").count(), 5, `${route} metadata sheet`);
       const fullCapture = page.locator(".study-screen-spread");
       fullCaptures += await fullCapture.count();
@@ -108,18 +108,14 @@ try {
     const cover = await page.locator(".study-hero").boundingBox();
     const intro = await page.locator(".study-intro").boundingBox();
     assert.ok(cover.y < intro.y && cover.width >= gallery.width - 1, `${route} artwork must lead at full column width`);
-    assert.match(await page.locator(".study-hero figcaption").innerText(), /Product preview/);
     assert.equal(await page.locator('.study-hero img[src*="art-direction"]').count(), 0);
     await page.locator(".study-hero img").evaluateAll(nodes => Promise.all(nodes.map(node => node.decode())));
-    assert.equal(await page.locator(".study-hero .product-cover").count(), 1);
-    assert.equal(await page.locator(".study-hero .specimen").count(), 1, `${route} hero specimen`);
+    assert.equal(await page.locator(".study-hero").locator("img, video").count() > 0, true, `${route} opens on its own footage or screen`);
     assert.equal(await page.locator(".study-meta dt").count(), 5, `${route} metadata sheet`);
-    await page.locator(".study-hero .product-cover").screenshot({ path: `${output}/${route.replaceAll("/", "")}-product-cover.png` });
+    await page.locator(".study-hero").screenshot({ path: `${output}/${route.replaceAll("/", "")}-product-cover.png` });
     const nextThumb = page.locator(".study-next-thumb");
     await nextThumb.scrollIntoViewIfNeeded();
     await nextThumb.locator("img").evaluateAll(nodes => Promise.all(nodes.map(node => node.decode())));
-    assert.equal(await nextThumb.locator(".product-cover-heading").isVisible(), false);
-    assert.equal(await nextThumb.locator(".demo-console-note:visible, .deployment-note:visible").count(), 0);
     await nextThumb.screenshot({ path: `${output}/${route.replaceAll("/", "")}-next-thumbnail.png` });
     const fullCapture = page.locator(".study-screen-spread");
     fullCaptures += await fullCapture.count();
@@ -140,7 +136,6 @@ try {
       await page.locator(".study-notes summary").click();
     }
     assert.ok((await page.title()).includes("Benjamin Zhuang"), route);
-    assert.equal(await page.locator(".study-hero .project-artwork").count(), 1, `${route} cover`);
     for (const visual of await page.locator(".study-visual, .study-screen-spread").all()) {
       await visual.scrollIntoViewIfNeeded();
       await visual.locator(".study-crop img").evaluateAll(nodes => Promise.race([
@@ -170,7 +165,7 @@ try {
   await divider.getByRole("slider").focus();
   await page.keyboard.press("End");
   assert.equal(await divider.evaluate(node => node.style.getPropertyValue("--at")), "100%", "comparison divider follows the keyboard");
-  assert.equal(fullCaptures, 11, "eleven UI projects retain large original interface captures");
+  assert.equal(fullCaptures, 9, "nine UI projects retain large original interface captures");
 
   for (const width of [320, 390, 768, 1440, 2048]) {
     await page.setViewportSize({ width, height: 900 });
@@ -180,14 +175,13 @@ try {
       const fits = await page.locator("#home-scroll, .article-scroll").evaluate((node) => node.scrollWidth <= node.clientWidth + 1);
       assert.equal(fits, true, `${route} overflows at ${width}px`);
       if (route !== "/") {
-        assert.equal(await page.locator(".study-next-thumb .demo-console span, .study-next-thumb .demo-console strong, .study-next-thumb .demo-console small").evaluateAll(nodes => nodes.every(node => parseFloat(getComputedStyle(node).fontSize) < 6)), true, `${route} thumbnail typography should scale with the miniature at ${width}px`);
-        for (const visual of await page.locator(".study-visual, .study-screen-spread, .study-hero").all()) {
+        for (const visual of await page.locator(".study-visual, .study-screen-spread, .study-hero, .study-embed iframe").all()) {
           await visual.scrollIntoViewIfNeeded();
           const bounds = await visual.boundingBox();
           assert.ok(bounds.x >= -1 && bounds.x + bounds.width <= width + 1, `${route} visual outside screen at ${width}px`);
         }
         if (width === 390) {
-          await page.locator(".study-chapter, .study-post-section, .study-handpick section, .study-ppe-motion .study-hero").first().evaluate(node => node.scrollIntoView({ block: "start" }));
+          await page.locator(".study-chapter, .study-post-section, .study-handpick section, .study-ppe-motion .study-hero, .study-embed iframe").first().evaluate(node => node.scrollIntoView({ block: "start" }));
           await page.screenshot({ path: `${output}/${route.replaceAll("/", "")}-detail-mobile.png` });
         }
       }
@@ -196,7 +190,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin, { waitUntil: "networkidle" });
   await page.locator(".home-root.intro-ready").waitFor({ state: "visible" });
-  for (const card of await page.locator(".project-card-gallery").all()) {
+  for (const card of await page.locator(".project-card-gallery, .project-row").all()) {
     await card.scrollIntoViewIfNeeded();
     await card.locator("img").evaluateAll(nodes => Promise.all(nodes.map(node => node.decode())));
   }
@@ -231,7 +225,7 @@ try {
     }
   }
   await motion.close();
-  const result = { caseStudies: links.length, productCovers: coverKinds.length, specimenCovers: 16, distinctPalettes: new Set(palettes).size, fullCaptures, visualPanels: links.length * 4 + fullCaptures, widths: [320, 390, 768, 1440, 2048], imageDialogs: "passed", compactHeaders: "passed", productFirst: "passed", expandableNotes: "passed", keyboardReplay: "passed", reducedMotion: "passed", darkMode: "passed", errors };
+  const result = { caseStudies: links.length, covers: covers.length, fullCaptures, visualPanels: links.length * 4 + fullCaptures, widths: [320, 390, 768, 1440, 2048], imageDialogs: "passed", compactHeaders: "passed", productFirst: "passed", expandableNotes: "passed", keyboardReplay: "passed", reducedMotion: "passed", darkMode: "passed", errors };
   await fs.writeFile(`${output}/visual-verification.json`, JSON.stringify(result, null, 2));
   console.log(JSON.stringify(result, null, 2));
 } finally {

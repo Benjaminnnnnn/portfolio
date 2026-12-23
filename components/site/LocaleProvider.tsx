@@ -37,6 +37,7 @@ const en = {
   ] as readonly string[],
   // Work
   workTitle: "Selected work",
+  moreWork: "Coursework and other projects",
   allRepos: "All repositories on GitHub",
   readCaseStudy: "Read {title} case study",
   kinds: {} as Record<string, string>,
@@ -75,6 +76,7 @@ const zhTW: typeof en = {
     "之前在 Microsoft 開發 Teams Rooms 已正式上線的人員辨識功能，也在 PicCollage 實習，替月活十萬以上的網頁產品做共用編輯器 SDK。現在在找能一起攻克棘手問題、端到端打造產品的工程團隊。",
   ],
   workTitle: "精選作品",
+  moreWork: "課程與其他專案",
   allRepos: "查看 GitHub 上的所有專案",
   readCaseStudy: "查看 {title} 專案介紹",
   kinds: kindsZh,

@@ -12,6 +12,7 @@ import { HandpickStudy } from "./HandpickStudy";
 import { Compare } from "./Compare";
 import { CityFigure } from "./CityFigure";
 import { CloudArchitecture } from "./CloudArchitecture";
+import { DiagramMotion } from "./DiagramMotion";
 import { LoopVideo } from "./LoopVideo";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { ProjectDiagram } from "./ProjectDiagram";
@@ -71,13 +72,40 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
 
   const toc = essayGroups
     ? project.chapters.map((chapter, index) => ({ id: `section-${index + 1}`, en: chapter.title, zh: zh.chapters[index]?.[0] }))
-    : visuals.length >= 5
+    : visuals.length > 1
       ? visuals.map((visual, index) => ({ id: `section-${index + 1}`, en: visual.title, zh: zh.visuals?.[index]?.[0] }))
       : null;
+
+  // A project whose own site shows it best: a slim header, then the live page.
+  if (project.embed) return <LocaleProvider><div className="article-root study-art-directed study-embed">
+    <SiteChrome />
+    <main className="article-scroll no-scrollbar"><article className="article-shell">
+      <header className="study-embed-header">
+        <Link className="study-back" href="/#work"><L en="← All projects" zh={ui.back} /></Link>
+        <h1>{project.title}</h1>
+        <p><L en={project.study?.title ?? project.headline} zh={zh.study?.title} /></p>
+        <nav aria-label="Project links">
+          <a href={project.demoUrl} target="_blank" rel="noreferrer"><L en="Open full page" zh="開啟完整頁面" /> ↗</a>
+          <a href={project.sourceUrl} target="_blank" rel="noreferrer"><L en="Repository" zh="原始碼" /> ↗</a>
+          <ProjectLink href={`/${nextProject.slug}`}><L en="Next" zh="下一個" />: {nextProject.title} →</ProjectLink>
+        </nav>
+      </header>
+      <iframe src={project.demoUrl} title={`${project.title}, live`} />
+    </article></main>
+  </div></LocaleProvider>;
+
+  // The interface capture leads when a still is all there is; a recording gets its own spread further down.
+  const spread = art.screen && <figure className={art.screenVideo ? "study-screen-spread" : "study-hero study-screen-spread"}>
+    {art.screenVideo
+      ? <LoopVideo className="study-video" src={art.screenVideo} label={project.coverAlt} labelZh={zh.coverAlt} />
+      : <StudyImage src={project.cover} alt={project.coverAlt} full visual={{ title: "The interface", caption: art.screen }} zh={{ title: "介面", caption: zh.screen ?? art.screen, alt: zh.coverAlt }} />}
+    <figcaption><span>{art.screenVideo ? <L en="Interface recording" zh={ui.recording} /> : <L en="Interface capture" zh={ui.capture} />}</span><p><L en={inline(art.screen)} zh={zh.screen && inline(zh.screen)} /></p></figcaption>
+  </figure>;
 
   return (
     <LocaleProvider><div className={`article-root study-art-directed study-${slug} study-layout-${art.layout}${essay ? " study-post-page" : ""}`} style={{ "--project-accent": art.accent, "--study-paper": art.paper, "--study-ink": art.ink, "--study-contrast": art.contrast } as CSSProperties}>
       <SiteChrome />
+      <DiagramMotion />
       {toc && <StudyToc items={toc} />}
       <main className="article-scroll no-scrollbar">
         <article className="article-shell">
@@ -99,8 +127,8 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
             {directPost && art.screenVideo ? <figure className="study-hero">
               <div className="study-hero-stage"><LoopVideo className="study-video" src={art.screenVideo} label={art.screen} labelZh={zh.screen} /></div>
               <figcaption><span><L en={art.screen} zh={zh.screen} /></span></figcaption>
-            </figure> : <figure className="study-hero">
-              <div className="study-hero-stage specimen-host"><ProjectArtwork slug={slug} alt={project.coverAlt} altZh={zh.coverAlt} /></div>
+            </figure> : art.screen && !art.screenVideo ? spread : <figure className="study-hero">
+              <div className="study-hero-stage"><ProjectArtwork slug={slug} alt={project.coverAlt} altZh={zh.coverAlt} /></div>
               <figcaption><span><L en={meta.specimen} zh={zh.specimen} /></span><span><L en="Product preview" zh={ui.preview} /></span></figcaption>
             </figure>}
             <section className="study-intro" aria-label="About this project">
@@ -125,12 +153,7 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
                 </section>;
               })}
             </div> : essayGroups ? <div className="study-post study-essay">
-              {art.screen && <figure className="study-screen-spread">
-                {art.screenVideo
-                  ? <LoopVideo className="study-video" src={art.screenVideo} label={project.coverAlt} labelZh={zh.coverAlt} />
-                  : <StudyImage src={project.cover} alt={project.coverAlt} full visual={{ title: "The interface", caption: art.screen }} zh={{ title: "介面", caption: zh.screen ?? art.screen, alt: zh.coverAlt }} />}
-                <figcaption><span>{art.screenVideo ? <L en="Interface recording" zh={ui.recording} /> : <L en="Interface capture" zh={ui.capture} />}</span><p><L en={inline(art.screen)} zh={zh.screen && inline(zh.screen)} /></p></figcaption>
-              </figure>}
+              {art.screenVideo && spread}
               {project.chapters.map((chapter, index) => {
                 const visualIndices = essayGroups[index] ?? [];
                 const rows = groupEssayVisuals(visualIndices, visuals);
@@ -156,12 +179,7 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
                 </section>;
               })}
             </div> : <div className="study-gallery">
-              {art.screen && <figure className="study-screen-spread">
-                {art.screenVideo
-                  ? <LoopVideo className="study-video" src={art.screenVideo} label={project.coverAlt} labelZh={zh.coverAlt} />
-                  : <StudyImage src={project.cover} alt={project.coverAlt} full visual={{ title: "The interface", caption: art.screen }} zh={{ title: "介面", caption: zh.screen ?? art.screen, alt: zh.coverAlt }} />}
-                <figcaption><span>{art.screenVideo ? <L en="Interface recording" zh={ui.recording} /> : <L en="Interface capture" zh={ui.capture} />}</span><p><L en={art.screen} zh={zh.screen} /></p></figcaption>
-              </figure>}
+              {art.screenVideo && spread}
               {projectVisuals[slug].map((visual, index) => {
                 const [titleZh, captionZh] = zh.visuals?.[index] ?? [];
                 return <section className={`study-chapter study-panel-${index + 1}${visual.wide ? " study-chapter-wide" : ""}${visual.crop || visual.capture || visual.video || visual.figure ? " study-panel-capture" : " study-panel-diagram"}`} key={visual.title} id={`section-${index + 1}`} aria-labelledby={`detail-${index}`}>
@@ -192,7 +210,7 @@ export function ArticleShell({ project }: { project: PortfolioProject }) {
             <div className="study-meta-wide"><dt><L en="Links" zh={ui.links} /></dt><dd>{project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">{slug === "handpick" ? "App Store" : <L en="Live demo" zh={ui.demo} />} ↗</a>}{project.sourceStatus ? sourceNote[project.sourceStatus] : <a href={project.sourceUrl} target="_blank" rel="noreferrer"><L en="Repository" zh={ui.repo} /> ↗</a>}<Link href="/#work"><L en="All work" zh={ui.allWork} /></Link><Link href="/#contact"><L en="Contact" zh={ui.contact} /></Link></dd></div>
           </dl>
 
-          <footer className="study-next"><ProjectLink className="specimen-host" href={`/${nextProject.slug}`}><div className="study-next-thumb"><ProjectArtwork slug={nextProject.slug} alt={nextProject.coverAlt} altZh={nextZh.coverAlt} /></div><div><span><L en="Next project" zh={ui.next} /></span><strong>{nextProject.title}</strong><small>{kind(projectMeta[nextProject.slug as PortfolioProjectSlug].kind)} · {projectMeta[nextProject.slug as PortfolioProjectSlug].years}</small></div><span aria-hidden="true">↗</span></ProjectLink></footer>
+          <footer className="study-next"><ProjectLink href={`/${nextProject.slug}`}><div className="study-next-thumb"><ProjectArtwork slug={nextProject.slug} alt={nextProject.coverAlt} altZh={nextZh.coverAlt} /></div><div><span><L en="Next project" zh={ui.next} /></span><strong>{nextProject.title}</strong><small>{kind(projectMeta[nextProject.slug as PortfolioProjectSlug].kind)} · {projectMeta[nextProject.slug as PortfolioProjectSlug].years}</small></div><span aria-hidden="true">↗</span></ProjectLink></footer>
         </article>
       </main>
     </div></LocaleProvider>

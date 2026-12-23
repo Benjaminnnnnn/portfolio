@@ -32,17 +32,22 @@ export type PortfolioProject = {
   problem?: { statement: string; figures: readonly ProjectMetric[] };
   value?: readonly { title: string; body: string }[];
   demoUrl?: string;
+  // The case study is the live page itself, embedded.
+  embed?: true;
   metrics: readonly ProjectMetric[];
   chapters: readonly ProjectChapter[];
   evidence?: readonly { label: string; href: string }[];
 };
 
+// The first eight lead the work section as large cards; the rest follow as an index.
+export const leadCount = 8;
 export const projectOrder = [
   "city-3d", "handpick",
-  "poreia", "ppe-motion", "cloud",
-  "tartan-tickets", "companion", "splendor",
-  "algo-explorer", "simple-db", "petclinic-devops",
-  "333gle", "xv6", "cypress", "leetcode-clone", "cliphop",
+  "physics-anything", "poreia",
+  "ppe-motion", "splendor",
+  "algo-explorer", "companion",
+  "tartan-tickets", "cloud", "petclinic-devops",
+  "leetcode-clone", "simple-db", "333gle", "xv6",
 ] as const;
 
 export const portfolioProjects = {
@@ -104,6 +109,71 @@ export const portfolioProjects = {
           "Coverage sets the ceiling on image quality too. Five of the six worst test views look over the outer edge of the block, where each point appears in a median of 15 or 16 training photos instead of 35. Training the block in one piece scored even lower on the worst view (15.1 vs 17.4 dB), confirming that thin camera coverage caused the blur rather than the block cuts.",
         ],
       },
+    ],
+  },
+  "physics-anything": {
+    slug: "physics-anything",
+    title: "physics-anything",
+    category: "Developer tool",
+    context: "Solo open-source project · MIT",
+    headline: "Film it. Measure it. Ship it as UI motion.",
+    summary:
+      "Ask a coding agent for a nice bounce and it guesses a curve. physics-anything gives it one measured from a real object on video, as plain CSS. I built the reader that follows an object through a clip, seven ready-made materials, and the website, command line, MCP server and agent skills that hand the motion over.",
+    cover: "/project-media/physics-anything/ball-poster.webp",
+    coverAlt: "A rendered clip of a bouncing rubber ball, with its measured path marked in red dots",
+    accent: "#c8321f",
+    study: {
+      title: "UI motion, measured from real objects",
+      finding:
+        "A rubber ball keeps 64% of its speed on the first bounce, 73% on the second and about 78% after that. One bounciness setting cannot describe that, so each material ships as keyframes fitted to its own footage. Reading motion from any clip is harder: on ten real clips the reader was right about half the time, and it flagged every reading it got wrong.",
+      figures: [
+        { value: "7", label: "materials measured from Creative Commons footage" },
+        { value: "7 → 16 of 30", label: "correct readings on real clips, before and after following colour and timing floor hits" },
+        { value: "0 of 14", label: "wrong readings on those clips shown without a warning" },
+      ],
+    },
+    stack: ["TypeScript", "Node.js", "Model Context Protocol", "Playwright", "React", "Vite", "Zod", "Blender", "FFmpeg"],
+    sourceUrl: "https://github.com/Benjaminnnnnn/physics-anything",
+    demoUrl: "https://benjaminnnnnn.github.io/physics-anything/",
+    embed: true,
+    metrics: [
+      { value: "7", label: "materials measured from real footage" },
+      { value: "16 of 30", label: "correct readings on ten real clips, tuned on the same clips" },
+      { value: "0", label: "libraries to install: the output is plain CSS" },
+    ],
+    chapters: [
+      {
+        eyebrow: "01 / Measuring",
+        title: "The first bounce costs the most.",
+        body: [
+          "I measured seven things in Creative Commons clips: a rubber ball, slapped jelly, a small ball riding a big one, a nudged balloon, a dropped book, a metronome and a steel spring. For the ball I fitted a gravity arc to each flight and compared one with the next.",
+          "Hard hits cost it more than soft ones. An easing with a single bounciness setting loses the same share every time, so it misses how much the first landing takes. The book taught me the opposite lesson: it does not bounce at all, it slides 13% of its drop, and that is what makes it feel heavy.",
+          "### What the footage could not tell me",
+          "- **Real speed:** The jelly and ball-on-a-ball clips are slow motion with no stated frame rate, so only their shape is measured.\n- **Fast wobbles:** The spring clip runs at 30 frames a second. Its 10.19 wobbles a second could be a faster buzz that only looks slower.\n- **Left out:** Sponges, rulers, spinning coins and water drops never gave a reading I trusted, so they are not in the set.",
+        ],
+      },
+      {
+        eyebrow: "02 / Reading any clip",
+        title: "A wrong reading has to say so.",
+        body: [
+          "The `film` command follows an object in your own video, fits its motion and saves it as a small JSON file that works like a built-in material. I scored it with three clicks on each of ten real clips. The first version got 7 of 30 right. Following the object’s colour and timing its floor hits raised that to 16.",
+          "Half right is only useful if you know which half. A doubtful reading is not saved unless you force it, and the tool explains what looked wrong. All 14 wrong readings on the real clips carried a warning.",
+          "I also kept a set of Blender-rendered clips out of tuning, where the true motion is known in every frame. One of 12 wrong readings there slipped through unflagged: a shake too fast for the frame rate. I left it, because fixing it would have meant tuning on the held-back set. The ten real clips were used for tuning, so new footage may score lower. Jelly, pendulums and springs still fail often.",
+        ],
+      },
+      {
+        eyebrow: "03 / Handing it to an agent",
+        title: "Give the agent numbers, not adjectives.",
+        body: [
+          "An agent picks a material, a component and a length through the MCP server or the command line. It gets back CSS keyframes that only move `transform` and `opacity` and switch off for people who ask for reduced motion. There is no library to add to the page.",
+          "Each curve is sampled, then thinned with Ramer-Douglas-Peucker to the fewest points that stay within about a third of a pixel.",
+          "The same package can open a live page in Chromium, find motion that stutters, shifts the layout or ignores reduced motion, and write the fix as a prompt.",
+        ],
+      },
+    ],
+    evidence: [
+      { label: "Where each material comes from", href: "https://github.com/Benjaminnnnnn/physics-anything/blob/main/docs/materials-sources.md" },
+      { label: "How the clip reader is scored", href: "https://github.com/Benjaminnnnnn/physics-anything/blob/main/evals/film/README.md" },
     ],
   },
   poreia: {
@@ -496,48 +566,6 @@ export const portfolioProjects = {
       },
     ],
   },
-  cypress: {
-    slug: "cypress",
-    title: "Cypress",
-    category: "Workspace prototype",
-    context: "Early full-stack build · Next.js + Drizzle",
-    headline: "Model multi-tenant workspaces cleanly in TypeScript before building an editor.",
-    summary:
-      "An early full-stack exploration of a Notion-style workspace built with Next.js, Supabase, and Drizzle ORM. I focused on authentication, typed PostgreSQL schemas (`workspaces` and `collaborators`), workspace creation, and dashboard navigation, and kept this page honest about where the prototype stopped.",
-    cover: "/project-media/cypress-v2.webp",
-    coverAlt: "Reworked Cypress landing page with a highlighted headline and the implemented feature list",
-    accent: "#7d3cff",
-    stack: ["Next.js", "React", "TypeScript", "Supabase", "Drizzle ORM", "PostgreSQL"],
-    sourceUrl: "https://github.com/Benjaminnnnnn/cypress",
-    metrics: [
-      { value: "Drizzle", label: "typed PostgreSQL schema and migrations" },
-      { value: "Supabase", label: "auth and hosted Postgres backend" },
-      { value: "Prototype", label: "accounts, workspaces, and sidebar navigation" },
-    ],
-    chapters: [
-      {
-        eyebrow: "01 / Schema and auth first",
-        title: "Build the account and workspace spine before the canvas.",
-        body: [
-          "Rather than mocking a document editor with hardcoded state, I started at the data boundary: Drizzle schemas and SQL migrations for users, workspaces, and a `collaborators` table, paired with shared login/signup flows and a workspace setup wizard.",
-        ],
-      },
-      {
-        eyebrow: "02 / App state and navigation",
-        title: "Wire typed queries into a multi-workspace shell.",
-        body: [
-          "Next.js routes handle authentication and workspace switching while the dashboard sidebar tracks workspace context and persisted state through typed Supabase and Drizzle queries.",
-        ],
-      },
-      {
-        eyebrow: "03 / Honest scope",
-        title: "Stop where the evidence stops.",
-        body: [
-          "I paused the project before building the collaborative rich-text editor, version history, or AI summaries listed on the original roadmap. When I refreshed the landing page for this portfolio, I stripped out those unbuilt promises so the hero lists only what the code actually runs.",
-        ],
-      },
-    ],
-  },
   "leetcode-clone": {
     slug: "leetcode-clone",
     title: "LeetCode Clone",
@@ -576,48 +604,6 @@ export const portfolioProjects = {
         title: "A browser practice runner, not a remote judge.",
         body: [
           "Submissions execute directly in the browser for instant feedback rather than inside an isolated server-side container sandbox, which keeps deployment simple on Vercel while clearly bounding what the app is meant to do.",
-        ],
-      },
-    ],
-  },
-  cliphop: {
-    slug: "cliphop",
-    title: "ClipHop",
-    category: "Social video",
-    context: "Independent product build",
-    headline: "Model creators, topics, and short clips cleanly on a headless CMS.",
-    summary:
-      "A short-form video web app with Google OAuth, topic-filtered feeds, creator profiles, follows, likes, comments, uploads, and direct messaging. Built with Next.js, TypeScript, and Sanity to focus on clean social data modeling and snappy playback UX without rolling custom video infrastructure.",
-    cover: "/project-media/cliphop-v2.webp",
-    coverAlt: "Reworked ClipHop night feed: topic chips, suggested creators, and a video post with a neon frame",
-    accent: "#ff6b78",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Sanity", "OAuth 2.0"],
-    sourceUrl: "https://github.com/Benjaminnnnnn/cliphop",
-    metrics: [
-      { value: "Sanity", label: "structured CMS for clips, profiles, and messages" },
-      { value: "OAuth 2.0", label: "Google Identity sign-in for creator actions" },
-      { value: "Social", label: "follows, likes, comments, search, and chat" },
-    ],
-    chapters: [
-      {
-        eyebrow: "01 / Content modeling",
-        title: "Keep videos, creators, and interactions relational in Sanity.",
-        body: [
-          "Sanity stores posts, creator profiles, follow graphs, comments, and conversation threads as structured documents, so the Next.js frontend can slice the same dataset by topic chips, creator search, or a user's posted and liked tabs without duplicating state.",
-        ],
-      },
-      {
-        eyebrow: "02 / Playback and social loops",
-        title: "Make discovery and participation feel immediate.",
-        body: [
-          "I kept topic navigation and suggested creators alongside the central feed so browsing never feels like a dead end, added hover play/mute and timeline scrubbing on video cards, and layered in creator follows and direct messaging in a later UI pass.",
-        ],
-      },
-      {
-        eyebrow: "03 / Scope",
-        title: "Focus on application flows, delegate media storage.",
-        body: [
-          "Relying on Sanity for media storage and Google Identity for sign-in kept the project focused on social product flows rather than custom video transcoding or CDN engineering.",
         ],
       },
     ],

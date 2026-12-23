@@ -92,7 +92,7 @@ export function infoMarkdown(page: InfoPage) {
 // then H2 sections holding "- [name](url): notes" lists.
 export function llmsTxt() {
   const byCategory = (slugs: readonly PortfolioProjectSlug[]) => slugs.map((slug) => projectLine(portfolioProjects[slug]));
-  const ai: PortfolioProjectSlug[] = ["city-3d", "poreia", "tartan-tickets", "algo-explorer", "companion", "ppe-motion", "handpick"];
+  const ai: PortfolioProjectSlug[] = ["city-3d", "poreia", "physics-anything", "tartan-tickets", "algo-explorer", "companion", "ppe-motion", "handpick"];
   const rest = projectOrder.filter((slug) => !ai.includes(slug));
   return [
     `# ${profile.name}`,
