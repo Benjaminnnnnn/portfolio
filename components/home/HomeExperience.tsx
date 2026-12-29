@@ -36,7 +36,11 @@ export function HomeExperience() {
       const out = Math.min(1, Math.max(0, scroller.scrollTop / (hero.offsetHeight * 0.85)));
       const contactTop = document.getElementById("contact")?.getBoundingClientRect().top ?? height;
       const back = Math.min(1, Math.max(0, 1 - contactTop / height));
-      veil.current?.style.setProperty("--wash", (out * (1 - back)).toFixed(3));
+      const wash = (out * (1 - back)).toFixed(3);
+      if (!veil.current) return;
+      // Keep the paper layer off the canvas when its mask has zero-radius dots.
+      veil.current.style.visibility = wash === "0.000" ? "hidden" : "visible";
+      veil.current.style.setProperty("--wash", wash);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();

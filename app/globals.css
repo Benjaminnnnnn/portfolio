@@ -109,6 +109,7 @@ html[data-theme="dark"] .home-root {
 /* Paper dots grow over the hero canvas with scroll (--wash 0 → 1), so the hero
    dissolves into the page instead of ending at a hard edge. 4.7px covers a 6px cell. */
 .hero-dissolve {
+  visibility: hidden;
   --dot: calc(var(--wash, 0) * 4.7px);
   position: fixed;
   z-index: 1;

@@ -122,7 +122,10 @@ await page.emulateMedia({ reducedMotion: "no-preference" });
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(origin, { waitUntil: "networkidle" });
-await page.waitForTimeout(1_500);
+await page.locator(".home-root.intro-ready").waitFor();
+const dissolve = page.locator(".hero-dissolve");
+await dissolve.waitFor({ state: "attached" });
+assert.equal(await dissolve.isVisible(), false, "paper layer covers the mobile hero before scrolling");
 const mobileOverflow = await page.locator("#home-scroll").evaluate((node) => ({
   fits: node.scrollWidth <= node.clientWidth + 1,
   clientWidth: node.clientWidth,
